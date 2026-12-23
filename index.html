@@ -283,6 +283,17 @@ footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
 .countbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 .countbtns button{flex:1 1 8.5rem;min-height:2.75rem}
 .countbtns .btn-ghost{flex-basis:7rem}
+.countbtns .btn-ex{background:#be185d}
+.countbtns .btn-defeat{background:rgba(244,63,94,.22);color:#fecdd3;border:1px solid rgba(251,113,133,.55)}
+.countbtns .btn-riza{background:#0f766e}
+.countbtns .btn-shiho{background:#b45309}
+.countbtns.small button{flex:1 1 6.2rem;min-height:2.5rem;padding:.4rem .6rem;font-size:.82rem}
+.xstats{margin-top:.75rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.xstat{border:1px solid var(--border);background:rgba(0,0,0,.18);border-radius:.85rem;padding:.6rem .5rem;text-align:center;min-width:0}
+.xstat b{display:block;font-size:1.12rem;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.xstat span{display:block;margin-top:.2rem;font-size:.72rem;font-weight:700;line-height:1.45;color:var(--dim)}
+.xstat.wide{grid-column:span 2}
+.xhead{margin:.9rem 0 0;font-size:.85rem;font-weight:800;color:#f9a8d4}
 .luckedit{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.75rem;font-size:.875rem;font-weight:700;color:var(--dim)}
 .luckedit input{width:5.5rem;border-radius:.75rem;border:1px solid var(--border);background:rgba(0,0,0,.25);padding:.45rem .6rem;font-size:1rem;text-align:center}
 .expgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
@@ -332,7 +343,7 @@ footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
 <header>
 <div style="min-width:0;flex:1">
 <p class="date disp" id="headDate"></p>
-<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 1:55（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
+<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 1:58（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
 </div>
 </header>
 <section class="orbbox" aria-label="先月の無料オーブ獲得数の目安">
@@ -791,7 +802,9 @@ function clampInt(v,min,max){var n=Math.floor(Number(v));if(!isFinite(n))n=min;r
 function normCounterData(s){
  if(!s||typeof s!=="object")return{items:[],exp:{}};
  var items=Array.isArray(s.items)?s.items.filter(function(it){return it&&typeof it.name==="string"&&it.name.trim()}).map(function(it){
-  return{id:String(it.id||Date.now()+Math.random()),name:it.name.slice(0,40),runs:clampInt(it.runs,0,999999),drops:clampInt(it.drops,0,999999),luck:clampInt(it.luck,0,99)};
+  return{id:String(it.id||Date.now()+Math.random()),name:it.name.slice(0,40),runs:clampInt(it.runs,0,999999),drops:clampInt(it.drops,0,999999),luck:clampInt(it.luck,0,99),
+   exCount:clampInt(it.exCount,0,999999),exDefeats:clampInt(it.exDefeats,0,999999),rizaCount:clampInt(it.rizaCount,0,999999),shihoCount:clampInt(it.shihoCount,0,999999),
+   hamari:clampInt(it.hamari,0,999999),hamariLog:Array.isArray(it.hamariLog)?it.hamariLog.map(function(n){return clampInt(n,0,999999)}).slice(-100000):[]};
  }):[];
  return{items:items,exp:(s.exp&&typeof s.exp==="object")?s.exp:{}};
 }
@@ -813,33 +826,54 @@ function expResultHtml(){
  }
  return h;
 }
+function rateText(count,runs){return fmtNum(count)+"回（"+(runs>0?(count/runs*100).toFixed(1):"—")+"％）"}
 function counterCard(it){
  var rate=it.runs>0?(it.drops/it.runs*100):null;
  var remainLuck=Math.max(0,99-it.luck);
  var est=(remainLuck>0&&it.runs>0&&it.drops>0)?Math.ceil(remainLuck/(it.drops/it.runs)):null;
+ var minHamari=null,maxHamari=null;
+ it.hamariLog.forEach(function(n){if(minHamari===null||n<minHamari)minHamari=n;if(maxHamari===null||n>maxHamari)maxHamari=n});
  var h='<article class="card"><div class="cardtop"><span class="chip" style="color:#5eead4;background:rgba(45,212,191,.15);border-color:rgba(45,212,191,.5)"><i style="background:#5eead4"></i>周回</span>'+
  (it.luck>=99?'<span class="badge badge-green status">運極達成</span>':'<span class="badge badge-dim status">運極まであと '+remainLuck+'</span>')+"</div>"+
  '<h3 class="disp">'+esc(it.name)+'</h3>'+
- '<div class="stats cstats"><div class="stat"><b>'+fmtNum(it.runs)+'</b><span>周回数</span></div>'+
+ '<div class="stats cstats"><div class="stat"><b>'+fmtNum(it.runs)+'</b><span>総周回数</span></div>'+
  '<div class="stat"><b>'+fmtNum(it.drops)+'</b><span>ドロップ数</span></div>'+
- '<div class="stat"><b>'+it.luck+'<span style="display:inline;font-size:.85rem"> / 99</span></b><span>現在ラック</span></div></div>'+
+ '<div class="stat"><b>'+it.luck+'<span style="display:inline;font-size:.85rem"> / 99</span></b><span>ラック数（現在／目標）</span></div></div>'+
  '<div class="progress" role="progressbar" aria-label="'+esc(it.name)+'の運極までの進捗" aria-valuemin="0" aria-valuemax="99" aria-valuenow="'+it.luck+'"><i style="width:'+Math.round(it.luck/99*100)+'%;background:#2dd4bf"></i></div>'+
  '<p class="sum">ドロップ率：'+(rate===null?"まだ周回がありません":rate.toFixed(1)+"%")+
  (it.luck>=99?"／運極（ラック99）達成です。":est!==null?"／今のドロップ率だと、運極まであと約 <strong>"+fmtNum(est)+" 周</strong>（1ドロップ＝ラック+1換算）":"／ドロップを記録すると、運極までの推定周回数が出ます。")+"</p>"+
+ '<p class="xhead disp">EX・発動統計</p>'+
+ '<div class="xstats">'+
+ '<div class="xstat"><b>'+rateText(it.exCount,it.runs)+'</b><span>EX出現数（出現率）</span></div>'+
+ '<div class="xstat"><b>'+fmtNum(it.hamari)+'周</b><span>現在のハマり数</span></div>'+
+ '<div class="xstat"><b>'+(minHamari===null?"—":fmtNum(minHamari)+"周")+'</b><span>最小ハマり数</span></div>'+
+ '<div class="xstat"><b>'+(maxHamari===null?"—":fmtNum(maxHamari)+"周")+'</b><span>最大ハマり数</span></div>'+
+ '<div class="xstat"><b>'+fmtNum(it.exDefeats)+'回</b><span>EX敗北数</span></div>'+
+ '<div class="xstat"><b>'+rateText(it.rizaCount,it.runs)+'</b><span>ラキリザ発動数（発動率）</span></div>'+
+ '<div class="xstat wide"><b>'+rateText(it.shihoCount,it.runs)+'</b><span>至宝スポット発動数（発動率）</span></div></div>'+
+ '<p class="sum">ハマり数は、EXが出なかった連続周回数です。出現率・発動率は総周回数を分母に計算します。</p>'+
  '<div class="countbtns"><button type="button" class="btn disp" data-counter-act="run" data-id="'+esc(it.id)+'">1周した</button>'+
  '<button type="button" class="btn disp" data-counter-act="drop" data-id="'+esc(it.id)+'">ドロップした</button>'+
- '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-run" data-id="'+esc(it.id)+'">1周戻す</button>'+
- '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-drop" data-id="'+esc(it.id)+'">ドロップ戻す</button></div>'+
+ '<button type="button" class="btn btn-ex disp" data-counter-act="ex" data-id="'+esc(it.id)+'">EX出現した</button>'+
+ '<button type="button" class="btn btn-defeat disp" data-counter-act="ex-defeat" data-id="'+esc(it.id)+'">EX敗北 +1</button>'+
+ '<button type="button" class="btn btn-riza disp" data-counter-act="riza" data-id="'+esc(it.id)+'">ラキリザ +1</button>'+
+ '<button type="button" class="btn btn-shiho disp" data-counter-act="shiho" data-id="'+esc(it.id)+'">至宝スポット +1</button></div>'+
+ '<div class="countbtns small"><button type="button" class="btn btn-ghost disp" data-counter-act="undo-run" data-id="'+esc(it.id)+'">1周戻す</button>'+
+ '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-drop" data-id="'+esc(it.id)+'">ドロップ戻す</button>'+
+ '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-ex" data-id="'+esc(it.id)+'">EX戻す</button>'+
+ '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-ex-defeat" data-id="'+esc(it.id)+'">EX敗北戻す</button>'+
+ '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-riza" data-id="'+esc(it.id)+'">ラキリザ戻す</button>'+
+ '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-shiho" data-id="'+esc(it.id)+'">至宝戻す</button></div>'+
  '<div class="luckedit"><label for="luck-'+esc(it.id)+'">現在ラックを直接直す</label>'+
  '<input id="luck-'+esc(it.id)+'" type="number" inputmode="numeric" min="0" max="99" value="'+it.luck+'" data-luck-id="'+esc(it.id)+'" aria-label="'+esc(it.name)+'の現在ラック">'+
  '<span>/ 99</span>'+
- '<button type="button" class="del" data-counter-act="reset" data-id="'+esc(it.id)+'">周回・ドロップをリセット</button>'+
+ '<button type="button" class="del" data-counter-act="reset" data-id="'+esc(it.id)+'">統計をリセット</button>'+
  '<button type="button" class="del" data-counter-act="delete" data-id="'+esc(it.id)+'">'+(counterPendingDelete===it.id?"本当に削除する":"削除")+"</button></div></article>";
  return h;
 }
 function viewCounter(){
  var e=counterStore.exp;
- var h=intro("クエストの周回数・ドロップ数と、運極（ラック99）までの進捗を記録できます。「ドロップした」を押すと周回数・ドロップ数・ラックが1ずつ増えます。記録と経験値計算の入力はこのブラウザに保存され、外部には送信されません。");
+ var h=intro("クエストの総周回数・ドロップ数・ラック数と、EX出現数・出現率、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数と発動率を記録できます。「ドロップした」は総周回数・ドロップ数・ラックが1ずつ、「EX出現した」は総周回数とEX出現数が1ずつ増えるので、その周は「1周した」を押さないでください。EXに負けたら追加で「EX敗北 +1」、ラキリザや至宝スポットが発動したら、その周を数えたうえで追加でそれぞれの「+1」を押してください。記録と経験値計算の入力はこのブラウザに保存され、外部には送信されません。");
  h+=secTitle("周回カウンター",counterStore.items.length);
  h+='<section class="card" aria-label="カウンターを追加"><h3 class="disp" style="margin-top:0">カウンターを追加</h3>'+
  '<form class="counterform" data-counter-add><div class="field"><label for="counterName">クエスト名・キャラ名</label>'+
@@ -883,7 +917,7 @@ function viewQuiz(){
  if(qz.picked!==null)h+='<p style="margin:1rem 0 0;font-size:.875rem;line-height:1.7"><b class="disp">'+(qz.picked===cur.answer?"正解！":"残念…")+"</b> "+esc(cur.explain)+'</p><button type="button" class="btn disp" id="quizNext" style="margin-top:.75rem;padding:.5rem 1.5rem">'+(qz.index+1>=qz.questions.length?"結果を見る":"次の問題へ")+"</button>";
  return h+"</div>";
 }
-var HELP=[["今日","#a78bfa","今日開催中の件数、モンストの日、終了が近いイベントに加え、書庫など今日のキャンペーン対象属性と、今週・来週のラッキーモンスター（対象8種・期間・ボーナス）をまとめています。最初に開く画面です。"],["カレンダー","#c4b5fd","日付をタップすると、その日の予定の詳細がポップアップで開きます（倍率ボーナス／この日に開始／終了／開催中の順）。詳細の上部に、その日のキャンペーン対象属性（書庫は日替わり属性、公式に属性指定がないものはその旨など）が属性色のバッジで出ます。マスの「ボーナス光」のような表示は、その日の対象属性です。ピンクの「ラキモン」はラッキーモンスター対象期間で、詳細の上部に対象8種が出ます。マス内のチップの色がカテゴリ、「全○件」がその日の件数です。"],["降臨","#fda4af","今日出ている降臨、明日以降の降臨スケジュール、禁忌の獄・覇者の塔などの期間クエストをまとめています。"],["キャンペーン","#5eead4","開催中・開催予定のキャンペーンと、コラボ／ガチャの期間を、終了が近い順に表示します。書庫など日替わりのキャンペーンは、カード内に今日／次回の対象属性と日ごとの属性バッジが出ます。"],["適正","#67e8f9","降臨・クエストごとの適正キャラの所持チェックです。持っているキャラにチェックすると所持率が出て、3体以上で「編成可能」になります。"],["ニュース","#93c5fd","モンストニュースや新情報のまとめです。金曜から木曜までの1週間分を表示し、毎週木曜0:00に切り替わります（2026年12月31日（木）0:00から適用）。各カードのリンクから公式などの情報源を開けます。"],["カウンター","#5eead4","クエストの周回数・ドロップ数と運極（ラック99）までの進捗を記録したり、1周あたり経験値×周回数や目標経験値までの必要周回数を計算したりできます。記録はこのブラウザに保存されます。"],["用語集","#fcd34d","モンスト用語を検索して意味を確認できます。"],["クイズ","#f9a8d4","モンストの用語や仕様についての4択クイズです。"]];
+var HELP=[["今日","#a78bfa","今日開催中の件数、モンストの日、終了が近いイベントに加え、書庫など今日のキャンペーン対象属性と、今週・来週のラッキーモンスター（対象8種・期間・ボーナス）をまとめています。最初に開く画面です。"],["カレンダー","#c4b5fd","日付をタップすると、その日の予定の詳細がポップアップで開きます（倍率ボーナス／この日に開始／終了／開催中の順）。詳細の上部に、その日のキャンペーン対象属性（書庫は日替わり属性、公式に属性指定がないものはその旨など）が属性色のバッジで出ます。マスの「ボーナス光」のような表示は、その日の対象属性です。ピンクの「ラキモン」はラッキーモンスター対象期間で、詳細の上部に対象8種が出ます。マス内のチップの色がカテゴリ、「全○件」がその日の件数です。"],["降臨","#fda4af","今日出ている降臨、明日以降の降臨スケジュール、禁忌の獄・覇者の塔などの期間クエストをまとめています。"],["キャンペーン","#5eead4","開催中・開催予定のキャンペーンと、コラボ／ガチャの期間を、終了が近い順に表示します。書庫など日替わりのキャンペーンは、カード内に今日／次回の対象属性と日ごとの属性バッジが出ます。"],["適正","#67e8f9","降臨・クエストごとの適正キャラの所持チェックです。持っているキャラにチェックすると所持率が出て、3体以上で「編成可能」になります。"],["ニュース","#93c5fd","モンストニュースや新情報のまとめです。金曜から木曜までの1週間分を表示し、毎週木曜0:00に切り替わります（2026年12月31日（木）0:00から適用）。各カードのリンクから公式などの情報源を開けます。"],["カウンター","#5eead4","総周回数・ドロップ数・ラック数と運極までの進捗に加え、EX出現数・出現率、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数と発動率を記録できます。経験値計算もできます。記録はこのブラウザに保存されます。"],["用語集","#fcd34d","モンスト用語を検索して意味を確認できます。"],["クイズ","#f9a8d4","モンストの用語や仕様についての4択クイズです。"]];
 function viewHelp(){
  var h='<section class="help" aria-label="使い方"><h2 class="disp"><span class="q" aria-hidden="true">?</span>使い方</h2><p style="margin:.5rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)">上のタブで表示を切り替えます。各タブでできることは次のとおりです。</p><dl>'+
  HELP.map(function(e){return '<div><dt class="disp" style="color:'+e[1]+'">'+e[0]+"</dt><dd>"+e[2]+"</dd></div>"}).join("")+"</dl>"+
@@ -891,7 +925,7 @@ function viewHelp(){
  "<li><strong>運極チェック：</strong>降臨・コラボなどのカードにある「運極チェック」で、運極にしたキャラ名の左の四角をタップします。「運極済み」になり、残りの未達成数が表示されます。キャラ名が表示されていないときは、入力欄に名前を入れて「追加」を押すと自分で足せます。</li>"+
  "<li><strong>適正チェック：</strong>「適正」タブで、持っている適正キャラにチェックを付けます。</li>"+
  "<li><strong>日付メモ：</strong>「カレンダー」タブで日付を選び、下のメモ欄に書いて「メモを保存」を押します。メモのある日はカレンダーのマスに「メモ」と表示されます。空欄にして保存すると削除されます。</li>"+
- "<li><strong>周回カウンター・経験値計算：</strong>「カウンター」タブで、クエストごとの周回数・ドロップ数・現在ラックを記録し、運極までの進捗と推定周回数を確認できます。経験値計算では、1周あたり経験値と周回数、目標経験値から必要周回数を計算できます。</li>"+
+ "<li><strong>周回カウンター・経験値計算：</strong>「カウンター」タブで、クエストごとの総周回数・ドロップ数・ラック数、EX出現数（出現率）、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数（発動率）を記録できます。「EX出現した」は総周回数も1増えます。EXに負けたら追加で「EX敗北 +1」、ラキリザ・至宝スポットが発動したら追加でそれぞれの「+1」を押してください。経験値計算では、1周あたり経験値と周回数、目標経験値から必要周回数を計算できます。</li>"+
  "<li><strong>保存先：</strong>チェック、メモ、周回カウンターは、このブラウザの中だけに保存されます（外部には送信されません）。別の端末・ブラウザでは引き継がれないので、機種変更などの前には下のバックアップを書き出してください。</li>"+
  "<li><strong>イベント情報：</strong>2026年12月24日 1:47時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
  var marks=store.marks.length,notes=Object.keys(store.notes).length,counters=counterStore.items.length;
@@ -994,11 +1028,19 @@ document.addEventListener("click",function(ev){
    var act=t.getAttribute("data-counter-act"),cid=t.getAttribute("data-id");
    var cit=counterStore.items.filter(function(x){return x.id===cid})[0];
    if(cit){
-    if(act==="run")cit.runs=clampInt(cit.runs+1,0,999999);
-    else if(act==="drop"){cit.runs=clampInt(cit.runs+1,0,999999);cit.drops=clampInt(cit.drops+1,0,999999);cit.luck=clampInt(cit.luck+1,0,99)}
-    else if(act==="undo-run")cit.runs=clampInt(cit.runs-1,0,999999);
+    if(act==="run"){cit.runs=clampInt(cit.runs+1,0,999999);cit.hamari=clampInt(cit.hamari+1,0,999999)}
+    else if(act==="drop"){cit.runs=clampInt(cit.runs+1,0,999999);cit.drops=clampInt(cit.drops+1,0,999999);cit.luck=clampInt(cit.luck+1,0,99);cit.hamari=clampInt(cit.hamari+1,0,999999)}
+    else if(act==="ex"){cit.runs=clampInt(cit.runs+1,0,999999);cit.exCount=clampInt(cit.exCount+1,0,999999);cit.hamariLog.push(cit.hamari);cit.hamari=0}
+    else if(act==="ex-defeat")cit.exDefeats=clampInt(cit.exDefeats+1,0,999999);
+    else if(act==="riza")cit.rizaCount=clampInt(cit.rizaCount+1,0,999999);
+    else if(act==="shiho")cit.shihoCount=clampInt(cit.shihoCount+1,0,999999);
+    else if(act==="undo-run"){cit.runs=clampInt(cit.runs-1,0,999999);cit.hamari=clampInt(cit.hamari-1,0,999999)}
     else if(act==="undo-drop"){cit.drops=clampInt(cit.drops-1,0,999999);cit.luck=clampInt(cit.luck-1,0,99)}
-    else if(act==="reset"){cit.runs=0;cit.drops=0}
+    else if(act==="undo-ex"){if(cit.exCount>0){cit.exCount=clampInt(cit.exCount-1,0,999999);cit.runs=clampInt(cit.runs-1,0,999999);var lastHamari=cit.hamariLog.length?cit.hamariLog.pop():0;cit.hamari=clampInt(lastHamari+cit.hamari,0,999999)}}
+    else if(act==="undo-ex-defeat")cit.exDefeats=clampInt(cit.exDefeats-1,0,999999);
+    else if(act==="undo-riza")cit.rizaCount=clampInt(cit.rizaCount-1,0,999999);
+    else if(act==="undo-shiho")cit.shihoCount=clampInt(cit.shihoCount-1,0,999999);
+    else if(act==="reset"){cit.runs=0;cit.drops=0;cit.exCount=0;cit.exDefeats=0;cit.rizaCount=0;cit.shihoCount=0;cit.hamari=0;cit.hamariLog=[]}
     else if(act==="delete"){
      if(counterPendingDelete===cid){counterStore.items=counterStore.items.filter(function(x){return x.id!==cid});counterPendingDelete=null}
      else counterPendingDelete=cid;
@@ -1028,7 +1070,7 @@ document.addEventListener("submit",function(ev){
   ev.preventDefault();
   var nameInput=f.querySelector('[name="name"]'),luckInput=f.querySelector('[name="luck"]');
   var cname=nameInput.value.trim();if(!cname){nameInput.focus();return}
-  counterStore.items.unshift({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),name:cname.slice(0,40),runs:0,drops:0,luck:clampInt(luckInput.value,0,99)});
+  counterStore.items.unshift({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),name:cname.slice(0,40),runs:0,drops:0,luck:clampInt(luckInput.value,0,99),exCount:0,exDefeats:0,rizaCount:0,shihoCount:0,hamari:0,hamariLog:[]});
   saveCounter();render();return;
  }
  if(!f.hasAttribute("data-add"))return;ev.preventDefault();
