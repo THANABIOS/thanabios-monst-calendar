@@ -368,7 +368,7 @@ footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
 <header>
 <div style="min-width:0;flex:1">
 <p class="date disp" id="headDate"></p>
-<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 2:01（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
+<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 2:12（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
 </div>
 </header>
 <details class="orbbox" aria-label="先月の無料オーブ獲得数の目安">
@@ -622,7 +622,7 @@ function viewToday(){
  var active=ITEMS.filter(function(i){return i.category!=="news"&&activeOn(i,TODAY)});
  var starting=ITEMS.filter(function(i){return dk(i.startAt)===TODAY});
  var ending=ITEMS.filter(function(i){var e=dk(i.endAt);return i.category!=="news"&&e&&e>=TODAY&&diffDays(TODAY,e)<=1}).sort(function(a,b){return(a.endAt||"").localeCompare(b.endAt||"")});
- var h=intro("今日開催中のイベント・降臨・ガチャの件数と、終了が近いものをまとめています。今週のラッキーモンスター（対象8種と来週分）も表示しています。上のタブでカレンダーや降臨一覧などに切り替えられます。");
+ var h=intro("今日開催中のイベント・降臨・ガチャの件数と、終了が近いものをまとめています。今週のラッキーモンスター（対象8種）も表示しています。上のタブでカレンダーや降臨一覧などに切り替えられます。");
  h+='<div class="stats">'+[["開催中",active.length],["今日開始",starting.length],["明日までに終了",ending.length]].map(function(s){return '<div class="stat"><b class="disp">'+s[1]+"</b><span>"+s[0]+"</span></div>"}).join("")+"</div>";
  if(isMonstDay(TODAY))h+='<p class="monst-banner disp">今日はモンストの日！ ラック引き換え・ボーナスを忘れずに</p>';
  else{for(var i=1;i<=31;i++){var d=addDays(TODAY,i);if(isMonstDay(d)){var p=parseKey(d);h+='<p class="next-monst">次のモンストの日は '+p.m+"/"+p.d+"("+wdOf(d)+")（あと"+diffDays(TODAY,d)+"日）</p>";break}}}
@@ -634,7 +634,7 @@ function viewToday(){
   h+='<details class="compactbox"><summary class="disp"><span>終了間近・取り逃し注意</span><span class="badge badge-rose">'+ending.length+'件</span><span class="chev" aria-hidden="true"></span><span class="csub">'+(todayEnd?"本日終了 "+todayEnd+"件":"")+(todayEnd&&ending.length>todayEnd?"／":"")+(ending.length>todayEnd?"明日までに終了 "+(ending.length-todayEnd)+"件":"")+"："+esc(ending.slice(0,3).map(function(i){return shortTitle(i.title)}).join("、"))+(ending.length>3?" ほか":"")+'</span></summary><ul class="clist">'+ending.map(compactRow).join("")+"</ul></details>"}
  else if(starting.length)h+=secTitle("今日スタート")+grid(starting.slice(0,4).map(function(i){return itemCard(i)}));
  else if(active.length)h+=secTitle("開催中")+grid(active.slice(0,4).map(function(i){return itemCard(i)}));
- else h+=secTitle("今日の予定")+empty("今日開催中の予定は登録されていません。イベント情報の最終更新は2026年12月24日 1:53です。最新情報は各情報源・公式サイトでご確認ください。");
+ else h+=secTitle("今日の予定")+empty("今日開催中の予定は登録されていません。イベント情報の最終更新は2026年12月24日 2:12です。最新情報は各情報源・公式サイトでご確認ください。");
  return h;
 }
 
@@ -845,7 +845,7 @@ function fmtNum(n){return Math.round(n).toLocaleString("ja-JP")}
 /* ランク計算: 累計経験値の節目データ(GameWith/Game8等の公開情報)と、
    ランク998以降の1ランクあたり固定値(998〜1500:1,443,627 / 1501〜2000:4,330,881 /
    2001〜2500:12,992,643 / 2501以降:51,970,572)から換算する。998未満は節目間の補間で目安。 */
-var RANK_ANCHORS=[[1,0],[10,5000],[20,30000],[30,84000],[40,171000],[50,296000],[60,462000],[70,673000],[80,931000],[90,1240000],[100,1601000],[110,2017000],[120,2490000],[130,3022000],[140,3615000],[150,4271000],[200,8555000],[250,14650000],[300,22730000],[350,32940000],[400,45429000],[450,60515000],[500,79286000],[550,102522000],[600,130385000],[650,163001000],[700,200494000],[750,242990000],[800,290614000],[850,343490000],[900,401743000],[950,465499000],[998,531995916]];
+var RANK_ANCHORS=[[1,0],[10,5000],[20,30000],[30,84000],[40,171000],[50,296000],[60,462000],[70,673000],[80,931000],[90,1240000],[100,1601000],[110,2017000],[120,2490000],[130,3022000],[140,3615000],[150,4271000],[200,8555000],[250,14650000],[300,22730000],[350,32940000],[400,45429000],[450,60515000],[500,79286000],[550,102522000],[600,130385000],[650,163001000],[700,200494000],[750,242990000],[800,290614000],[850,343490000],[900,401743008],[950,465499000],[998,531995916]];
 var RANK_SEGMENTS=[[998,531995916,1443627,1500],[1500,1256696670,4330881,2000],[2000,3422137170,12992643,2500],[2500,9918458670,51970572,Infinity]];
 function rankToExp(rank){
  rank=Math.floor(rank);if(!(rank>=1))return 0;
@@ -1082,7 +1082,7 @@ function viewHelp(){
  "<li><strong>日付メモ：</strong>「カレンダー」タブで日付を選び、下のメモ欄に書いて「メモを保存」を押します。メモのある日はカレンダーのマスに「メモ」と表示されます。空欄にして保存すると削除されます。</li>"+
  "<li><strong>周回カウンター・経験値計算：</strong>「カウンター」タブで、クエストごとの総周回数・ドロップ数・ラック数、EX出現数（出現率）、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数（発動率）を記録できます。「EX出現した」は総周回数も1増えます。EXに負けたら追加で「EX敗北 +1」、ラキリザ・至宝スポットが発動したら追加でそれぞれの「+1」を押してください。ランク・経験値計算では、目標ランク・目標年月日と現在のランク（または累計経験値）から、目標経験値・必要経験値・1日目標経験値・残り日数を自動計算し、詳細設定（1時間の周回数、運極ボーナス、周回クエスト、学びEL、マルチ、経験値アップアビリティ、ゼーレのラック）ごとに周回方法別の周回数と時間を表示します。</li>"+
  "<li><strong>保存先：</strong>チェック、メモ、周回カウンターは、このブラウザの中だけに保存されます（外部には送信されません）。別の端末・ブラウザでは引き継がれないので、機種変更などの前には下のバックアップを書き出してください。</li>"+
- "<li><strong>イベント情報：</strong>2026年12月24日 2:01時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
+ "<li><strong>イベント情報：</strong>2026年12月24日 2:12時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
  var marks=store.marks.length,notes=Object.keys(store.notes).length,counters=counterStore.items.length;
  h+='<section class="backup" aria-label="バックアップ"><h2 class="sec disp" style="margin-top:0">記録のバックアップ</h2><p>現在の記録：チェック '+marks+"件／メモ "+notes+"件／カウンター "+counters+'件。書き出したJSONファイルを読み込むと、記録を復元・移行できます。読み込むと現在の記録は置き換わります。</p><div class="row"><button type="button" class="btn disp" id="exportBtn">バックアップを書き出す</button><button type="button" class="btn btn-ghost disp" id="importBtn">バックアップを読み込む</button><input type="file" id="importFile" accept="application/json,.json" class="sr-only" aria-label="バックアップファイルを選ぶ"></div>';
  if(state.importData)h+='<p class="msg">読み込む内容：チェック '+state.importData.marks.length+"件／メモ "+Object.keys(state.importData.notes).length+"件／カウンター "+(state.importData.counters?state.importData.counters.items.length:0)+'件</p><div class="row"><button type="button" class="btn disp" id="importApply">この内容で置き換える</button><button type="button" class="btn btn-ghost disp" id="importCancel">キャンセル</button></div>';
@@ -1201,7 +1201,7 @@ document.addEventListener("click",function(ev){
     else if(act==="riza")cit.rizaCount=clampInt(cit.rizaCount+1,0,999999);
     else if(act==="shiho")cit.shihoCount=clampInt(cit.shihoCount+1,0,999999);
     else if(act==="undo-run"){cit.runs=clampInt(cit.runs-1,0,999999);cit.hamari=clampInt(cit.hamari-1,0,999999)}
-    else if(act==="undo-drop"){cit.drops=clampInt(cit.drops-1,0,999999);cit.luck=clampInt(cit.luck-1,0,99)}
+    else if(act==="undo-drop"){if(cit.drops>0){cit.drops=clampInt(cit.drops-1,0,999999);cit.luck=clampInt(cit.luck-1,0,99);cit.runs=clampInt(cit.runs-1,0,999999);cit.hamari=clampInt(cit.hamari-1,0,999999)}}
     else if(act==="undo-ex"){if(cit.exCount>0){cit.exCount=clampInt(cit.exCount-1,0,999999);cit.runs=clampInt(cit.runs-1,0,999999);var lastHamari=cit.hamariLog.length?cit.hamariLog.pop():0;cit.hamari=clampInt(lastHamari+cit.hamari,0,999999)}}
     else if(act==="undo-ex-defeat")cit.exDefeats=clampInt(cit.exDefeats-1,0,999999);
     else if(act==="undo-riza")cit.rizaCount=clampInt(cit.rizaCount-1,0,999999);
