@@ -46,6 +46,13 @@ header .wd{font-size:1rem;color:var(--dim)}
 .orbtotalrow{margin-top:.55rem;display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;font-size:.95rem;font-weight:800;color:#fde68a}
 .orbtotalrow b{font-size:1.15rem;color:#fff}
 .orbnote{margin:.6rem 0 0;font-size:.72rem;line-height:1.6;color:var(--dim)}
+details.orbbox{padding:0}
+details.orbbox summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .75rem;min-height:2.75rem;padding:.85rem 1rem;cursor:pointer;list-style:none}
+details.orbbox summary::-webkit-details-marker{display:none}
+details.orbbox summary .chev{margin-left:auto;color:#fde68a;font-size:.8rem;font-weight:800;white-space:nowrap}
+details.orbbox summary .chev::after{content:"内訳を開く ▾"}
+details.orbbox[open] summary .chev::after{content:"閉じる ▴"}
+.orbbody{padding:0 1rem .85rem}
 nav.tabs{position:sticky;top:.5rem;z-index:20;margin-top:.75rem;display:flex;gap:.375rem;overflow-x:auto;border-radius:999px;border:1px solid var(--border);background:rgba(29,20,56,.97);padding:.375rem;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{min-height:2.75rem;flex-shrink:0;white-space:nowrap;border:0;border-radius:999px;padding:.6rem 1rem;font-size:15px;font-weight:800;background:rgba(255,255,255,.05);color:#cfc8f5}
@@ -298,6 +305,24 @@ footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
 .luckedit input{width:5.5rem;border-radius:.75rem;border:1px solid var(--border);background:rgba(0,0,0,.25);padding:.45rem .6rem;font-size:1rem;text-align:center}
 .expgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
 @media(max-width:420px){.expgrid{grid-template-columns:1fr}}
+.field select{width:100%;min-width:0;min-height:2.75rem;border-radius:.75rem;border:1px solid var(--border);background:rgba(0,0,0,.25);padding:.55rem .75rem;font-size:1rem;color:var(--text)}
+.field input[readonly]{background:rgba(94,234,212,.08);border-color:rgba(94,234,212,.35);font-weight:800;color:#99f6e4}
+.expdate{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}
+.expdetails{margin-top:1rem;border:1px solid var(--border);border-radius:.85rem;padding:.25rem .85rem .85rem;background:rgba(0,0,0,.15)}
+.expdetails summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;cursor:pointer;font-weight:800;list-style:none}
+.expdetails summary::-webkit-details-marker{display:none}
+.expdetails summary .chev{margin-left:auto;color:var(--dim);font-size:.8rem;font-weight:700;white-space:nowrap}
+.expdetails summary .chev::after{content:"開く ▾"}
+.expdetails[open] summary .chev::after{content:"閉じる ▴"}
+.expformula{margin:.9rem 0 0;font-size:.85rem;font-weight:700;line-height:1.7;color:#99f6e4;overflow-wrap:anywhere}
+.ranktablewrap{margin-top:.6rem;border:1px solid var(--border);border-radius:.85rem;overflow:hidden}
+.ranktable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.72rem;line-height:1.45}
+@media(min-width:640px){.ranktable{font-size:.85rem}}
+.ranktable th,.ranktable td{padding:.45rem .3rem;border-bottom:1px solid rgba(59,45,107,.7);text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ranktable th{background:rgba(45,212,191,.16);color:#99f6e4;font-weight:800;text-align:center}
+.ranktable th:first-child,.ranktable td:first-child{text-align:left;font-weight:700}
+.ranktable tbody tr:last-child td{border-bottom:0}
+.ranktable tbody tr:nth-child(even){background:rgba(255,255,255,.03)}
 .resultbox{margin-top:1rem;border:1px solid rgba(94,234,212,.4);background:rgba(45,212,191,.08);border-radius:.75rem;padding:.75rem 1rem;font-size:.95rem;line-height:1.8}
 .resultbox b{color:#99f6e4}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -343,11 +368,13 @@ footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
 <header>
 <div style="min-width:0;flex:1">
 <p class="date disp" id="headDate"></p>
-<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 1:58（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
+<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 2:01（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
 </div>
 </header>
-<section class="orbbox" aria-label="先月の無料オーブ獲得数の目安">
-<div class="orbhead"><h2 class="disp">先月の無料オーブ獲得数（2026年11月分）</h2><span class="orbtotal disp">約287<small>個</small></span><span class="orbsub">破界の星墓を除くと約267個</span></div>
+<details class="orbbox" aria-label="先月の無料オーブ獲得数の目安">
+<summary class="orbhead"><h2 class="disp">先月の無料オーブ獲得数（2026年11月分）</h2><span class="orbtotal disp">約287<small>個</small></span><span class="chev" aria-hidden="true"></span></summary>
+<div class="orbbody">
+<p class="orbsub" style="margin:0">破界の星墓を除くと約267個</p>
 <div class="orbgrid" aria-label="約287個の内訳">
 <span>ログイン（1個/日） <b>約30個</b></span>
 <span>モンスポット（1個/日） <b>約30個</b></span>
@@ -362,7 +389,8 @@ footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
 </div>
 <p class="orbtotalrow"><span>合計</span><b>約287個</b></p>
 <p class="orbnote">先月1ヶ月で無課金で獲得できたオーブ総数の目安で、毎月1日に前月分を公開します（例：12月1日に11月分、1月1日に12月分）。全部回収できた場合の最大の目安であり、ログイン日数やイベント配布・初クリア報酬などの内容により、<strong>月によって増減する目安</strong>です。</p>
-</section>
+</div>
+</details>
 <nav class="tabs disp" role="tablist" aria-label="表示切り替え" id="tabbar"></nav>
 <div id="view" aria-busy="true"><div class="loading" role="status" aria-label="読み込み中"><div class="spin" aria-hidden="true"></div><p class="disp">読み込み中…</p><div class="skl" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <noscript><p class="intro">このページの表示にはJavaScriptが必要です。ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
@@ -814,17 +842,107 @@ var counterPendingDelete=null;
 function saveCounter(){try{localStorage.setItem(COUNTER_KEY,JSON.stringify(counterStore))}catch(e){}}
 function numVal(v){var n=Number(String(v==null?"":v).replace(/,/g,""));return isFinite(n)&&n>0?n:0}
 function fmtNum(n){return Math.round(n).toLocaleString("ja-JP")}
-function expResultHtml(){
- var e=counterStore.exp,per=numVal(e.per),runs=numVal(e.runs),cur=numVal(e.current),target=numVal(e.target);
- if(!per)return "1周あたりの経験値を入れると、獲得経験値と目標までの必要周回数を計算します。";
- var gain=per*runs,reach=cur+gain,remain=Math.max(0,target-cur),need=remain>0?Math.ceil(remain/per):0,after=Math.max(0,target-reach);
- var h="1周 <b>"+fmtNum(per)+"</b> 経験値 × <b>"+fmtNum(runs)+"</b> 周 ＝ <b>"+fmtNum(gain)+"</b> 経験値";
- if(target>0){
-  h+="<br>現在の経験値 "+fmtNum(cur)+" → 到達見込み <b>"+fmtNum(reach)+"</b>（目標 "+fmtNum(target)+"）";
-  h+=remain<=0?"<br>目標経験値にすでに到達しています。":"<br>目標まであと <b>"+fmtNum(remain)+"</b> 経験値、必要周回数は <b>"+fmtNum(need)+" 周</b>です。";
-  if(runs>0&&remain>0)h+=after>0?"<br>予定の周回数では、目標まであと <b>"+fmtNum(after)+"</b> 経験値不足します。":"<br>予定の周回数で目標に到達できます。";
- }
- return h;
+/* ランク計算: 累計経験値の節目データ(GameWith/Game8等の公開情報)と、
+   ランク998以降の1ランクあたり固定値(998〜1500:1,443,627 / 1501〜2000:4,330,881 /
+   2001〜2500:12,992,643 / 2501以降:51,970,572)から換算する。998未満は節目間の補間で目安。 */
+var RANK_ANCHORS=[[1,0],[10,5000],[20,30000],[30,84000],[40,171000],[50,296000],[60,462000],[70,673000],[80,931000],[90,1240000],[100,1601000],[110,2017000],[120,2490000],[130,3022000],[140,3615000],[150,4271000],[200,8555000],[250,14650000],[300,22730000],[350,32940000],[400,45429000],[450,60515000],[500,79286000],[550,102522000],[600,130385000],[650,163001000],[700,200494000],[750,242990000],[800,290614000],[850,343490000],[900,401743000],[950,465499000],[998,531995916]];
+var RANK_SEGMENTS=[[998,531995916,1443627,1500],[1500,1256696670,4330881,2000],[2000,3422137170,12992643,2500],[2500,9918458670,51970572,Infinity]];
+function rankToExp(rank){
+ rank=Math.floor(rank);if(!(rank>=1))return 0;
+ if(rank>=998){for(var i=0;i<RANK_SEGMENTS.length;i++){var s=RANK_SEGMENTS[i];if(rank<=s[3])return s[1]+(rank-s[0])*s[2]}}
+ for(var j=1;j<RANK_ANCHORS.length;j++){var a=RANK_ANCHORS[j-1],b=RANK_ANCHORS[j];
+  if(rank<=b[0])return a[1]+(b[1]-a[1])*(rank-a[0])/(b[0]-a[0])}
+ return RANK_ANCHORS[RANK_ANCHORS.length-1][1];
+}
+function expToRank(exp){
+ if(!(exp>0))return 1;
+ if(exp>=531995916){for(var i=0;i<RANK_SEGMENTS.length;i++){var s=RANK_SEGMENTS[i];
+   var endExp=s[3]===Infinity?Infinity:s[1]+(s[3]-s[0])*s[2];
+   if(exp<endExp)return s[0]+Math.floor((exp-s[1])/s[2])}}
+ for(var j=1;j<RANK_ANCHORS.length;j++){var a=RANK_ANCHORS[j-1],b=RANK_ANCHORS[j];
+  if(exp<b[1])return a[0]+Math.floor((b[0]-a[0])*(exp-a[1])/(b[1]-a[1]))}
+ return 998;
+}
+function expDefaults(){
+ var d=new Date();d.setDate(d.getDate()+30);
+ return{targetRank:"",currentRank:"",cumulative:(counterStore.exp&&counterStore.exp.current)||"",
+  targetYear:String(d.getFullYear()),targetMonth:String(d.getMonth()+1),targetDay:String(d.getDate()),
+  perHour:"60",luckBonus:"1.05",quest:"60000",customBase:"60000",manabiEL:"on",multi:"solo",ability:"zeele",zeeleLuck:"99"};
+}
+function getExp(){
+ var e=counterStore.exp||{},d=expDefaults(),o={};
+ for(var k in d)o[k]=(e[k]!==undefined)?e[k]:d[k];
+ return o;
+}
+function zeeleFactor(luck){
+ luck=clampInt(luck,0,99);
+ if(luck>=99)return 1.5;
+ if(luck<=10)return 1.01+0.00247*luck;
+ return 1.0347+(1.5-1.0347)*(luck-10)/89;
+}
+var EXP_METHODS=[["ベル＆学びスポ1.75",3*1.75],["ベル＆学びスポ1.5",3*1.5],["ベル＆学びスポ1.25",3*1.25],
+ ["2倍・学びスポ1.75",2*1.75],["2倍・学びスポ1.5",2*1.5],["2倍・学びスポ1.25",2*1.25],["2倍",2],
+ ["学びスポ1.75",1.75],["学びスポ1.5",1.5],["学びスポ1.25",1.25],["学びスポなし",1]];
+function calcExp(e){
+ var targetRank=numVal(e.targetRank),currentRank=numVal(e.currentRank);
+ var hasCum=String(e.cumulative==null?"":e.cumulative).trim()!=="";
+ var cum=hasCum?numVal(e.cumulative):(currentRank?rankToExp(currentRank):0);
+ var targetExp=targetRank?rankToExp(targetRank):0;
+ var need=(targetExp>0&&(hasCum||currentRank))?Math.max(0,targetExp-cum):0;
+ var y=clampInt(e.targetYear,2000,2100),m=clampInt(e.targetMonth,1,12),dd=clampInt(e.targetDay,1,31);
+ var lastDay=new Date(y,m,0).getDate();if(dd>lastDay)dd=lastDay;
+ var targetDate=new Date(y,m-1,dd),now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var days=Math.round((targetDate-today)/86400000)+1;
+ var daily=need>0?Math.ceil(need/Math.max(1,days)):0;
+ var base=e.quest==="custom"?numVal(e.customBase):numVal(e.quest);
+ var luckBonus=Number(e.luckBonus)||1;
+ var manabi=e.manabiEL==="on"?1.65:1;
+ var multi=e.multi==="host"?1.05:e.multi==="guestPass"?0.05:e.multi==="guest"?0:1;
+ var ability=e.ability==="zeele"?zeeleFactor(e.zeeleLuck):1;
+ var perHour=numVal(e.perHour);
+ return{targetRank:targetRank,currentRank:currentRank,cum:cum,hasCum:hasCum,targetExp:targetExp,need:need,
+  days:days,daily:daily,base:base,luckBonus:luckBonus,manabi:manabi,multi:multi,ability:ability,
+  perHour:perHour,perRun:base*luckBonus*manabi*multi*ability};
+}
+function fmtFactor(n){return (Math.round(n*10000)/10000).toString()}
+function expFormulaText(e,c){
+ var multiLabel=e.multi==="host"?" × 1.05（モンパス・ホスト）":e.multi==="guestPass"?" × 0.05（モンパス・ゲスト）":e.multi==="guest"?" × 0（ゲスト・経験値なし）":"";
+ return "1周経験値の土台："+fmtNum(c.base)+" × "+fmtFactor(c.luckBonus)+"（運極ボーナス）"+
+  (e.manabiEL==="on"?" × 1.65（学びEL）":" × 1（学びELなし）")+
+  (e.ability==="zeele"?" × "+fmtFactor(c.ability)+"（経験値アップ・ゼーレのラック"+clampInt(e.zeeleLuck,0,99)+"）":" × 1（経験値アビリティなし）")+
+  multiLabel+" ＝ "+fmtNum(c.perRun)+"（ベル・学びスポット分は下の表の各行で上乗せ）";
+}
+function expTableHtml(c){
+ var rows=EXP_METHODS.map(function(mt){
+  var per=Math.floor(c.perRun*mt[1]);
+  function cell(v){return "<td>"+(per>0&&c.need>0?fmtNum(v):"—")+"</td>"}
+  function cellH(v){return "<td>"+(per>0&&c.need>0&&c.perHour>0?(Math.round(v*10)/10).toLocaleString("ja-JP"):"—")+"</td>"}
+  var dayRuns=per>0?Math.ceil(c.daily/per):0,totalRuns=per>0?Math.ceil(c.need/per):0;
+  return "<tr><td>"+mt[0]+"</td><td>"+fmtNum(per)+"</td>"+cell(dayRuns)+cell(totalRuns)+
+   cellH(c.perHour>0?dayRuns/c.perHour:0)+cellH(c.perHour>0?totalRuns/c.perHour:0)+"</tr>";
+ }).join("");
+ return '<div class="ranktablewrap"><table class="ranktable"><thead><tr>'+
+  '<th scope="col" style="width:26%">周回方法</th><th scope="col">1周経験値</th><th scope="col">1日分（周）</th>'+
+  '<th scope="col">目標まで（周）</th><th scope="col">1日分（h）</th><th scope="col">目標まで（h）</th></tr></thead>'+
+  "<tbody>"+rows+"</tbody></table></div>";
+}
+function expSummaryHtml(c){
+ if(!c.targetRank)return "目標ランクと目標年月日を設定してください。現在のランクまたは累計経験値（「その他」→「ストライカー」で確認）を入力すると、必要経験値と周回数が自動計算されます。";
+ if(!c.hasCum&&!c.currentRank)return "目標ランク"+fmtNum(c.targetRank)+"の目標経験値は <b>"+fmtNum(c.targetExp)+"</b> です。現在のランクまたは累計経験値を入力すると、必要経験値が計算されます。";
+ if(c.need<=0)return "目標ランク"+fmtNum(c.targetRank)+"（目標経験値 <b>"+fmtNum(c.targetExp)+"</b>）にすでに到達しています。";
+ return "目標まであと <b>"+fmtNum(c.need)+" 経験値</b>。残り <b>"+fmtNum(Math.max(0,c.days))+" 日</b>で割ると、1日あたり <b>"+fmtNum(c.daily)+" 経験値</b>が目標です。"+
+  (c.days<1?"<br>目標日が過ぎているため、1日目標は必要経験値の全額で計算しています。":"");
+}
+function refreshExpOutputs(){
+ var e=getExp(),c=calcExp(e);
+ function set(id,v){var el=document.getElementById(id);if(el)el.value=v}
+ set("expTargetExp",c.targetExp?fmtNum(c.targetExp):"");
+ set("expNeed",c.targetExp&&(c.hasCum||c.currentRank)?fmtNum(c.need):"");
+ set("expDaily",c.need>0?fmtNum(c.daily):"");
+ set("expDays",fmtNum(Math.max(0,c.days)));
+ var f=document.getElementById("expFormula");if(f)f.textContent=expFormulaText(e,c);
+ var s=document.getElementById("expResult");if(s)s.innerHTML=expSummaryHtml(c);
+ var t=document.getElementById("expTable");if(t)t.innerHTML=expTableHtml(c);
 }
 function rateText(count,runs){return fmtNum(count)+"回（"+(runs>0?(count/runs*100).toFixed(1):"—")+"％）"}
 function counterCard(it){
@@ -871,6 +989,50 @@ function counterCard(it){
  '<button type="button" class="del" data-counter-act="delete" data-id="'+esc(it.id)+'">'+(counterPendingDelete===it.id?"本当に削除する":"削除")+"</button></div></article>";
  return h;
 }
+function expSectionHtml(){
+ var e=getExp(),c=calcExp(e);
+ function opts(list,val){return list.map(function(o){return '<option value="'+o[0]+'"'+(String(val)===String(o[0])?" selected":"")+">"+o[1]+"</option>"}).join("")}
+ function numOpts(from,to,val,suffix){var a=[];for(var i=from;i<=to;i++)a.push([String(i),i+suffix]);return opts(a,val)}
+ var nowY=new Date().getFullYear();
+ var h='<section class="card" aria-label="ランク・経験値計算"><p class="sum" style="margin-top:0">目標ランク・目標年月日を設定し、現在のランクまたは累計経験値を入力すると自動計算されます。累計経験値はゲーム内の「その他」→「ストライカー」で確認できます。入力した累計経験値を優先し、現在のランクは目安として相互に換算します。</p>'+
+ '<div class="expgrid">'+
+ '<div class="field"><label for="expTargetRank">目標ランク</label><input id="expTargetRank" class="expinput" data-exp="targetRank" type="number" inputmode="numeric" min="1" placeholder="例：2000" value="'+esc(e.targetRank)+'"></div>'+
+ '<div class="field"><label for="expCurrentRank">現在のランク</label><input id="expCurrentRank" class="expinput" data-exp="currentRank" type="number" inputmode="numeric" min="1" placeholder="例：1500" value="'+esc(e.currentRank)+'"></div>'+
+ '<div class="field"><label for="expTargetExp">目標経験値（自動）</label><input id="expTargetExp" type="text" readonly value="'+(c.targetExp?fmtNum(c.targetExp):"")+'" aria-label="目標経験値（自動計算）"></div>'+
+ '<div class="field"><label for="expCumulative">累計経験値</label><input id="expCumulative" class="expinput" data-exp="cumulative" type="number" inputmode="numeric" min="0" placeholder="例：1256696670" value="'+esc(e.cumulative)+'"></div>'+
+ '<div class="field"><label for="expNeed">必要経験値（自動）</label><input id="expNeed" type="text" readonly value="'+(c.targetExp&&(c.hasCum||c.currentRank)?fmtNum(c.need):"")+'" aria-label="必要経験値（自動計算）"></div>'+
+ '<div class="field"><label for="expDaily">1日目標経験値（自動）</label><input id="expDaily" type="text" readonly value="'+(c.need>0?fmtNum(c.daily):"")+'" aria-label="1日目標経験値（自動計算）"></div>'+
+ '</div>'+
+ '<div class="expgrid"><div class="field"><span style="font-size:.8rem;font-weight:800;color:var(--dim)">目標年月日</span><div class="expdate">'+
+ '<select class="expinput" data-exp="targetYear" aria-label="目標年">'+numOpts(nowY-1,nowY+10,e.targetYear,"年")+"</select>"+
+ '<select class="expinput" data-exp="targetMonth" aria-label="目標月">'+numOpts(1,12,e.targetMonth,"月")+"</select>"+
+ '<select class="expinput" data-exp="targetDay" aria-label="目標日">'+numOpts(1,31,e.targetDay,"日")+"</select>"+
+ '</div></div>'+
+ '<div class="field"><label for="expDays">残り日数（自動・今日を含む）</label><input id="expDays" type="text" readonly value="'+fmtNum(Math.max(0,c.days))+'" aria-label="残り日数（自動計算）"></div></div>'+
+ '<details class="expdetails" open><summary class="disp">詳細設定<span class="chev" aria-hidden="true"></span></summary>'+
+ '<div class="expgrid">'+
+ '<div class="field"><label for="expPerHour">1時間あたりの周回数</label><input id="expPerHour" class="expinput" data-exp="perHour" type="number" inputmode="decimal" min="0" step="any" value="'+esc(e.perHour)+'"></div>'+
+ '<div class="field"><label for="expLuckBonus">運極ボーナスの倍率</label><select id="expLuckBonus" class="expinput" data-exp="luckBonus">'+
+  opts([["1","なし（1.00倍）"],["1.01","Lv.1（1.01倍）"],["1.02","Lv.2（1.02倍）"],["1.03","Lv.3（1.03倍）"],["1.04","Lv.4（1.04倍）"],["1.05","Lv.5（1.05倍）"]],e.luckBonus)+"</select></div>"+
+ '<div class="field"><label for="expQuest">周回クエスト</label><select id="expQuest" class="expinput" data-exp="quest">'+
+  opts([["60000","要塞シリーズ（60,000）"],["20000","危地・魔境シリーズ（20,000）"],["8000","魔境・大火山など（8,000）"],["3000","砦・空間など（3,000）"],["1000","極寒の地など（1,000）"],["1000000","ボーナスステージ・要塞（1,000,000）"],["custom","カスタム（下で入力）"]],e.quest)+"</select></div>"+
+ '<div class="field"><label for="expCustomBase">カスタム時の1周の基礎経験値</label><input id="expCustomBase" class="expinput" data-exp="customBase" type="number" inputmode="numeric" min="0" value="'+esc(e.customBase)+'"></div>'+
+ '<div class="field"><label for="expManabi">学びEL（学びの力・特級EL）</label><select id="expManabi" class="expinput" data-exp="manabiEL">'+
+  opts([["on","有効（1.65倍）"],["off","無効（1.00倍）"]],e.manabiEL)+"</select></div>"+
+ '<div class="field"><label for="expMulti">マルチ（モンパス）</label><select id="expMulti" class="expinput" data-exp="multi">'+
+  opts([["solo","ソロ（1.00倍）"],["host","モンパス・ホスト（1.05倍）"],["guestPass","モンパス・ゲスト（経験値の5％）"],["guest","ゲスト・モンパスなし（経験値なし）"]],e.multi)+"</select></div>"+
+ '<div class="field"><label for="expAbility">経験値アップアビリティ</label><select id="expAbility" class="expinput" data-exp="ability">'+
+  opts([["zeele","ゼーレあり（ラック連動）"],["none","なし（1.00倍）"]],e.ability)+"</select></div>"+
+ '<div class="field"><label for="expZeeleLuck">ゼーレのラック（0〜99）</label><input id="expZeeleLuck" class="expinput" data-exp="zeeleLuck" type="number" inputmode="numeric" min="0" max="99" value="'+esc(e.zeeleLuck)+'"></div>'+
+ "</div></details>"+
+ '<div class="resultbox" id="expResult" role="status">'+expSummaryHtml(c)+"</div>"+
+ '<p class="expformula" id="expFormula">'+esc(expFormulaText(e,c))+"</p>"+
+ '<h3 class="disp" style="margin:.9rem 0 0">ノマクエ周回数（周回方法別）</h3>'+
+ '<div id="expTable">'+expTableHtml(c)+"</div>"+
+ '<p class="sum">「1日分」「目標まで」は周回数、「（h）」は1時間あたりの周回数で割った時間です。ベルはエラベルベルの経験値3倍、「2倍」は経験値2倍キャンペーン、学びスポはモンスポット「学びのパワー」の倍率です。詳細設定を変えると表の数値も連動して変わります。</p>'+
+ '<p class="sum">ランク998以降は1ランクあたりの必要経験値が固定（998〜1500：1,443,627／1501〜2000：4,330,881／2001〜2500：12,992,643／2501以降：51,970,572）として換算し、ランク998未満は公開されている節目の累計経験値からの補間です。ゼーレの倍率はラック99で1.5倍、その他は目安です。丸めや仕様変更などにより、<strong>誤差が発生する可能性があります</strong>。</p></section>';
+ return h;
+}
 function viewCounter(){
  var e=counterStore.exp;
  var h=intro("クエストの総周回数・ドロップ数・ラック数と、EX出現数・出現率、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数と発動率を記録できます。「ドロップした」は総周回数・ドロップ数・ラックが1ずつ、「EX出現した」は総周回数とEX出現数が1ずつ増えるので、その周は「1周した」を押さないでください。EXに負けたら追加で「EX敗北 +1」、ラキリザや至宝スポットが発動したら、その周を数えたうえで追加でそれぞれの「+1」を押してください。記録と経験値計算の入力はこのブラウザに保存され、外部には送信されません。");
@@ -883,15 +1045,8 @@ function viewCounter(){
  '<button type="submit" class="btn disp" style="min-height:2.75rem">追加</button></form></section>';
  h+=counterStore.items.length?'<div class="grid grid2" style="margin-top:.75rem">'+counterStore.items.map(counterCard).join("")+"</div>"
    :'<div style="margin-top:.75rem">'+empty("カウンターはまだありません。上の欄にクエスト名・キャラ名を入れて追加してください。")+"</div>";
- h+=secTitle("経験値計算");
- h+='<section class="card" aria-label="経験値計算"><p class="sum" style="margin-top:0">ノーマルクエストなどの経験値を計算します。入力するとその場で結果が変わります。</p>'+
- '<div class="expgrid">'+
- '<div class="field"><label for="expPer">1周あたりの経験値</label><input id="expPer" class="expinput" data-exp="per" type="number" inputmode="numeric" min="0" placeholder="例：10000" value="'+esc(e.per||"")+'"></div>'+
- '<div class="field"><label for="expRuns">周回数</label><input id="expRuns" class="expinput" data-exp="runs" type="number" inputmode="numeric" min="0" placeholder="例：20" value="'+esc(e.runs||"")+'"></div>'+
- '<div class="field"><label for="expCurrent">現在の経験値（任意）</label><input id="expCurrent" class="expinput" data-exp="current" type="number" inputmode="numeric" min="0" placeholder="例：50000" value="'+esc(e.current||"")+'"></div>'+
- '<div class="field"><label for="expTarget">目標経験値（任意）</label><input id="expTarget" class="expinput" data-exp="target" type="number" inputmode="numeric" min="0" placeholder="例：300000" value="'+esc(e.target||"")+'"></div>'+
- '</div><div class="resultbox" id="expResult" role="status">'+expResultHtml()+"</div>"+
- '<p class="sum">必要周回数は「（目標経験値 − 現在の経験値）÷ 1周あたりの経験値」を切り上げて計算します。経験値アップのキャンペーン中は、増えたあとの1周あたり経験値を入れてください。</p></section>';
+ h+=secTitle("ランク・経験値計算");
+ h+=expSectionHtml();
  return h;
 }
 function viewGlossary(){
@@ -917,7 +1072,7 @@ function viewQuiz(){
  if(qz.picked!==null)h+='<p style="margin:1rem 0 0;font-size:.875rem;line-height:1.7"><b class="disp">'+(qz.picked===cur.answer?"正解！":"残念…")+"</b> "+esc(cur.explain)+'</p><button type="button" class="btn disp" id="quizNext" style="margin-top:.75rem;padding:.5rem 1.5rem">'+(qz.index+1>=qz.questions.length?"結果を見る":"次の問題へ")+"</button>";
  return h+"</div>";
 }
-var HELP=[["今日","#a78bfa","今日開催中の件数、モンストの日、終了が近いイベントに加え、書庫など今日のキャンペーン対象属性と、今週・来週のラッキーモンスター（対象8種・期間・ボーナス）をまとめています。最初に開く画面です。"],["カレンダー","#c4b5fd","日付をタップすると、その日の予定の詳細がポップアップで開きます（倍率ボーナス／この日に開始／終了／開催中の順）。詳細の上部に、その日のキャンペーン対象属性（書庫は日替わり属性、公式に属性指定がないものはその旨など）が属性色のバッジで出ます。マスの「ボーナス光」のような表示は、その日の対象属性です。ピンクの「ラキモン」はラッキーモンスター対象期間で、詳細の上部に対象8種が出ます。マス内のチップの色がカテゴリ、「全○件」がその日の件数です。"],["降臨","#fda4af","今日出ている降臨、明日以降の降臨スケジュール、禁忌の獄・覇者の塔などの期間クエストをまとめています。"],["キャンペーン","#5eead4","開催中・開催予定のキャンペーンと、コラボ／ガチャの期間を、終了が近い順に表示します。書庫など日替わりのキャンペーンは、カード内に今日／次回の対象属性と日ごとの属性バッジが出ます。"],["適正","#67e8f9","降臨・クエストごとの適正キャラの所持チェックです。持っているキャラにチェックすると所持率が出て、3体以上で「編成可能」になります。"],["ニュース","#93c5fd","モンストニュースや新情報のまとめです。金曜から木曜までの1週間分を表示し、毎週木曜0:00に切り替わります（2026年12月31日（木）0:00から適用）。各カードのリンクから公式などの情報源を開けます。"],["カウンター","#5eead4","総周回数・ドロップ数・ラック数と運極までの進捗に加え、EX出現数・出現率、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数と発動率を記録できます。経験値計算もできます。記録はこのブラウザに保存されます。"],["用語集","#fcd34d","モンスト用語を検索して意味を確認できます。"],["クイズ","#f9a8d4","モンストの用語や仕様についての4択クイズです。"]];
+var HELP=[["今日","#a78bfa","今日開催中の件数、モンストの日、終了が近いイベントに加え、書庫など今日のキャンペーン対象属性と、今週・来週のラッキーモンスター（対象8種・期間・ボーナス）をまとめています。最初に開く画面です。"],["カレンダー","#c4b5fd","日付をタップすると、その日の予定の詳細がポップアップで開きます（倍率ボーナス／この日に開始／終了／開催中の順）。詳細の上部に、その日のキャンペーン対象属性（書庫は日替わり属性、公式に属性指定がないものはその旨など）が属性色のバッジで出ます。マスの「ボーナス光」のような表示は、その日の対象属性です。ピンクの「ラキモン」はラッキーモンスター対象期間で、詳細の上部に対象8種が出ます。マス内のチップの色がカテゴリ、「全○件」がその日の件数です。"],["降臨","#fda4af","今日出ている降臨、明日以降の降臨スケジュール、禁忌の獄・覇者の塔などの期間クエストをまとめています。"],["キャンペーン","#5eead4","開催中・開催予定のキャンペーンと、コラボ／ガチャの期間を、終了が近い順に表示します。書庫など日替わりのキャンペーンは、カード内に今日／次回の対象属性と日ごとの属性バッジが出ます。"],["適正","#67e8f9","降臨・クエストごとの適正キャラの所持チェックです。持っているキャラにチェックすると所持率が出て、3体以上で「編成可能」になります。"],["ニュース","#93c5fd","モンストニュースや新情報のまとめです。金曜から木曜までの1週間分を表示し、毎週木曜0:00に切り替わります（2026年12月31日（木）0:00から適用）。各カードのリンクから公式などの情報源を開けます。"],["カウンター","#5eead4","総周回数・ドロップ数・ラック数と運極までの進捗に加え、EX出現数・出現率、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数と発動率を記録できます。目標ランク・目標年月日から必要経験値と周回数を出すランク・経験値計算もできます。記録はこのブラウザに保存されます。"],["用語集","#fcd34d","モンスト用語を検索して意味を確認できます。"],["クイズ","#f9a8d4","モンストの用語や仕様についての4択クイズです。"]];
 function viewHelp(){
  var h='<section class="help" aria-label="使い方"><h2 class="disp"><span class="q" aria-hidden="true">?</span>使い方</h2><p style="margin:.5rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)">上のタブで表示を切り替えます。各タブでできることは次のとおりです。</p><dl>'+
  HELP.map(function(e){return '<div><dt class="disp" style="color:'+e[1]+'">'+e[0]+"</dt><dd>"+e[2]+"</dd></div>"}).join("")+"</dl>"+
@@ -925,9 +1080,9 @@ function viewHelp(){
  "<li><strong>運極チェック：</strong>降臨・コラボなどのカードにある「運極チェック」で、運極にしたキャラ名の左の四角をタップします。「運極済み」になり、残りの未達成数が表示されます。キャラ名が表示されていないときは、入力欄に名前を入れて「追加」を押すと自分で足せます。</li>"+
  "<li><strong>適正チェック：</strong>「適正」タブで、持っている適正キャラにチェックを付けます。</li>"+
  "<li><strong>日付メモ：</strong>「カレンダー」タブで日付を選び、下のメモ欄に書いて「メモを保存」を押します。メモのある日はカレンダーのマスに「メモ」と表示されます。空欄にして保存すると削除されます。</li>"+
- "<li><strong>周回カウンター・経験値計算：</strong>「カウンター」タブで、クエストごとの総周回数・ドロップ数・ラック数、EX出現数（出現率）、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数（発動率）を記録できます。「EX出現した」は総周回数も1増えます。EXに負けたら追加で「EX敗北 +1」、ラキリザ・至宝スポットが発動したら追加でそれぞれの「+1」を押してください。経験値計算では、1周あたり経験値と周回数、目標経験値から必要周回数を計算できます。</li>"+
+ "<li><strong>周回カウンター・経験値計算：</strong>「カウンター」タブで、クエストごとの総周回数・ドロップ数・ラック数、EX出現数（出現率）、現在のハマり数、最小・最大ハマり数、EX敗北数、ラキリザ・至宝スポットの発動数（発動率）を記録できます。「EX出現した」は総周回数も1増えます。EXに負けたら追加で「EX敗北 +1」、ラキリザ・至宝スポットが発動したら追加でそれぞれの「+1」を押してください。ランク・経験値計算では、目標ランク・目標年月日と現在のランク（または累計経験値）から、目標経験値・必要経験値・1日目標経験値・残り日数を自動計算し、詳細設定（1時間の周回数、運極ボーナス、周回クエスト、学びEL、マルチ、経験値アップアビリティ、ゼーレのラック）ごとに周回方法別の周回数と時間を表示します。</li>"+
  "<li><strong>保存先：</strong>チェック、メモ、周回カウンターは、このブラウザの中だけに保存されます（外部には送信されません）。別の端末・ブラウザでは引き継がれないので、機種変更などの前には下のバックアップを書き出してください。</li>"+
- "<li><strong>イベント情報：</strong>2026年12月24日 1:47時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
+ "<li><strong>イベント情報：</strong>2026年12月24日 2:01時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
  var marks=store.marks.length,notes=Object.keys(store.notes).length,counters=counterStore.items.length;
  h+='<section class="backup" aria-label="バックアップ"><h2 class="sec disp" style="margin-top:0">記録のバックアップ</h2><p>現在の記録：チェック '+marks+"件／メモ "+notes+"件／カウンター "+counters+'件。書き出したJSONファイルを読み込むと、記録を復元・移行できます。読み込むと現在の記録は置き換わります。</p><div class="row"><button type="button" class="btn disp" id="exportBtn">バックアップを書き出す</button><button type="button" class="btn btn-ghost disp" id="importBtn">バックアップを読み込む</button><input type="file" id="importFile" accept="application/json,.json" class="sr-only" aria-label="バックアップファイルを選ぶ"></div>';
  if(state.importData)h+='<p class="msg">読み込む内容：チェック '+state.importData.marks.length+"件／メモ "+Object.keys(state.importData.notes).length+"件／カウンター "+(state.importData.counters?state.importData.counters.items.length:0)+'件</p><div class="row"><button type="button" class="btn disp" id="importApply">この内容で置き換える</button><button type="button" class="btn btn-ghost disp" id="importCancel">キャンセル</button></div>';
@@ -950,10 +1105,21 @@ function bindView(){
  var ts=document.getElementById("termSearch");
  if(ts)ts.addEventListener("input",function(){state.termQ=ts.value;var pos=ts.selectionStart;render();var n=document.getElementById("termSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
  document.querySelectorAll(".expinput").forEach(function(inp){
-  inp.addEventListener("input",function(){
-   counterStore.exp[inp.getAttribute("data-exp")]=inp.value;saveCounter();
-   var r=document.getElementById("expResult");if(r)r.innerHTML=expResultHtml();
-  });
+  function onExp(){
+   var key=inp.getAttribute("data-exp"),e=getExp();
+   e[key]=inp.value;
+   if(key==="currentRank"&&numVal(inp.value)>0){
+    e.cumulative=String(Math.round(rankToExp(numVal(inp.value))));
+    var cumEl=document.getElementById("expCumulative");if(cumEl)cumEl.value=e.cumulative;
+   }
+   if(key==="cumulative"&&String(inp.value).trim()!==""){
+    e.currentRank=String(expToRank(numVal(inp.value)));
+    var rankEl=document.getElementById("expCurrentRank");if(rankEl)rankEl.value=e.currentRank;
+   }
+   counterStore.exp=e;saveCounter();refreshExpOutputs();
+  }
+  inp.addEventListener("input",onExp);
+  inp.addEventListener("change",onExp);
  });
  var qs=document.getElementById("quizStart");
  if(qs)qs.addEventListener("click",function(){var pool=QUESTIONS.slice();for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=pool[i];pool[i]=pool[j];pool[j]=tmp}state.quiz={questions:pool.slice(0,10),index:0,picked:null,score:0,finished:false};render()});
