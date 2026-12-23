@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#4c1d95">
+<title>モンカレ</title>
+<meta name="application-name" content="モンカレ">
+<meta property="og:title" content="モンカレ">
+<meta name="apple-mobile-web-app-title" content="モンカレ">
+<style>
+:root{--bg:#16102a;--surface:#211842;--text:#efeaff;--dim:#a79fd0;--border:#3b2d6b;--accent:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:radial-gradient(1100px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 420px at -10% 0%,rgba(244,114,182,.14),transparent 55%),var(--bg);color:var(--text);font-family:system-ui,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,input:not([type=checkbox]),textarea{min-height:2rem}
+a{color:#c4b5fd}
+.disp{font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",system-ui,sans-serif}
+main{max-width:48rem;margin:0 auto;padding:0 1rem 3.5rem}
+@media(min-width:640px){main{padding:0 1.5rem 3.5rem}}
+header{display:flex;align-items:center;gap:.75rem;padding-top:1.25rem}
+header .date{font-size:1.5rem;font-weight:800;line-height:1;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin:0}
+header .wd{font-size:1rem;color:var(--dim)}
+.updated{margin:.35rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.5}
+.badge{display:inline-block;border-radius:999px;padding:.15rem .55rem;font-size:11px;font-weight:800;line-height:1.4}
+.badge-monst{background:#fbbf24;color:#451a03}
+.badge-dim{background:rgba(255,255,255,.1);color:var(--dim)}
+.badge-rose{background:rgba(244,63,94,.25);color:#fecdd3}
+.badge-green{background:rgba(16,185,129,.2);color:#a7f3d0}
+.badge-amber{background:rgba(251,191,36,.2);color:#fde68a}
+.badge-accent{background:var(--accent);color:#fff}
+nav.tabs{position:sticky;top:.5rem;z-index:20;margin-top:.75rem;display:flex;gap:.375rem;overflow-x:auto;border-radius:999px;border:1px solid var(--border);background:rgba(29,20,56,.97);padding:.375rem;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{min-height:2.75rem;flex-shrink:0;white-space:nowrap;border:0;border-radius:999px;padding:.6rem 1rem;font-size:15px;font-weight:800;background:rgba(255,255,255,.05);color:#cfc8f5}
+nav.tabs button[aria-selected=true]{background:var(--accent);color:#fff;box-shadow:0 10px 15px -3px rgba(46,16,101,.6);outline:1px solid rgba(196,181,253,.7)}
+.intro{margin-top:1.25rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:.75rem 1rem;font-size:.875rem;line-height:1.7;color:var(--dim)}
+h2.sec{margin:2rem 0 .75rem;display:flex;align-items:center;gap:.6rem;font-size:1.25rem;font-weight:800}
+h2.sec::before{content:"";width:.375rem;height:1.5rem;border-radius:999px;background:#a78bfa;flex-shrink:0}
+h2.sec .count{border-radius:999px;background:rgba(255,255,255,.1);padding:.1rem .6rem;font-size:.75rem;color:var(--dim)}
+.grid{display:grid;gap:.75rem}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1rem}
+@media(min-width:640px){.card{padding:1.25rem}}
+.card h3{margin:.6rem 0 0;font-size:17px;font-weight:800;line-height:1.4}
+.card .sum{margin:.25rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;border:1px solid;padding:.2rem .65rem;font-size:.75rem;font-weight:800}
+.chip i{width:.5rem;height:.5rem;border-radius:999px;display:block}
+.cardtop{display:flex;align-items:flex-start;gap:.5rem}
+.cardtop .status{margin-left:auto;flex-shrink:0}
+.progress{margin-top:.75rem;height:.375rem;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.1)}
+.progress i{display:block;height:100%;border-radius:999px}
+.period{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;font-size:.875rem}
+.period b{font-weight:700}
+.srclink{display:inline-flex;min-height:2rem;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.check{margin-top:.75rem;border-top:1px solid rgba(59,45,107,.7);padding-top:.75rem}
+.checkhead{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.checkhead p{margin:0;font-size:.875rem;font-weight:800}
+.check ul{list-style:none;margin:.25rem 0 0;padding:0}
+.check li{display:flex;align-items:center}
+.check label{display:flex;min-height:2.25rem;flex:1;cursor:pointer;align-items:center;gap:.6rem;padding:.25rem 0}
+.check input[type=checkbox]{width:1.25rem;height:1.25rem;flex-shrink:0;accent-color:#8b5cf6}
+.check .name{font-size:.875rem;font-weight:700}
+.check .done{color:var(--dim);text-decoration:line-through}
+.del{flex-shrink:0;border:0;background:none;border-radius:999px;padding:.5rem;font-size:.75rem;font-weight:700;color:var(--dim);min-height:2.25rem}
+.addform{margin-top:.5rem;display:flex;gap:.5rem}
+.addform input{min-width:0;flex:1;border-radius:999px;border:1px solid var(--border);background:rgba(0,0,0,.25);padding:.4rem .75rem;font-size:.875rem}
+.addform input::placeholder,textarea::placeholder{color:var(--dim)}
+.btn{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:.5rem 1.25rem;font-weight:800;min-height:2.5rem}
+.btn:disabled{opacity:.4}
+.btn-ghost{background:rgba(255,255,255,.1);color:var(--text)}
+.empty{border:1px dashed var(--border);border-radius:1rem;padding:1.5rem 1rem;text-align:center;font-size:.875rem;color:var(--dim)}
+.stats{margin-top:1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.stat{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:.75rem;text-align:center}
+.stat b{display:block;font-size:1.875rem;font-weight:800;line-height:1}
+.stat span{display:block;margin-top:.25rem;font-size:.75rem;font-weight:700;color:var(--dim)}
+.monst-banner{margin-top:.75rem;border:1px solid rgba(252,211,77,.5);background:rgba(251,191,36,.15);border-radius:1rem;padding:.75rem 1rem;text-align:center;font-weight:800;color:#fde68a}
+.next-monst{margin-top:.75rem;text-align:center;font-size:.875rem;font-weight:700;color:rgba(253,230,138,.9)}
+.luck-left{margin-top:.5rem;text-align:center;font-size:.875rem;font-weight:700;color:#fecdd3}
+.compactbox{margin-top:.75rem;border:1px solid rgba(251,113,133,.45);background:var(--surface);border-radius:1rem;overflow:hidden}
+.compactbox summary{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-height:2.75rem;padding:.6rem 1rem;cursor:pointer;font-weight:800;list-style:none}
+.compactbox summary::-webkit-details-marker{display:none}
+.compactbox summary .chev{margin-left:auto;color:var(--dim);font-size:.8rem;font-weight:700;white-space:nowrap}
+.compactbox summary .chev::after{content:"開く ▾"}
+.compactbox[open] summary .chev::after{content:"閉じる ▴"}
+.compactbox .csub{flex-basis:100%;font-size:.75rem;font-weight:700;color:var(--dim);line-height:1.5}
+.clist{list-style:none;margin:0;padding:.25rem .75rem .75rem;display:grid;gap:.375rem}
+@media(min-width:640px){.clist{grid-template-columns:1fr 1fr}}
+.crow{display:flex;align-items:flex-start;gap:.5rem;border:1px solid var(--border);border-radius:.75rem;padding:.5rem .625rem;background:rgba(0,0,0,.18)}
+.crow .cmain{min-width:0;flex:1}
+.crow .ct{margin:0;font-size:.875rem;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+.crow .cp{margin:.15rem 0 0;font-size:.75rem;color:var(--dim);line-height:1.5}
+.crow .cstatus{flex-shrink:0}
+.monthnav{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.monthnav h2{margin:0;font-size:1.5rem;font-weight:800}
+.monthnav button{min-height:2.75rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:.5rem 1.25rem;font-weight:800}
+.filters{margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.375rem}
+.filters .flabel{margin-right:.25rem;font-size:13px;font-weight:800;color:var(--dim)}
+.filters button{min-height:2.25rem;border-radius:999px;border:1px solid rgba(255,255,255,.15);padding:.35rem .9rem;font-size:13px;font-weight:800;background:rgba(255,255,255,.1);color:var(--dim)}
+.filters button[aria-pressed=true]{background:#fff;color:#241547}
+.calnote{margin-top:.75rem;font-size:.75rem;font-weight:700;color:var(--dim);line-height:1.6}
+.cal{margin-top:.5rem;overflow:hidden;border-radius:1rem;border:1px solid var(--border);background:var(--surface)}
+.cal .wdrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--border)}
+.cal .wdrow p{margin:0;padding:.5rem 0;text-align:center;font-size:.75rem;font-weight:800;color:var(--dim)}
+.cal .wdrow p:first-child{color:#fda4af}.cal .wdrow p:last-child{color:#7dd3fc}
+.cal .cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cell{display:flex;min-height:6rem;min-width:0;flex-direction:column;align-items:stretch;gap:.25rem;border:0;border-bottom:1px solid rgba(59,45,107,.5);border-right:1px solid rgba(59,45,107,.5);background:none;padding:.375rem .25rem;text-align:left}
+@media(min-width:640px){.cell{min-height:7rem}}
+.cell.out{opacity:.35}
+.cell.sel{background:rgba(139,92,246,.25)}
+.cell.monst{background:rgba(251,191,36,.1)}
+.cell.sel.monst{background:rgba(139,92,246,.25)}
+.cell .dnum{display:flex;width:1.5rem;height:1.5rem;align-items:center;justify-content:center;align-self:center;border-radius:999px;font-size:.875rem;font-weight:800}
+.cell .dnum.today{background:var(--accent);color:#fff}
+.cell .mtag{align-self:center;white-space:nowrap;max-width:100%;border-radius:999px;background:#fbbf24;padding:0 .1rem;font-size:7px;font-weight:800;line-height:12px;color:#451a03}
+@media(min-width:640px){.cell .mtag{font-size:9px;padding:0 .375rem}}
+.cell .notetag{align-self:center;border-radius:999px;background:rgba(56,189,248,.25);padding:0 .375rem;font-size:9px;font-weight:800;line-height:12px;color:#bae6fd}
+.cell .bonustag{align-self:center;white-space:nowrap;max-width:100%;border-radius:999px;background:rgba(45,212,191,.28);padding:0 .15rem;font-size:8px;font-weight:800;line-height:12px;color:#99f6e4}
+@media(min-width:640px){.cell .bonustag{padding:0 .375rem;font-size:9px}}
+.cell .chips{width:100%}
+.cell .ev{display:block;border-radius:.25rem;padding:0 .25rem;font-size:9px;font-weight:700;line-height:11px;overflow-wrap:anywhere;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:640px){.cell .ev{font-size:10px;line-height:12px}}
+.cell .ev.third{display:none}
+@media(min-width:640px){.cell .ev.third{display:-webkit-box}}
+.cell .total{display:block;text-align:center;font-size:9px;font-weight:800;line-height:12px;color:var(--dim)}
+.legend{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem;font-size:11px;font-weight:700;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:.25rem}
+.legend i{width:1rem;height:.375rem;border-radius:999px;display:block}
+.overlap{margin-top:1rem}
+.overlap .tags{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.375rem}
+.overlap .bar{margin-top:.75rem;display:flex;height:.625rem;width:100%;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.1)}
+.memo{margin-top:1rem}
+.memo textarea{margin-top:.5rem;width:100%;border-radius:.75rem;border:1px solid var(--border);background:rgba(0,0,0,.25);padding:.5rem .75rem;font-size:.875rem;line-height:1.7;resize:vertical}
+.memo .row{margin-top:.5rem;display:flex;align-items:center;gap:.75rem}
+.memo .cnt{margin-left:auto;font-size:.75rem;color:var(--dim)}
+.saved{font-size:.75rem;font-weight:700;color:#6ee7b7}
+.sheetwrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.sheetwrap{align-items:center;padding:1rem}}
+.sheetbg{position:absolute;inset:0;border:0;background:rgba(0,0,0,.7)}
+.sheet{position:relative;display:flex;max-height:88dvh;width:100%;max-width:42rem;flex-direction:column;overflow:hidden;border-radius:1.5rem 1.5rem 0 0;border:1px solid rgba(167,139,250,.4);background:#1d1438;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+@media(min-width:640px){.sheet{border-radius:1.5rem}}
+.sheethead{display:flex;align-items:flex-start;gap:.75rem;border-bottom:1px solid var(--border);padding:1rem 1.25rem .75rem}
+.sheethead .big{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;font-size:1.5rem;font-weight:800;line-height:1}
+.sheethead .sub{font-size:1rem;color:var(--dim)}
+.sheethead .tags{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.375rem}
+.xbtn{display:flex;width:2.5rem;height:2.5rem;flex-shrink:0;align-items:center;justify-content:center;border:0;border-radius:999px;background:rgba(255,255,255,.1);font-size:1.125rem;font-weight:800}
+.sheetbody{overflow-y:auto;padding:1rem 1.25rem}
+.sheetbody h3{margin:0 0 .5rem;display:flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:800}
+.sheetbody h3::before{content:"";width:.375rem;height:1.25rem;border-radius:999px;background:#a78bfa}
+.group{margin-bottom:1.25rem}.group:last-child{margin-bottom:.25rem}
+.sheetitem{list-style:none;margin:0;padding:0;display:grid;gap:.625rem}
+.sheetitem li{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:.875rem}
+.sheetitem .t{margin:.5rem 0 0;font-size:16px;font-weight:800;line-height:1.4}
+.sheetitem .s{margin:.25rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.sheetitem .p{margin:.5rem 0 0;font-size:.875rem;font-weight:700}
+.sheetitem .meta{margin:.375rem 0 0;font-size:13px;line-height:1.7;color:var(--dim)}
+.notebanner{margin-bottom:1rem;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.1);border-radius:1rem;padding:.75rem 1rem}
+.notebanner p{margin:0;font-size:.875rem;line-height:1.7;white-space:pre-wrap}
+.notebanner .h{font-weight:800;color:#bae6fd;margin-bottom:.25rem}
+.sheetfoot{display:flex;gap:.5rem;border-top:1px solid var(--border);padding:.75rem 1.25rem calc(.75rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheetfoot button{min-height:2.75rem;flex:1;border-radius:999px;padding:.5rem 1rem;font-weight:800}
+.sheetfoot .nav{border:1px solid var(--border);background:rgba(255,255,255,.05)}
+.search{width:100%;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:.65rem 1rem;font-size:.875rem}
+.terms{margin:1rem 0 0;display:grid;gap:.75rem}
+@media(min-width:640px){.terms{grid-template-columns:1fr 1fr}}
+.term{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1rem}
+.term dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem}
+.term dt b{font-size:1rem;font-weight:800}
+.term dt .r{font-size:.75rem;color:var(--dim)}
+.term dt .c{margin-left:auto}
+.term dd{margin:.375rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.quizbox{border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1.25rem}
+.quizbox.center{text-align:center;padding:1.5rem}
+.choices{margin-top:1rem;display:grid;gap:.5rem}
+.choices button{border:1px solid var(--border);background:rgba(0,0,0,.2);border-radius:.75rem;padding:.75rem 1rem;text-align:left;font-size:.875rem;font-weight:700;min-height:2.75rem}
+.choices button.right{border-color:#34d399;background:rgba(16,185,129,.2);color:#d1fae5}
+.choices button.wrong{border-color:#fb7185;background:rgba(244,63,94,.2);color:#ffe4e6}
+.help{margin-top:1.25rem;border:1px solid rgba(167,139,250,.4);background:var(--surface);border-radius:1.5rem;padding:1rem}
+@media(min-width:640px){.help{padding:1.25rem}}
+.help h2{margin:0;display:flex;align-items:center;gap:.6rem;font-size:1.25rem;font-weight:800}
+.help .q{display:flex;width:2rem;height:2rem;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);font-size:1rem;color:#fff}
+.help dl{margin:1rem 0 0;display:grid;gap:.75rem 1.5rem}
+@media(min-width:640px){.help dl{grid-template-columns:1fr 1fr}}
+.help dl>div{display:flex;align-items:flex-start;gap:.6rem}
+.help dt{width:6rem;flex-shrink:0;border-radius:999px;background:rgba(255,255,255,.07);padding:.25rem .5rem;text-align:center;font-size:13px;font-weight:800}
+.help dd{margin:0;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.help h3{margin:1.25rem 0 0;border-top:1px solid var(--border);padding-top:1rem;font-size:1rem;font-weight:800}
+.help ul{margin:.6rem 0 0;padding:0;list-style:none;display:grid;gap:.6rem;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.help strong{color:var(--text)}
+.backup{margin-top:1rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:1rem}
+.backup p{font-size:.875rem;line-height:1.7;color:var(--dim)}
+.backup .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.msg{margin-top:.75rem;font-size:.875rem;font-weight:700}
+footer{margin-top:3rem;border-top:1px solid var(--border);padding-top:1.25rem;text-align:center}
+footer .src{font-size:.75rem;line-height:1.7;color:var(--dim)}
+footer .credit{margin-top:.75rem;font-size:.875rem;font-weight:700}
+footer .toollink{display:inline-flex;align-items:center;gap:.4rem;margin-top:.85rem;min-height:2.75rem;border:1px solid rgba(167,139,250,.55);background:rgba(124,58,237,.22);border-radius:999px;padding:.55rem 1.15rem;font-size:.9rem;font-weight:800;color:#e9e2ff;text-decoration:none}
+footer .toollink:active{background:rgba(124,58,237,.4)}
+footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
+.newslead{margin-top:1.25rem;border:1px solid rgba(147,197,253,.45);background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(124,58,237,.18)),var(--surface);border-radius:1rem;padding:1rem}
+@media(min-width:640px){.newslead{padding:1.25rem}}
+.newslead h2{margin:.5rem 0 0;font-size:1.25rem;font-weight:800;line-height:1.45}
+.newslead p{margin:.5rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.newslist{margin:.75rem 0 0;padding-left:1.15rem;display:grid;gap:.45rem;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.newslist li::marker{color:#93c5fd}
+.newslist strong{color:var(--text)}
+.newslinks{margin-top:.85rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+.perfhead{margin:1rem 0 0;font-size:.875rem;font-weight:800;color:#bfdbfe}
+.perflist{margin:.45rem 0 0;padding-left:1.15rem;display:grid;gap:.45rem;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.perflist li::marker{color:#f9a8d4}
+.perflist strong{color:var(--text)}
+.attrbox{margin-top:.75rem;border:1px solid rgba(94,234,212,.35);background:rgba(0,0,0,.22);border-radius:.75rem;padding:.65rem .75rem}
+.attrlabel{margin:0;font-size:.75rem;font-weight:800;color:#99f6e4}
+.attrfocus{margin:.45rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;font-size:.95rem;font-weight:800;line-height:1.5}
+.attrbadge{border:1px solid;font-size:12px;padding:.18rem .6rem}
+.attrdetail{font-size:.8rem;color:var(--dim);font-weight:700}
+.attrsched{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.375rem}
+.attrday{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--border);border-radius:999px;padding:.2rem .35rem .2rem .6rem;background:rgba(255,255,255,.04);font-size:.75rem;font-weight:700}
+.attrday .attrbadge{font-size:11px;padding:.05rem .45rem}
+.attrday.today{border-color:#fbbf24;box-shadow:0 0 0 1px rgba(251,191,36,.55)}
+.attrday.past{opacity:.45}
+.attrday .adetail{color:var(--dim);font-size:.7rem;padding-right:.25rem}
+.attrnote{margin:.55rem 0 0;font-size:.75rem;line-height:1.6;color:var(--dim)}
+.attrdetails{margin-top:.6rem}
+.attrdetails summary{cursor:pointer;font-size:.8rem;font-weight:800;color:#99f6e4;min-height:2rem;display:flex;align-items:center}
+.stagelist{list-style:none;margin:.25rem 0 0;padding:0;display:grid;gap:.3rem;font-size:.8rem;line-height:1.6}
+.stagelist li{display:flex;gap:.6rem;flex-wrap:wrap;border-top:1px solid rgba(59,45,107,.6);padding-top:.3rem}
+.stagelist li.today{color:#fde68a;font-weight:800}
+.stagelist b{flex-shrink:0}
+.stagenames{font-size:.9rem}
+.targetbanner{margin-bottom:1rem;border:1px solid rgba(94,234,212,.4);background:rgba(45,212,191,.08);border-radius:1rem;padding:.75rem 1rem}
+.tbhead{margin:0;font-weight:800;font-size:.95rem}
+.tbrow{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin-top:.5rem;font-size:.85rem}
+.tbrow .tbtitle{font-weight:700}
+.tbrow .tbnote{color:var(--dim);font-size:.75rem;font-weight:700}
+.todaytargets{margin-top:.75rem;border:1px solid rgba(94,234,212,.4);background:var(--surface);border-radius:1rem;padding:.75rem 1rem}
+.cell .bonustag.attr{font-size:7px;padding:0 .1rem}
+@media(min-width:640px){.cell .bonustag.attr{font-size:9px;padding:0 .375rem}}
+.attrlegend{margin-top:.75rem;display:flex;flex-wrap:wrap;align-items:center;gap:.375rem;font-size:11px;font-weight:700;color:var(--dim)}
+.luckybox{margin-top:.75rem;border:1px solid rgba(244,114,182,.5);background:linear-gradient(135deg,rgba(244,114,182,.14),rgba(124,58,237,.12)),var(--surface);border-radius:1rem;padding:.75rem 1rem}
+.luckyhead{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem}
+.luckyhead .tbhead{color:#fbcfe8}
+.luckyperiod{font-size:.8rem;font-weight:800;color:#f9a8d4}
+.luckygroup{margin-top:.6rem}
+.luckygroup p{margin:0;font-size:.75rem;font-weight:800;color:var(--dim)}
+.luckynames{margin-top:.35rem;display:grid;grid-template-columns:1fr 1fr;gap:.375rem}
+@media(min-width:640px){.luckynames{grid-template-columns:repeat(4,1fr)}}
+.luckyname{border:1px solid rgba(244,114,182,.45);background:rgba(0,0,0,.22);border-radius:.75rem;padding:.45rem .5rem;text-align:center;font-size:.875rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.luckyname.new{border-color:#f472b6;background:rgba(244,114,182,.18);color:#fce7f3}
+.luckynext{margin-top:.7rem;border-top:1px solid rgba(244,114,182,.3);padding-top:.6rem}
+.luckybonus{margin:.6rem 0 0;padding-left:1.1rem;display:grid;gap:.25rem;font-size:.8rem;line-height:1.65;color:var(--dim)}
+.luckybonus li::marker{color:#f472b6}
+.luckybonus strong{color:var(--text)}
+.cell .luckytag{align-self:center;white-space:nowrap;max-width:100%;border-radius:999px;background:rgba(244,114,182,.3);padding:0 .05rem;font-size:7px;font-weight:800;line-height:12px;color:#fbcfe8}
+@media(min-width:640px){.cell .luckytag{padding:0 .375rem;font-size:9px}}
+.cell .luckytag.switch{background:#ec4899;color:#fff}
+.luckybanner{margin-bottom:1rem;border:1px solid rgba(244,114,182,.45);background:rgba(244,114,182,.1);border-radius:1rem;padding:.75rem 1rem}
+.luckybanner .tbhead{color:#fbcfe8}
+.counterform{display:grid;gap:.5rem;margin-top:.75rem}
+@media(min-width:640px){.counterform{grid-template-columns:1fr 9rem auto;align-items:end}}
+.field{display:grid;gap:.3rem}
+.field label{font-size:.8rem;font-weight:800;color:var(--dim)}
+.field input{width:100%;min-width:0;border-radius:.75rem;border:1px solid var(--border);background:rgba(0,0,0,.25);padding:.55rem .75rem;font-size:1rem}
+.field input::placeholder{color:var(--dim)}
+.cstats{margin-top:.75rem}
+.cstats b{font-size:1.5rem}
+.countbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.countbtns button{flex:1 1 8.5rem;min-height:2.75rem}
+.countbtns .btn-ghost{flex-basis:7rem}
+.luckedit{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.75rem;font-size:.875rem;font-weight:700;color:var(--dim)}
+.luckedit input{width:5.5rem;border-radius:.75rem;border:1px solid var(--border);background:rgba(0,0,0,.25);padding:.45rem .6rem;font-size:1rem;text-align:center}
+.expgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem}
+@media(max-width:420px){.expgrid{grid-template-columns:1fr}}
+.resultbox{margin-top:1rem;border:1px solid rgba(94,234,212,.4);background:rgba(45,212,191,.08);border-radius:.75rem;padding:.75rem 1rem;font-size:.95rem;line-height:1.8}
+.resultbox b{color:#99f6e4}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.loading{margin-top:1.25rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;padding:2rem 1rem;text-align:center}
+.loading .spin{width:2.25rem;height:2.25rem;margin:0 auto;border-radius:999px;border:3px solid rgba(167,139,250,.3);border-top-color:#a78bfa;animation:spin .8s linear infinite}
+.loading p{margin:.85rem 0 0;font-size:.9rem;font-weight:800;color:var(--dim)}
+.loading .skl{margin:1.25rem auto 0;max-width:22rem;display:grid;gap:.5rem}
+.loading .skl i{display:block;height:.8rem;border-radius:999px;background:rgba(255,255,255,.08);animation:pulse 1.2s ease-in-out infinite}
+.loading .skl i:nth-child(2){width:72%;margin:0 auto}
+.loading .skl i:nth-child(3){width:52%;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.loading .spin,.loading .skl i{animation:none}}
+.noticewrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:1rem}
+.noticewrap[hidden]{display:none}
+.noticebg{position:absolute;inset:0;border:0;background:rgba(8,4,20,.78)}
+.notice{position:relative;width:100%;max-width:26rem;max-height:88dvh;overflow-y:auto;border:1px solid rgba(167,139,250,.45);background:#1d1438;border-radius:1.25rem;padding:1.25rem;box-shadow:0 25px 50px rgba(0,0,0,.55)}
+.notice h2{margin:0 2.5rem 0 0;font-size:1.125rem;font-weight:800}
+.notice ul{margin:.85rem 0 0;padding-left:1.15rem;display:grid;gap:.55rem;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.notice li::marker{color:#a78bfa}
+.notice strong{color:var(--text)}
+.notice .contact{margin:1rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)}
+.notice .close{position:absolute;top:.75rem;right:.75rem;display:flex;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;border:0;border-radius:999px;background:rgba(255,255,255,.1);font-size:1.125rem;font-weight:800}
+.notice .ok{margin-top:1.1rem;width:100%;min-height:2.75rem;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;padding:.65rem 1rem}
+.notice .termslink{margin-top:.5rem;width:100%;min-height:2.75rem;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.06);color:#e9e2ff;font-weight:800;padding:.65rem 1rem}
+.termsbox{margin:1rem auto 0;max-width:40rem;border:1px solid var(--border);background:var(--surface);border-radius:1rem;text-align:left;overflow:hidden}
+.termsbox summary{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.65rem 1rem;cursor:pointer;font-weight:800;list-style:none}
+.termsbox summary::-webkit-details-marker{display:none}
+.termsbox summary .chev{margin-left:auto;color:var(--dim);font-size:.8rem;font-weight:700;white-space:nowrap}
+.termsbox summary .chev::after{content:"開く ▾"}
+.termsbox[open] summary .chev::after{content:"閉じる ▴"}
+.termsbody{padding:0 1rem 1rem;font-size:.875rem;line-height:1.75;color:var(--dim)}
+.termsbody p{margin:.5rem 0 0}
+.termsbody h3{margin:1.1rem 0 0;font-size:.95rem;font-weight:800;color:var(--text)}
+.termsbody ul{margin:.35rem 0 0;padding-left:1.15rem;display:grid;gap:.3rem}
+.termsbody li::marker{color:#a78bfa}
+.termsbody strong{color:var(--text)}
+.termsbody .termsdate{margin-top:1.1rem;border-top:1px solid var(--border);padding-top:.75rem;font-size:.75rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div style="min-width:0;flex:1">
+<p class="date disp" id="headDate"></p>
+<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 1:26（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
+</div>
+</header>
+<nav class="tabs disp" role="tablist" aria-label="表示切り替え" id="tabbar"></nav>
+<div id="view" aria-busy="true"><div class="loading" role="status" aria-label="読み込み中"><div class="spin" aria-hidden="true"></div><p class="disp">読み込み中…</p><div class="skl" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+<noscript><p class="intro">このページの表示にはJavaScriptが必要です。ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
+<footer>
+<p class="src">情報源: モンスト公式サイト・GameWith・AppMedia等（各項目のリンク先）。期間や内容は変更される場合があります。最新情報は公式サイトでご確認ください。</p>
+<details class="termsbox" id="termsBox">
+<summary class="disp">ご利用にあたって（利用規約・免責）<span class="chev" aria-hidden="true"></span></summary>
+<div class="termsbody">
+<p>「モンカレ」は、個人が趣味で作っている<strong>非公式のファンツール</strong>です。厳しいルールではありませんが、みんなが気持ちよく使えるよう、最低限のお願いをまとめました。使う前に、軽く目を通してもらえると嬉しいです。</p>
+<h3 class="disp">1. 非公式サイトです</h3>
+<ul>
+<li>モンスト公式・MIXIとは関係ありません。公式サイトと誤解させるような使い方はしないでください。</li>
+<li>ゲーム名・キャラクター名などの権利は、それぞれの権利者にあります。</li>
+</ul>
+<h3 class="disp">2. 情報は目安として見てください</h3>
+<ul>
+<li>公式サイトや攻略サイトなどをもとにまとめていますが、間違い・変更・反映の遅れがあるかもしれません。</li>
+<li>開催期間や報酬など、大事な確認は<strong>公式サイト</strong>でお願いします。</li>
+<li>このサイトの利用によって生じた損害（イベントの取り逃しやオーブの使用など）について、作成者は責任を負いませんのでご了承ください。</li>
+</ul>
+<h3 class="disp">3. 共有は歓迎です</h3>
+<ul>
+<li>リンクの共有は自由です。SNSでの紹介も大歓迎で、スクリーンショットも個人利用や紹介の範囲で自由にどうぞ。</li>
+<li>ただし、内容を改変して自分のものとして配布したり、サイトを丸ごとコピーして自作のように見せたり、販売・有料配布したりするのはやめてください。</li>
+</ul>
+<h3 class="disp">4. やめてほしいこと</h3>
+<ul>
+<li>サイトへの妨害・改ざん、過度なアクセス、その他ほかの人の迷惑になる行為。</li>
+<li>チートなどの不正行為や、法令・モンスト公式の規約に反する目的での利用。</li>
+</ul>
+<h3 class="disp">5. チェックとメモについて</h3>
+<ul>
+<li>運極・適正チェック、日付メモ、周回カウンターと経験値計算の入力は、<strong>このブラウザの中だけ</strong>に保存され、外部には送信されません。</li>
+<li>ブラウザのデータ削除などで消えることがあるので、大事な記録は「使い方」タブのバックアップをご利用ください。</li>
+<li>メモ欄にパスワードなどの大切な個人情報は書かないでください。</li>
+</ul>
+<h3 class="disp">6. 変更・終了について</h3>
+<ul>
+<li>内容は予告なく変更したり、一時停止・終了したりする場合があります。</li>
+<li>このお願いも必要に応じて見直すことがあります。変更後は、このページに掲載した時点から新しい内容が適用されます。</li>
+</ul>
+<h3 class="disp">7. 間違いを見つけたら</h3>
+<p>情報の間違いや気になる点があれば、作成者 THANABIOS（<a href="https://x.com/_thanabios_" target="_blank" rel="noreferrer" aria-label="作成者THANABIOSのXアカウントを開く">@_thanabios_</a>）まで教えてください。できる範囲で直しますが、返信や修正をお約束できない場合もあります。権利者の方からのご指摘には、速やかに対応します。</p>
+<p class="termsdate">制定：2026年12月23日</p>
+</div>
+</details>
+<p class="credit disp">作成者: THANABIOS（<a href="https://x.com/_thanabios_" target="_blank" rel="noreferrer" aria-label="作成者THANABIOSのXアカウントを開く">@_thanabios_</a>）</p>
+<p style="margin:0"><a class="toollink disp" href="https://is.gd/aNTF4d" target="_blank" rel="noreferrer" aria-label="厳選アドバイザーを開く">厳選アドバイザーはこちら<span class="arr" aria-hidden="true">↗</span></a></p>
+</footer>
+</main>
+<div id="sheet"></div>
+<div class="noticewrap" id="noticeWrap" hidden>
+<button class="noticebg" type="button" data-notice-close aria-label="注意書きを閉じる"></button>
+<div class="notice" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+<h2 class="disp" id="noticeTitle">ご利用の前に</h2>
+<button class="close" type="button" data-notice-close aria-label="閉じる">×</button>
+<p class="contact" style="margin-top:.6rem">厳しいルールではありませんが、使う前に軽く目を通してください。この案内は初回だけ表示されます。同じ内容は、ページ下部の「ご利用にあたって」でもいつでも見られます。</p>
+<ul>
+<li>このサイトは<strong>非公式のファンツール</strong>です。モンスト公式とは関係ありません。</li>
+<li>情報には<strong>間違いや反映の遅れ</strong>があるかもしれません。イベントの期間や内容が変更される場合もあります。</li>
+<li>大事な<strong>期限</strong>は、念のため<strong>公式情報</strong>でも確認してください。</li>
+<li><strong>リンクの共有は自由</strong>です。ただし、内容を改変して自分のものとして配布するのはやめてください。</li>
+<li>チェックやメモは<strong>各自のブラウザに保存</strong>され、外部には送信されません。</li>
+<li>内容は<strong>予告なく変更・終了</strong>する場合があります。</li>
+<li>このサイトの利用によって生じた損害について、<strong>作成者は責任を負いません</strong>のでご了承ください。</li>
+</ul>
+<p class="contact">連絡先: 作成者 THANABIOS（<a href="https://x.com/_thanabios_" target="_blank" rel="noreferrer" aria-label="作成者THANABIOSのXアカウントを開く">@_thanabios_</a>）</p>
+<button class="ok disp" type="button" data-notice-close id="noticeOk">わかった</button>
+<button class="termslink disp" type="button" data-notice-close data-open-terms>ページ下部でも見る</button>
+</div>
+</div>
+<script>
+var ITEMS=[{"id":185,"title":"覇者の塔","category":"quest","summary":"覇者の塔シーズンズも開催され、クリア報酬でオーブなどを獲得できる。","startAt":"2026-12-07T12:00:00","endAt":"2026-12-25T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261203_2.html"},{"id":186,"title":"降臨: 無明（超究極兵）","category":"descent","summary":"超究極兵クエストで、重力バリアと転送壁への対応が重要になる。","startAt":"2026-12-11T19:00:00","endAt":null,"sourceName":"AppMedia","sourceUrl":"https://appmedia.jp/monst/80649607","targets":["無明"],"recommended":["大典太光世","カグヤ","炭治郎＆禰豆子","アルセーヌ","エル"]},{"id":187,"title":"1体無料ガチャ開催記念！引用ポストキャンペーン","category":"campaign","summary":"公式Xをフォローして引用ポストすると、即時抽選でえらべるPay最大1万円分が当たる。アドベントカレンダーチャレンジも12月27日11:59までで、三玖編は12月22日12:00〜12月27日11:59、四葉編は12月24日12:00、五月編は12月25日12:00に開始し、いずれも12月27日11:59まで。","startAt":"2026-12-17T18:00:00","endAt":"2026-12-27T11:59:00","sourceName":"オリコンニュース","sourceUrl":"https://www.oricon.co.jp/pressrelease/3140071/"},{"id":188,"title":"オーブ大増量祭","category":"campaign","summary":"Webショップのオーブが増量されストライクシールが付き、ポイントも2倍になる。","startAt":"2026-12-17T19:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_4.html"},{"id":189,"title":"五等分の花嫁ログインスタンプ","category":"campaign","summary":"ログインで木属性★6「仲良し兄妹のクリスマス 上杉風太郎＆らいは」を1日11体受け取れる。","startAt":"2026-12-18T04:00:00","endAt":"2026-12-29T03:59:00","sourceName":"今日もなにかやってる","sourceUrl":"https://nanika-yatteru.com/monst-gotoubun-christmas-2026/"},{"id":190,"title":"五等分の花嫁クリスマスコラボ","category":"collab","summary":"無料1体確定ガチャやコラボクエスト、「五等分のクリスマスBOX」などが開催中（2027年1月2日11:59まで）。コラボ降臨は初クリアで各オーブ5個、スコアポイント5倍。SNS引用ポスト・アドベントカレンダーチャレンジは12月27日11:59までで、三玖編ミニゲームは12月22日12:00に開始し、四葉編は12月24日12:00、五月編は12月25日12:00に開始する（いずれも12月27日11:59まで）。","startAt":"2026-12-18T12:00:00","endAt":"2027-01-02T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_2.html","targets":["中野一花＆中野四葉","中野二乃＆三玖","中野五月＆上杉らいは"]},{"id":191,"title":"ガチャ『モンストクリスマス×五等分の花嫁』","category":"gacha","summary":"★6「中野一花α（火）」「中野二乃α（水）」「中野三玖α（木）」「中野四葉α（光）」「中野五月α（闇）」が登場し、10連でEXおまけグッジョブが付く。","startAt":"2026-12-18T12:00:00","endAt":"2027-01-02T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_2.html"},{"id":192,"title":"ガチャ『五等分の花嫁』（復刻）","category":"gacha","summary":"復刻コラボガチャ。★6「中野一花（光）」「中野二乃（闇）」「中野三玖（水）」「中野四葉（木）」「中野五月（火）」が排出される。","startAt":"2026-12-18T12:00:00","endAt":"2027-01-02T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_2.html"},{"id":193,"title":"ガチャ『1体確定！モンストクリスマス×五等分の花嫁』","category":"gacha","summary":"おひとり様1回限り無料で、クリスマス仕様の五つ子α5体（火・水・木・光・闇）のうち1体が確定で排出される。","startAt":"2026-12-18T12:00:00","endAt":"2027-01-02T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_2.html"},{"id":199,"title":"かならず当たる！超・獣神くじ","category":"campaign","summary":"1日1回オーブ5個で最大7回応募でき、応募でトク玉1個がもらえる年末年始くじ。第4回抽選は本日12月23日4:00〜11:59、受取は本日12:00〜12月28日3:59。応募は12月26日3:59まで、開催は12月28日3:59まで。","startAt":"2026-12-19T12:00:00","endAt":"2026-12-28T03:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":200,"title":"ガチャ『トク玉で引ける！オールスター感謝ガチャ』","category":"gacha","summary":"超・獣神くじへの応募で獲得したトク玉1個で引ける感謝ガチャ。","startAt":"2026-12-19T12:00:00","endAt":"2027-01-11T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":205,"title":"ガチャ『マイベストワンガチャ』","category":"gacha","summary":"超・獣神くじ1等当選で引けるガチャで、期間終了後は引けなくなる。","startAt":"2026-12-20T12:00:00","endAt":"2027-01-11T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":206,"title":"ガチャ『マイベストテンガチャ』","category":"gacha","summary":"超・獣神くじ2等当選で引けるガチャで、期間終了後は引けなくなる。","startAt":"2026-12-20T12:00:00","endAt":"2027-01-11T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":207,"title":"ガチャ『初獲得★6確定ガチャ』","category":"gacha","summary":"超・獣神くじ3等当選で引ける、限定も排出される初獲得★6確定ガチャ。","startAt":"2026-12-20T12:00:00","endAt":"2027-01-11T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":210,"title":"禁忌の獄","category":"quest","summary":"一ノ獄～三十ノ獄と禁忌の獄〜深淵〜が登場し、覇者の塔・序制覇が挑戦条件。","startAt":"2026-12-21T12:00:00","endAt":"2027-01-08T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_1.html"},{"id":211,"title":"神獣の聖域 金卵排出率2倍","category":"campaign","summary":"12月22日0:00開始（12月31日23:59まで）。神獣の聖域の対象クエスト最終ステージで、金卵の排出率が2倍になる。本日12月23日の対象は★5セイミー・★5ゲルナンド・★5ガラゴーラ・★5ブルリオ・★5ミューラン。","startAt":"2026-12-22T00:00:00","endAt":"2026-12-31T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":212,"title":"降臨: イプエクティ（黎絶）","category":"descent","summary":"絶級降臨スケジュールで黎絶クエストが出現する。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-23T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["イプエクティ"]},{"id":213,"title":"降臨: ハナレコグニ（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-23T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ハナレコグニ"]},{"id":214,"title":"降臨: ポットスターラー（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-23T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ポットスターラー"]},{"id":215,"title":"ガチャ『復刻モンストクリスマス2016&2017&2018』","category":"gacha","summary":"クリスマス仕様のキャラクターが再登場する復刻ガチャ。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_3.html"},{"id":216,"title":"ガチャ『復刻モンストクリスマス2019』","category":"gacha","summary":"クリスマス仕様のキャラクターが再登場する復刻ガチャ。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_3.html"},{"id":217,"title":"ガチャ『復刻モンストクリスマス2020』","category":"gacha","summary":"クリスマス仕様のキャラクターが再登場する復刻ガチャ。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_3.html"},{"id":218,"title":"ガチャ『復刻モンストクリスマス2021』","category":"gacha","summary":"クリスマス仕様のキャラクターが再登場する復刻ガチャ。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_3.html"},{"id":219,"title":"ガチャ『復刻モンストクリスマス2024』","category":"gacha","summary":"クリスマス仕様のキャラクターが再登場する復刻ガチャ。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_3.html"},{"id":220,"title":"ガチャ『復刻モンストクリスマス2025』","category":"gacha","summary":"クリスマス仕様のキャラクターが再登場する復刻ガチャ。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_3.html"},{"id":221,"title":"デイリー真獣神玉を求めて","category":"quest","summary":"本日12月23日0:00開始（12月29日23:59まで）。1日1回挑戦できる強化進化クエストで、真獣神玉30個を集められる。","startAt":"2026-12-23T00:00:00","endAt":"2026-12-29T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":222,"title":"降臨: アフェレデイン（黎絶）","category":"descent","summary":"絶級降臨スケジュールで黎絶クエストが出現する。","startAt":"2026-12-23T12:00:00","endAt":"2026-12-24T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["アフェレデイン"],"recommended":["エリス"]},{"id":223,"title":"復刻クリスマス期間限定クエスト（追憶の書庫）","category":"quest","summary":"12月24日0:00開始。過去に登場したクリスマス仕様の期間限定クエストが追憶の書庫に再登場する。対象は★4めりぃらいす・★5ジングルベルン1225・★5茂見ノ木かざり・★5ホイップで、初クリアで各オーブ1個を獲得できる。","startAt":"2026-12-24T00:00:00","endAt":"2026-12-25T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261218_3.html"},{"id":224,"title":"次回モンストニュース","category":"news","announcedAt":"2026-12-17","summary":"次回モンストニュースは12月24日（木）16:00から配信予定。","startAt":"2026-12-24T16:00:00","endAt":null,"sourceName":"AppMedia","sourceUrl":"https://appmedia.jp/monst/80661943"},{"id":225,"title":"降臨: アンビリデ（黎絶・木属性・★6）","category":"descent","summary":"木属性★6の新黎絶「溶ナル混濁」が初登場。真獣神化は「傾ク曖昧ノ幻像 アンビリデ」で必要素材は真獣神玉50個。性能は反射・幻妖・超バランス型、アビリティAGB／超マインスイーパーM／超反減速壁／ソウルスティールL、ゲージAB／フェイタルキラー、SS12+8（スピードとパワーアップ＆ふれた敵の弱点倍率を一定期間アップ）。轟絶1種以上クリアで挑戦でき、初クリアでオーブ2個とアンビリデ10体を獲得できる。","startAt":"2026-12-26T19:00:00","endAt":"2026-12-27T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_6.html","targets":["アンビリデ"]},{"id":226,"title":"黎絶初勝利ミッション","category":"campaign","summary":"期間中に木属性★6のアンビリデ（黎絶）に初勝利すると、真碧神玉10個を獲得できる。","startAt":"2026-12-26T19:00:00","endAt":"2027-01-26T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_6.html"},{"id":227,"title":"モンストカウントダウン 2026⇒2027 – ENCORE –","category":"event","summary":"サナギ新宿で開催され、22時30分から公式YouTubeで生配信される。","startAt":"2026-12-31T20:00:00","endAt":"2027-01-01T02:00:00","sourceName":"BtoBプラットフォーム","sourceUrl":"https://b2b-ch.infomart.co.jp/news/detail.page?IMNEWS1=7107719"},{"id":228,"title":"降臨: 中野一花＆四葉（火属性・★5→進化★6）","category":"descent","summary":"五等分の花嫁クリスマスコラボの究極降臨。進化後は「ゲレンデを駆ける五つ子 中野一花＆四葉」（火属性・★6・貫通）。ダメージウォール／地雷／転送壁／ブロックに対応し、友情は超強反射衝撃波12、SS（14ターン）は自強化＆ふれた味方のHP回復＆SS短縮。初クリアでオーブ5個、スコアポイント5倍。","startAt":null,"endAt":null,"sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["中野一花＆中野四葉"]},{"id":229,"title":"降臨: 中野二乃＆三玖（闇属性・★5→進化★6）","category":"descent","summary":"五等分の花嫁クリスマスコラボの究極降臨。進化後は「氷上で煌めく五つ子 中野二乃＆三玖」（闇属性・★6・反射）。重力バリア／ワープ／地雷／ブロックに対応し、友情は超強ラウンドスパーク、SS（20ターン）は自強化＆ふれた敵の弱点倍率アップ＆稀に遅延。初クリアでオーブ5個、スコアポイント5倍。","startAt":null,"endAt":null,"sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["中野二乃＆三玖"]},{"id":230,"title":"降臨: 中野五月＆上杉らいは（水属性・★5→進化★6）","category":"descent","summary":"五等分の花嫁クリスマスコラボの究極降臨。進化後は「二人で作る冬の思い出 中野五月＆上杉らいは」（水属性・★6・反射）。重力バリア／地雷／ウィンド／減速壁に対応し、友情は回復拡大爆破弾、SS（18ターン）は自強化＆ヒーリングウォール展開＆ふれた味方にガイド付与。初クリアでオーブ5個、スコアポイント5倍。","startAt":null,"endAt":null,"sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["中野五月＆上杉らいは"]},{"id":231,"title":"コラボスターターパック（五等分の花嫁・1,000円）","category":"campaign","summary":"おひとり様1回限り1,000円。火属性★6「笑顔届けるちびっこサンタ 中野家の五つ子（獣神化・貫通）」×1に、エラベルベル×1・スタミナミン×1・獣神玉×3・獣竜玉×1・獣神竜各属性×5・オクケンチー各属性×10・タスX各属性×10が付く。同梱キャラは重力バリア／ダメージウォール／減速壁／ワープ対応のサポート役で、SSは味方バフ＆アクセラレータ化、コラボ期間中は運極扱い。","startAt":"2026-12-18T12:00:00","endAt":"2027-01-02T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_2.html"},{"id":234,"title":"追憶の書庫 金卵排出率2倍","category":"campaign","summary":"追憶の書庫の対象クエスト（日替わり属性・最高難易度）で、金卵の排出率が2倍になる。対象属性は12月24日火・12月25日光・12月26日水・12月27日闇・12月28日木。運極作りのチャンス。","startAt":"2026-12-24T00:00:00","endAt":"2026-12-28T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_3.html"},{"id":235,"title":"追憶の書庫 書庫ポイント消費0","category":"campaign","summary":"追憶の書庫の対象クエスト（日替わり属性）で、書庫ポイントの消費が0になる。12月22日は闇属性、本日12月23日は火属性が対象で、本日23:59で終了する。12月24日からは追憶の書庫 金卵排出率2倍（24日火・25日光・26日水・27日闇・28日木）が始まる。","startAt":"2026-12-19T00:00:00","endAt":"2026-12-23T23:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_3.html"},{"id":241,"title":"クエストサーチ活用ミッション","category":"campaign","summary":"クエストサーチを使用してクエストをクリアするとオーブ1個がもらえる（12月26日3:59まで、報酬受取期限は12月28日3:59まで）。","startAt":"2026-12-21T04:00:00","endAt":"2026-12-26T03:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_3.html"},{"id":242,"title":"タイムシフト活用ミッション","category":"campaign","summary":"タイムシフトしたクエストをクリアするとオーブ1個がもらえる（報酬受取期限は2027年1月2日3:59まで）。","startAt":"2026-12-26T04:00:00","endAt":"2026-12-31T03:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_3.html"},{"id":243,"title":"コラボ開催記念！キャラ育成パック（3,000円）","category":"campaign","summary":"モンストWebショップ限定・おひとり様1回限り3,000円。オーブ50個・わくわくミン5個・わくわくステッキ5個・わくわくミンEL1個。","startAt":"2026-12-18T12:00:00","endAt":"2027-01-02T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_3.html"},{"id":244,"title":"ジュリエット真獣神化解禁（光属性・★6）","category":"event","summary":"12月22日12:00に解禁済み。光属性★6「ネクロマンス・ジュリエット」へ真獣神化できるようになる。クリスマス仕様「ネクロプレゼント・ジュリエット」も真獣神化可。必要素材は真獣神玉×500。貫通・魔王族・超バランス型で、超アンチ重力バリア／超反ダメージウォール／マインスイーパーM／超反風／SSターン短縮／超SSターン加速に対応。SS（12+8ターン）は速度とパワーがアップし、ふれた敵の弱点が一定期間すべて出現する。","startAt":"2026-12-22T12:00:00","endAt":null,"sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_7.html"},{"id":245,"title":"五等分のクリスマスBOX","category":"event","summary":"五等分の花嫁クリスマスコラボ期間中に開催されるBOX企画。","startAt":"2026-12-18T12:00:00","endAt":"2027-01-02T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_2.html"},{"id":246,"title":"五つ子アドベントカレンダーチャレンジ","category":"campaign","summary":"SNSミニゲーム企画。全員分の締切は12月27日11:59までで、三玖編は12月22日12:00〜12月27日11:59、四葉編は12月24日12:00、五月編は12月25日12:00に開始し、いずれも12月27日11:59まで。","startAt":"2026-12-18T12:00:00","endAt":"2026-12-27T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_2.html"},{"id":247,"title":"招待感謝バッジ報酬（真獣神玉×100）","category":"campaign","summary":"招待が成立した友だちがログイン対象期間中にログインすると、真獣神玉100個の報酬を受け取れる（報酬受取期間は2027年1月13日3:59まで）。","startAt":"2026-12-18T04:00:00","endAt":"2027-01-12T03:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":1003,"title":"降臨: ドゥームズデイ（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-23T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ドゥームズデイ"]},{"id":1004,"title":"降臨: ビッグクランチ（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-23T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ビッグクランチ"]},{"id":1005,"title":"降臨: ディジェン（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-23T12:00:00","endAt":"2026-12-24T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ディジェン"]},{"id":1006,"title":"降臨: ベジテパラ（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-23T12:00:00","endAt":"2026-12-24T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ベジテパラ"]},{"id":1007,"title":"降臨: ファイト（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-23T12:00:00","endAt":"2026-12-24T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ファイト"]},{"id":1008,"title":"降臨: ロール（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-23T12:00:00","endAt":"2026-12-24T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ロール"]},{"id":1009,"title":"降臨: キャローネ（黎絶）","category":"descent","summary":"絶級降臨スケジュールで黎絶クエストが出現する。","startAt":"2026-12-24T12:00:00","endAt":"2026-12-25T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["キャローネ"]},{"id":1010,"title":"降臨: サバイール（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-24T12:00:00","endAt":"2026-12-25T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["サバイール"]},{"id":1011,"title":"降臨: ディクエクス（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-24T12:00:00","endAt":"2026-12-25T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ディクエクス"]},{"id":1012,"title":"降臨: パライソ（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-24T12:00:00","endAt":"2026-12-25T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["パライソ"]},{"id":1013,"title":"降臨: レース（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-24T12:00:00","endAt":"2026-12-25T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["レース"]},{"id":1014,"title":"降臨: プロポバテ（黎絶）","category":"descent","summary":"絶級降臨スケジュールで黎絶クエストが出現する。","startAt":"2026-12-25T12:00:00","endAt":"2026-12-26T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["プロポバテ"]},{"id":1015,"title":"降臨: ジャーム（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-25T12:00:00","endAt":"2026-12-26T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ジャーム"]},{"id":1016,"title":"降臨: カカゴセデク（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-25T12:00:00","endAt":"2026-12-26T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["カカゴセデク"]},{"id":1017,"title":"降臨: 桃源郷（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-25T12:00:00","endAt":"2026-12-26T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["桃源郷"]},{"id":1018,"title":"降臨: クラフト（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-25T12:00:00","endAt":"2026-12-26T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["クラフト"]},{"id":1019,"title":"降臨: セレボラ（黎絶）","category":"descent","summary":"絶級降臨スケジュールで黎絶クエストが出現する。","startAt":"2026-12-26T12:00:00","endAt":"2026-12-27T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["セレボラ"]},{"id":1020,"title":"降臨: ママゴアシ（轟絶）","category":"descent","summary":"絶級降臨スケジュールで轟絶クエストが出現する。","startAt":"2026-12-26T12:00:00","endAt":"2026-12-27T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ママゴアシ"]},{"id":1021,"title":"降臨: ミステリー（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-26T12:00:00","endAt":"2026-12-27T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ミステリー"]},{"id":1022,"title":"降臨: ストラテジー（爆絶）","category":"descent","summary":"絶級降臨スケジュールで爆絶クエストが出現する。","startAt":"2026-12-26T12:00:00","endAt":"2026-12-27T11:59:00","sourceName":"GameWith","sourceUrl":"https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/3054","targets":["ストラテジー"]},{"id":249,"title":"ガチャ『STARLIGHT MIRAGE』","category":"gacha","summary":"12月22日12:00開始（12月24日11:59まで）。光属性キャラクターのみ排出され、真獣神化が可能になるジュリエットと、獣神化・改が可能になった宮本武蔵の排出確率が超UPする。","startAt":"2026-12-22T12:00:00","endAt":"2026-12-24T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261221_1.html"},{"id":250,"title":"超・獣神くじ 第4回抽選・受取","category":"campaign","summary":"本日12月23日の第4回抽選は4:00〜11:59、受取は12:00〜12月28日3:59。応募全体は12月26日3:59まで、開催は12月28日3:59まで。","startAt":"2026-12-23T04:00:00","endAt":"2026-12-28T03:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261217_5.html"},{"id":251,"title":"破界の星墓 期間限定ミッション","category":"campaign","summary":"ミッション「破界の星墓を制覇せよ」の挑戦は本日12月23日11:59まで。達成で一括称号「破界の星墓 第3期初回制覇者」を獲得でき、報酬の受取期限は12月24日3:59まで。12:00以降は、初めて突破したBATTLEも突破数にカウントされず、突破報酬も獲得できない。","startAt":"2026-12-01T12:00:00","endAt":"2026-12-23T11:59:00","sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261126_1.html"},{"id":252,"title":"Google Play Games対応開始","category":"news","announcedAt":"2026-12-21","summary":"本日12月23日からGoogle Play Gamesに対応し、Windows PCでもプレイできるようになった。一部機能には制限があるため、詳細は公式お知らせで確認。","startAt":"2026-12-23T00:00:00","endAt":null,"sourceName":"モンスト公式","sourceUrl":"https://www.monster-strike.com/news/20261221_2.html"}];
+ITEMS.forEach(function(it){if(!it.targets)it.targets=[];if(!it.recommended)it.recommended=[]});
+var TERMS=[{"term":"運極","reading":"うんきょく","category":"基本","body":"ラック99の状態。同じキャラを集めてラックを最大まで上げた完成形で、運枠として周回に連れて行くのが定番。"},{"term":"ラック","reading":"らっく","category":"基本","body":"キャラの「運」の数値。高いほどクエストクリア時の宝箱が増えやすくなり、99が最大。"},{"term":"モンストの日","reading":"もんすとのひ","category":"基本","body":"毎月10日・20日・30日。ラック引き換えなどのボーナスが用意される特別な日。"},{"term":"適正キャラ","reading":"てきせいきゃら","category":"基本","body":"クエストのギミックに対応し、属性相性や火力面でも活躍できるキャラ。編成の基準になる。"},{"term":"ギミック","reading":"ぎみっく","category":"クエスト","body":"クエストごとに出現する仕掛けの総称。重力バリアやダメージウォールなど、対応アビリティがないと苦戦する。"},{"term":"重力バリア","reading":"じゅうりょくばりあ","category":"クエスト","body":"触れると動きが鈍るバリア。アンチ重力バリア持ちなら影響を受けずに動ける。"},{"term":"ダメージウォール","reading":"だめーじうぉーる","category":"クエスト","body":"触れるとダメージを受ける壁。アンチダメージウォールで無効化できる。"},{"term":"ワープ","reading":"わーぷ","category":"クエスト","body":"触れると別の場所へ飛ばされる仕掛け。アンチワープで防げる。"},{"term":"地雷","reading":"じらい","category":"クエスト","body":"触れると爆発してダメージを受ける。マインスイーパー持ちは回収して攻撃力が上がる。"},{"term":"ブロック","reading":"ぶろっく","category":"クエスト","body":"敵の周囲などを囲む壁。アンチブロック持ちはすり抜けられる。"},{"term":"減速壁","reading":"げんそくかべ","category":"クエスト","body":"触れると速度が落ちる壁。アンチ減速壁で無効化できる。"},{"term":"転送壁","reading":"てんそうかべ","category":"クエスト","body":"触れると反対側の壁へ転送される。アンチ転送壁で防げる。"},{"term":"魔法陣","reading":"まほうじん","category":"クエスト","body":"触れると味方を強化したり敵を弱体化させたりする陣。アンチ魔法陣で悪影響を防げる。"},{"term":"降臨クエスト","reading":"こうりんくえすと","category":"クエスト","body":"期間限定で出現するボス戦。クリアでボスキャラが手に入り、運極作りの主戦場になる。"},{"term":"超究極","reading":"ちょうきゅうきょく","category":"クエスト","body":"高難易度の降臨クエスト。初クリアでオーブがもらえることが多い。"},{"term":"轟絶・黎絶","reading":"ごうぜつ・れいぜつ","category":"クエスト","body":"最上位クラスの高難易度クエスト。挑戦条件や特殊ルールがあり、適正編成が重要。"},{"term":"禁忌の獄","reading":"きんきのごく","category":"クエスト","body":"期間限定の高難易度コンテンツ。多くのステージを制覇すると豪華報酬が手に入る。"},{"term":"覇者の塔","reading":"はしゃのとう","category":"クエスト","body":"期間限定で登場する塔型コンテンツ。登るほど報酬が豪華になる。"},{"term":"追憶の書庫","reading":"ついおくのしょこ","category":"クエスト","body":"過去の降臨クエストにいつでも挑戦できる場所。運極作りの補完に使う。"},{"term":"タイムシフト","reading":"たいむしふと","category":"クエスト","body":"降臨クエストの出現時間をずらして挑戦できる機能。出現時間に遊べないときの味方。"},{"term":"反射・貫通","reading":"はんしゃ・かんつう","category":"キャラ","body":"撃種の種類。反射は敵に当たって跳ね返り、貫通は敵をすり抜けて進む。"},{"term":"友情コンボ","reading":"ゆうじょうこんぼ","category":"キャラ","body":"味方に触れると発動する攻撃やサポート。火力の柱になるキャラも多い。"},{"term":"ストライクショット（SS）","reading":"すとらいくしょっと","category":"キャラ","body":"ターン経過で溜まる必殺技。ボス戦の決め手になることが多い。"},{"term":"獣神化","reading":"じゅうしんか","category":"キャラ","body":"進化・神化の先にある強化形態。獣神玉などの素材を使って変化させる。"},{"term":"真獣神化","reading":"しんじゅうしんか","category":"キャラ","body":"一部の降臨キャラなどが到達できるさらに上の形態。真獣神玉が必要。"},{"term":"わくわくの実","reading":"わくわくのみ","category":"キャラ","body":"キャラに付けて能力を強化する実。加撃系や同族系など種類が豊富。"},{"term":"英雄の書","reading":"えいゆうのしょ","category":"キャラ","body":"使うと英雄の証が解放され、わくわくの実をもう1つ付けられるようになるアイテム。"},{"term":"戦型の書","reading":"せんけいのしょ","category":"キャラ","body":"キャラの戦型（パワー・スピード・バランス・砲撃）を強化するアイテム。"},{"term":"コネクトスキル","reading":"こねくとすきる","category":"キャラ","body":"編成条件を満たすと発動する追加スキル。条件を満たす編成作りが鍵。"},{"term":"守護獣","reading":"しゅごじゅう","category":"キャラ","body":"クエスト中に呼び出して助けてもらえる存在。バリアや回復など効果はさまざま。"},{"term":"オーブ","reading":"おーぶ","category":"アイテム","body":"ガチャを引くための貴重な通貨。クエスト初クリアやキャンペーンで集める。"},{"term":"トク玉","reading":"とくだま","category":"アイテム","body":"対象ガチャを1回引ける玉。イベントやミッションの報酬で手に入ることが多い。"},{"term":"獣神玉","reading":"じゅうしんだま","category":"アイテム","body":"獣神化に必要な素材。属性ごとの玉も存在する。"},{"term":"スタミナ","reading":"すたみな","category":"基本","body":"クエスト挑戦に消費するポイント。時間で回復し、ミラクルミンでも回復できる。"},{"term":"マルチプレイ","reading":"まるちぷれい","category":"基本","body":"最大4人で協力してクエストに挑む遊び方。報酬が増えるボーナスもある。"},{"term":"ラッキーモンスター","reading":"らっきーもんすたー","category":"基本","body":"毎週月曜4:00に切り替わる、対象8種のキャラ。運極の種類数に応じて、ラック引き換え割引・書庫ポイント増加・宝箱追加などのボーナスが発動する。「今日」タブとカレンダーで対象を確認できる。"},{"term":"属性相性","reading":"ぞくせいあいしょう","category":"基本","body":"火は木に、木は水に、水は火に強い。光と闇は互いに弱点で、与えるダメージが増える。"},{"term":"運枠","reading":"うんわく","category":"基本","body":"報酬を増やすために運極キャラを入れる編成枠。周回効率を上げる定番の工夫。"},{"term":"周回","reading":"しゅうかい","category":"基本","body":"同じクエストを繰り返しクリアして、キャラや素材を集めること。"}];
+var QUESTIONS=[{"q":"「モンストの日」はいつ？","choices":["毎月1日・15日","毎月10日・20日・30日","毎週日曜日","毎月末日"],"answer":1,"explain":"モンストの日は毎月10日・20日・30日。ラック引き換えなどのボーナスがある。"},{"q":"「運極」のラックはいくつ？","choices":["50","75","90","99"],"answer":3,"explain":"ラック99が最大で、これを運極と呼ぶ。"},{"q":"火属性が強い相手の属性は？","choices":["水属性","木属性","光属性","闇属性"],"answer":1,"explain":"火は木に強く、水に弱い。木は水に、水は火に強い。"},{"q":"光属性と闇属性の関係は？","choices":["光が一方的に強い","闇が一方的に強い","互いに弱点でダメージが増える","相性はない"],"answer":2,"explain":"光と闇は互いに弱点属性で、与えるダメージが増える。"},{"q":"重力バリアに対応するアビリティは？","choices":["アンチワープ","マインスイーパー","アンチ重力バリア","アンチブロック"],"answer":2,"explain":"アンチ重力バリア持ちは重力バリアの影響を受けずに動ける。"},{"q":"地雷を回収して攻撃力が上がるアビリティは？","choices":["マインスイーパー","アンチダメージウォール","飛行","アンチ魔法陣"],"answer":0,"explain":"マインスイーパーは地雷を回収でき、攻撃力がアップする。"},{"q":"SSの正式名称は？","choices":["スーパースキル","ストライクショット","スペシャルストライク","ストロングショット"],"answer":1,"explain":"SSはストライクショット。ターン経過で溜まる必殺技。"},{"q":"味方に触れると発動する攻撃は？","choices":["友情コンボ","コネクトスキル","守護獣スキル","ソウルスキル"],"answer":0,"explain":"友情コンボは味方に触れることで発動する。"},{"q":"マルチプレイの最大人数は？","choices":["2人","3人","4人","5人"],"answer":2,"explain":"マルチは最大4人で協力できる。"},{"q":"ガチャを引くための通貨は？","choices":["コイン","オーブ","トク玉だけ","スタミナ"],"answer":1,"explain":"オーブがガチャの通貨。トク玉でも対象ガチャを引ける。"},{"q":"「貫通」タイプの特徴は？","choices":["敵に当たって跳ね返る","敵をすり抜けて進む","壁で止まる","味方を貫通する"],"answer":1,"explain":"貫通は敵をすり抜け、反射は敵に当たって跳ね返る。"},{"q":"獣神化に必要な素材は？","choices":["獣神玉","真獣神玉だけ","英雄の書","戦型の書"],"answer":0,"explain":"獣神化には獣神玉などの素材が必要。真獣神化には真獣神玉を使う。"},{"q":"ダメージウォールに対応するアビリティは？","choices":["アンチ減速壁","アンチ転送壁","アンチダメージウォール","アンチワープ"],"answer":2,"explain":"アンチダメージウォールで壁のダメージを無効化できる。"},{"q":"過去の降臨クエストに挑戦できる場所は？","choices":["覇者の塔","追憶の書庫","禁忌の獄","未開の大地"],"answer":1,"explain":"追憶の書庫では過去の降臨クエストにいつでも挑戦できる。"},{"q":"わくわくの実をもう1つ付けられるようにするアイテムは？","choices":["戦型の書","英雄の書","コネクトスキルの書","獣神玉"],"answer":1,"explain":"英雄の書で英雄の証が解放され、実の枠が増える。"},{"q":"キャラの戦型に含まれないものは？","choices":["パワー型","スピード型","バランス型","回復型"],"answer":3,"explain":"戦型はパワー・スピード・バランス・砲撃の4種類。"},{"q":"降臨クエストの出現時間をずらして挑戦できる機能は？","choices":["タイムシフト","書庫ポイント","ラック引き換え","かりモン"],"answer":0,"explain":"タイムシフトで出現時間をずらして挑戦できる。"},{"q":"ワープに対応するアビリティは？","choices":["アンチブロック","アンチワープ","飛行","マインスイーパー"],"answer":1,"explain":"アンチワープ持ちはワープで飛ばされない。"},{"q":"クエスト中に呼び出して助けてもらえる存在は？","choices":["守護獣","ラッキーモンスター","運枠","フレンド"],"answer":0,"explain":"守護獣はクエスト中に呼び出せる助っ人。"},{"q":"編成条件を満たすと発動するスキルは？","choices":["友情コンボ","コネクトスキル","ストライクショット","アビリティ"],"answer":1,"explain":"コネクトスキルは編成条件を満たすと発動する。"},{"q":"「運枠」とは？","choices":["運極キャラを入れる報酬アップ用の枠","ガチャの運試し枠","フレンド専用枠","守護獣の枠"],"answer":0,"explain":"運極キャラを入れて報酬を増やすための編成枠。"},{"q":"ブロックをすり抜けられるアビリティは？","choices":["アンチ魔法陣","アンチブロック","アンチ減速壁","飛行"],"answer":1,"explain":"アンチブロック持ちはブロックをすり抜けられる。"},{"q":"対象ガチャを1回引ける玉は？","choices":["獣神玉","真獣神玉","トク玉","オーブ玉"],"answer":2,"explain":"トク玉は対象ガチャを1回引けるアイテム。"},{"q":"減速壁に対応するアビリティは？","choices":["アンチ転送壁","アンチ減速壁","アンチ重力バリア","アンチワープ"],"answer":1,"explain":"アンチ減速壁で減速壁の影響を受けなくなる。"}];
+var META={collab:{label:"コラボ",color:"#f9a8d4",bg:"rgba(244,114,182,.18)"},gacha:{label:"ガチャ",color:"#fcd34d",bg:"rgba(251,191,36,.16)"},descent:{label:"降臨",color:"#fda4af",bg:"rgba(251,113,133,.18)"},quest:{label:"クエスト",color:"#67e8f9",bg:"rgba(34,211,238,.15)"},campaign:{label:"キャンペーン",color:"#5eead4",bg:"rgba(45,212,191,.15)"},event:{label:"イベント",color:"#c4b5fd",bg:"rgba(167,139,250,.18)"},news:{label:"ニュース",color:"#93c5fd",bg:"rgba(96,165,250,.16)"}};
+var PRIO={collab:0,descent:1,gacha:2,quest:3,campaign:4,event:5,news:6};
+var WD=["日","月","火","水","木","金","土"];
+var LSKEY="monst-calendar-shared-v1";
+function loadStore(){try{var s=JSON.parse(localStorage.getItem(LSKEY)||"{}");return{marks:Array.isArray(s.marks)?s.marks:[],notes:(s.notes&&typeof s.notes==="object")?s.notes:{}}}catch(e){return{marks:[],notes:{}}}}
+var store=loadStore();
+function saveStore(){try{localStorage.setItem(LSKEY,JSON.stringify(store))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function todayJst(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){var d=new Date();return keyOf(d.getFullYear(),d.getMonth()+1,d.getDate())}}
+var TODAY=todayJst();
+function parseKey(k){var p=k.split("-").map(Number);return{y:p[0],m:p[1],d:p[2]}}
+function keyOf(y,m,d){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function addDays(k,n){var p=parseKey(k),dt=new Date(Date.UTC(p.y,p.m-1,p.d+n));return keyOf(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())}
+function diffDays(a,b){var x=parseKey(a),y=parseKey(b);return Math.round((Date.UTC(y.y,y.m-1,y.d)-Date.UTC(x.y,x.m-1,x.d))/86400000)}
+function wdOf(k){var p=parseKey(k);return WD[new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay()]}
+function dk(iso){return iso?iso.slice(0,10):null}
+function fmtDT(iso){if(!iso)return"";var k=iso.slice(0,10),p=parseKey(k),t=iso.slice(11,16);return p.m+"/"+p.d+"("+wdOf(k)+")"+(t&&t!=="00:00"?" "+t:"")}
+function fmtPeriod(it){if(it.category==="news")return it.startAt?fmtDT(it.startAt):"日程は公式で確認";if(it.startAt&&it.endAt)return fmtDT(it.startAt)+" 〜 "+fmtDT(it.endAt);if(it.startAt)return fmtDT(it.startAt)+" 〜";if(it.endAt)return "〜 "+fmtDT(it.endAt);return "期間は公式で確認"}
+function activeOn(it,day){var s=dk(it.startAt),e=dk(it.endAt);if(it.category==="news")return s===day;if(!s&&!e)return false;if(s&&day<s)return false;if(e&&day>e)return false;return true}
+function statusOf(it){var s=dk(it.startAt),e=dk(it.endAt);if(it.category==="news")return null;if(e&&e<TODAY)return{label:"終了",urgent:false};if(s&&s>TODAY){var d=diffDays(TODAY,s);return{label:d===1?"明日開始":d+"日後に開始",urgent:false}}if(e){var d2=diffDays(TODAY,e);if(d2===0)return{label:"本日終了",urgent:true};if(d2===1)return{label:"明日終了",urgent:true};return{label:"あと"+d2+"日",urgent:d2<=3}}return{label:"開催中",urgent:false}}
+function isBonus(it){return /わくわくの実|経験値[^。]*[0-9]倍|スコア報酬[^。]*[0-9]倍|メダル[^。]*[0-9]倍|金卵[^。]*[0-9]倍|排出率[^。]*[0-9]倍|スタミナバック|書庫ポイント[^。]*消費0/.test(it.title+" "+(it.summary||""))}
+/* 日替わり対象（属性・ステージ）。書庫系と神獣の聖域は公式発表の表どおり。
+   英雄の神殿は曜日で挑める神殿が変わるため推定。ノーマル・守護獣の森・マルチは属性指定の発表なし。 */
+var ATTRS={"火":{color:"#fecaca",bg:"rgba(220,38,38,.32)",border:"#ef4444"},"水":{color:"#bae6fd",bg:"rgba(2,132,199,.35)",border:"#38bdf8"},"木":{color:"#bbf7d0",bg:"rgba(22,163,74,.32)",border:"#4ade80"},"光":{color:"#451a03",bg:"#facc15",border:"#fde047"},"闇":{color:"#e9d5ff",bg:"rgba(126,34,206,.45)",border:"#a855f7"}};
+var DAILY_TARGET={
+235:{kind:"attr",label:"書庫ポイント消費0の対象属性（日替わり）",note:"対象は毎日0:00に切り替わります。「Xの覚醒」等は対象外です（公式発表）。",days:{"2026-12-23":["火"]}},
+234:{kind:"attr",label:"金卵排出率2倍の対象属性（日替わり）",note:"各クエストの最高難易度が対象で、毎日0:00に切り替わります。「Xの覚醒」等は対象外です（公式発表）。",days:{"2026-12-24":["火"],"2026-12-25":["光"],"2026-12-26":["水"],"2026-12-27":["闇"],"2026-12-28":["木"]}},
+211:{kind:"stage",label:"その日の対象ステージ（最終ステージ）",note:"属性ではなく、日ごとに5ステージが対象になります。同じ組み合わせが5日後に再登場します（公式発表）。",days:{"2026-12-23":["セイミー","ゲルナンド","ガラゴーラ","ブルリオ","ミューラン"],"2026-12-24":["レキオウ","トウマ・リー","ルウ・イン","ロッコウ","タオダオ"],"2026-12-25":["ロシーダ","ツァイロン","アスト","リルディ","パンニ"],"2026-12-26":["リウ・イン","ラシード","ミュア","エシカル","テンリン"],"2026-12-27":["ハトリー","ワイヤード","ティグノス","ウィル","エティカ"],"2026-12-28":["セイミー","ゲルナンド","ガラゴーラ","ブルリオ","ミューラン"],"2026-12-29":["レキオウ","トウマ・リー","ルウ・イン","ロッコウ","タオダオ"],"2026-12-30":["ロシーダ","ツァイロン","アスト","リルディ","パンニ"],"2026-12-31":["リウ・イン","ラシード","ミュア","エシカル","テンリン"]}},
+};
+function attrBadge(a){var m=ATTRS[a];return '<span class="badge attrbadge" style="color:'+m.color+";background:"+m.bg+";border-color:"+m.border+'">'+a+"属性</span>"}
+function attrBadges(list){return list.map(attrBadge).join(" ")}
+function fmtDayShort(day){var p=parseKey(day);return p.m+"/"+p.d+"("+wdOf(day)+")"}
+function targetOf(it){return DAILY_TARGET[it.id]||null}
+function targetAttrsOn(it,day){var t=targetOf(it);return t&&t.kind==="attr"&&t.days[day]?t.days[day]:null}
+function targetBlock(it){
+ var t=targetOf(it);if(!t)return"";
+ if(t.kind==="note")return '<div class="attrbox"><p class="attrlabel">'+t.label+'</p><p class="attrnote" style="margin-top:.35rem">'+t.note+(t.sourceUrl?' <a class="srclink" href="'+esc(t.sourceUrl)+'" target="_blank" rel="noreferrer" aria-label="'+esc(it.title+"の"+t.sourceName)+"を開く\">"+esc(t.sourceName)+" ↗</a>":"")+"</p></div>";
+ var days=Object.keys(t.days).sort();
+ var focus=t.days[TODAY]?TODAY:(days.filter(function(d){return d>TODAY})[0]||null);
+ var h='<div class="attrbox"><p class="attrlabel">'+t.label+(t.est?' <span class="badge badge-amber">推定</span>':"")+"</p>";
+ if(focus){var when=focus===TODAY?"今日":diffDays(TODAY,focus)===1?"明日":"次回";
+  if(t.kind==="attr")h+='<p class="attrfocus"><span>'+when+" "+fmtDayShort(focus)+"は</span>"+attrBadges(t.days[focus])+(t.detail&&t.detail[focus]?'<span class="attrdetail">'+t.detail[focus]+"</span>":"")+"</p>";
+  else h+='<p class="attrfocus"><span>'+when+" "+fmtDayShort(focus)+'の対象</span><span class="stagenames">'+t.days[focus].join("・")+"</span></p>";}
+ if(t.kind==="attr"){
+  h+='<div class="attrsched" aria-label="日ごとの対象属性一覧">'+days.map(function(d){
+   return '<span class="attrday'+(d===TODAY?" today":d<TODAY?" past":"")+'"><span>'+fmtDayShort(d)+(d===TODAY?" 今日":"")+"</span>"+attrBadges(t.days[d])+(t.detail&&t.detail[d]?'<span class="adetail">'+t.detail[d]+"</span>":"")+"</span>"}).join("")+"</div>";
+ }else{
+  h+='<details class="attrdetails"><summary>日ごとの対象ステージ一覧（'+days.length+'日分）</summary><ul class="stagelist">'+days.map(function(d){
+   return '<li'+(d===TODAY?' class="today"':"")+'><b>'+fmtDayShort(d)+(d===TODAY?" 今日":"")+"</b><span>"+t.days[d].join("・")+"</span></li>"}).join("")+"</ul></details>";
+ }
+ return h+'<p class="attrnote">'+t.note+"</p></div>";
+}
+function targetLine(it,day){
+ var t=targetOf(it);if(!t)return"";
+ if(t.kind==="attr"&&t.days[day])return '<p class="attrfocus" style="font-size:.9rem"><span>'+(t.est?"この日に挑める神殿は":"この日の対象は")+"</span>"+attrBadges(t.days[day])+(t.est?"":"<span>クエスト</span>")+(t.detail&&t.detail[day]?'<span class="attrdetail">'+t.detail[day]+(t.est?"（推定）":"")+"</span>":t.est?'<span class="attrdetail">（推定）</span>':"")+"</p>";
+ if(t.kind==="stage"&&t.days[day])return '<p class="attrfocus" style="font-size:.9rem"><span>この日の対象ステージ</span><span class="stagenames">'+t.days[day].join("・")+"</span></p>";
+ if(t.kind==="note")return '<p class="attrnote">'+t.note+(t.sourceUrl?' <a class="srclink" href="'+esc(t.sourceUrl)+'" target="_blank" rel="noreferrer" aria-label="'+esc(it.title+"の"+t.sourceName)+"を開く\">"+esc(t.sourceName)+" ↗</a>":"")+"</p>";
+ return"";
+}
+function targetRow(it,day){
+ var t=targetOf(it);if(!t)return"";
+ var right="";
+ if(t.kind==="attr"&&t.days[day])right=attrBadges(t.days[day])+(t.detail&&t.detail[day]?'<span class="tbnote">'+t.detail[day]+(t.est?"・推定":"")+"</span>":t.est?'<span class="tbnote">推定</span>':"");
+ else if(t.kind==="stage"&&t.days[day])right='<span class="tbnote" style="font-size:.8rem;color:var(--text)">対象: '+t.days[day].join("・")+"</span>";
+ else if(t.kind==="note")right='<span class="tbnote">'+t.shortNote+"</span>";
+ else return"";
+ return '<div class="tbrow"><span class="tbtitle">'+esc(it.title)+"</span>"+right+"</div>";
+}
+function attrLegend(){return '<div class="attrlegend"><span>属性バッジ:</span>'+["火","水","木","光","闇"].map(attrBadge).join("")+"</div>"}
+/* ラッキーモンスター（GameWith 2026-12-23確認）。毎週月曜4:00切替、4種引き継ぎ+4種追加。
+   カレンダーの日付対応は start 以上 end 未満（end の月曜は翌週分）。掲載外は未確認と明記する。 */
+var LUCKY_SRC="https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/148271";
+var LUCKY=[
+{start:"2026-12-21",end:"2026-12-28",carry:["与謝蕪村","ズー","黄泉","パーティナ"],added:["ピスター","イザナギ","ピタゴラス","クリスメイト"]}
+];
+function luckyOn(day){for(var i=0;i<LUCKY.length;i++)if(day>=LUCKY[i].start&&day<LUCKY[i].end)return LUCKY[i];return null}
+function luckyNext(day){for(var i=0;i<LUCKY.length;i++)if(LUCKY[i].start>day)return LUCKY[i];return null}
+function luckyPeriod(w){return fmtDayShort(w.start)+" 4:00 〜 "+fmtDayShort(w.end)+" 3:59"}
+function luckyGroups(w,addedLabel){return '<div class="luckygroup"><p>引き継ぎ（前週から継続）</p><div class="luckynames">'+w.carry.map(function(n){return '<span class="luckyname">'+esc(n)+"</span>"}).join("")+'</div></div><div class="luckygroup"><p>'+addedLabel+'</p><div class="luckynames">'+w.added.map(function(n){return '<span class="luckyname new">'+esc(n)+"</span>"}).join("")+"</div></div>"}
+function luckyBonusList(){return '<ul class="luckybonus"><li><strong>1種運極：</strong>ラック引き換えが10%割引</li><li><strong>2種運極：</strong>追憶の書庫ポイントが毎日60ポイント増加</li><li><strong>3種以上運極：</strong>ラックボーナスの宝箱が1つ追加（モンストの日はラック引換アイテムも1つ増加）</li><li><strong>対象を先頭に編成：</strong>宝箱が1つ追加（3種以上運極の効果とは重複しません）</li></ul>'}
+function luckySrcLink(){return ' <a class="srclink" href="'+LUCKY_SRC+'" target="_blank" rel="noreferrer" aria-label="GameWithのラッキーモンスター一覧を開く">GameWith ↗</a>'}
+function luckyUnknownText(day){if(day&&day>="2026-12-28")return "対象キャラは確認できていません（GameWithに掲載なし、2026年12月23日確認）。次回モンストニュース（12/24(木)16:00）で発表されたら更新します。出典:"+luckySrcLink()+"で確認してください。";return "対象キャラはこのページには掲載されていません（掲載分は12/21(月)4:00〜12/28(月)3:59まで）。最新はゲーム内か"+luckySrcLink()+"で確認してください。"}
+function luckyTodayBox(){
+ var w=luckyOn(TODAY),nx=luckyNext(TODAY);
+ if(!w)return '<section class="luckybox" aria-label="ラッキーモンスター"><div class="luckyhead"><p class="tbhead disp">ラッキーモンスター（ラキモン）</p></div><p class="attrnote" style="font-size:.85rem">今日の'+luckyUnknownText(TODAY)+"</p></section>";
+ var left=diffDays(TODAY,w.end);
+ var h='<section class="luckybox" aria-label="今週のラッキーモンスター"><div class="luckyhead"><p class="tbhead disp">今週のラッキーモンスター（ラキモン）</p><span class="luckyperiod">'+luckyPeriod(w)+'</span><span class="badge '+(left<=1?"badge-rose":"badge-dim")+'">'+(left===1?"明日4:00に切替":"切替まであと"+left+"日")+"</span></div>"+
+ luckyGroups(w,"今週の追加")+
+ '<p class="attrnote">対象は毎週月曜4:00に切り替わり、4種が引き継がれて4種が入れ替わります。運極の種類数でボーナスが発動します。</p>'+luckyBonusList();
+ if(nx)h+='<div class="luckynext"><p style="margin:0"><strong class="disp" style="color:#fbcfe8">来週のラキモン</strong> <span class="luckyperiod">'+luckyPeriod(nx)+"</span></p>"+luckyGroups(nx,"来週の追加")+"</div>";
+ else h+='<p class="attrnote">来週分（12/28(月)4:00切替）は確認できていません（GameWithに掲載なし、2026年12月23日確認）。次回モンストニュース（12/24(木)16:00）で発表されたら更新します。出典:'+luckySrcLink()+'</p>';
+ return h+'<p class="attrnote">対象キャラの出典:'+luckySrcLink()+"（2026年12月23日確認）</p></section>";
+}
+function luckyBanner(day){
+ var w=luckyOn(day);
+ if(!w)return day>="2026-12-01"?'<div class="luckybanner"><p class="tbhead disp">この日のラッキーモンスター</p><p class="attrnote" style="font-size:.85rem">この日の'+luckyUnknownText(day)+"</p></div>":"";
+ var note=day===w.start?"この日4:00にこの顔ぶれに切り替わりました。":diffDays(day,w.end)===1?"翌日4:00に次の顔ぶれへ切り替わります。":"";
+ return '<div class="luckybanner"><div class="luckyhead"><p class="tbhead disp">この日のラッキーモンスター（ラキモン）</p><span class="luckyperiod">'+luckyPeriod(w)+"</span></div>"+luckyGroups(w,"この週の追加")+(note?'<p class="attrnote">'+note+"</p>":"")+'<p class="attrnote">運極1種でラック引き換え10%割引、2種で書庫ポイント+60/日、3種以上で宝箱+1。出典:'+luckySrcLink()+"</p></div>";
+}
+function isMonstDay(k){return[10,20,30].indexOf(parseKey(k).d)>=0}
+function shortTitle(t){var s=t.trim().replace(/^(絶級降臨|降臨)[:：]\s*/,"");var m=s.match(/^(?:ガチャ|トク玉ガチャ)[『「](.+?)[』」]/);return m?m[1]:s}
+function itemKeyOf(it){return it.title.replace(/[\s「」『』・:：!！?？]/g,"")}
+function byId(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null}
+function chip(cat){var m=META[cat];return '<span class="chip" style="color:'+m.color+";background:"+m.bg+";border-color:"+m.color+'"><i style="background:'+m.color+'"></i>'+m.label+"</span>"}
+function mergedNames(kind,it,names){var k=itemKeyOf(it),out=names.slice();store.marks.forEach(function(mk){if(mk.kind===kind&&mk.itemKey===k&&mk.isCustom&&out.indexOf(mk.charName)<0)out.push(mk.charName)});return out}
+function isChecked(kind,it,name){var k=itemKeyOf(it);return store.marks.some(function(mk){return mk.kind===kind&&mk.itemKey===k&&mk.charName===name&&mk.checked})}
+function checkList(kind,it,names,showAdd,heading,emptyText){
+ var merged=mergedNames(kind,it,names),k=itemKeyOf(it);
+ if(!merged.length&&!showAdd)return"";
+ var checked=merged.filter(function(n){return isChecked(kind,it,n)}).length,summary="";
+ if(merged.length){
+  if(kind==="luck")summary=checked===merged.length?'<span class="badge badge-green">全員運極達成 '+checked+"/"+merged.length+"</span>":'<span class="badge badge-rose">未達成 '+(merged.length-checked)+"体（達成 "+checked+"/"+merged.length+"）</span>";
+  else{summary='<span class="badge badge-dim">所持 '+checked+"/"+merged.length+"（"+Math.round(checked/merged.length*100)+"%）</span> "+(checked>=3?'<span class="badge badge-green">編成可能</span>':checked>=1?'<span class="badge badge-amber">あと'+(3-checked)+"体で自前編成</span>":'<span class="badge badge-rose">適正未所持</span>')}
+ }
+ var h='<div class="check"><div class="checkhead"><p class="disp">'+heading+"</p>"+summary+"</div>";
+ if(!merged.length)h+='<p style="margin:.5rem 0 0;font-size:.75rem;line-height:1.7;color:var(--dim)">'+emptyText+"</p>";
+ else{h+="<ul>";merged.forEach(function(name){
+   var mk=store.marks.filter(function(x){return x.kind===kind&&x.itemKey===k&&x.charName===name})[0],ck=isChecked(kind,it,name);
+   h+='<li><label><input type="checkbox" data-toggle="'+kind+'" data-item="'+it.id+'" data-name="'+esc(name)+'"'+(ck?" checked":"")+' aria-label="'+esc(it.title+"の"+name+"を"+(kind==="luck"?"運極済み":"所持")+"にする")+'"><span class="name'+(ck?" done":"")+'">'+esc(name)+"</span>"+
+   (kind==="luck"?(ck?'<span class="badge badge-green">運極済み</span>':'<span class="badge badge-rose">未達成</span>'):"")+"</label>"+
+   (mk&&mk.isCustom?'<button type="button" class="del" data-remove="'+kind+'" data-item="'+it.id+'" data-name="'+esc(name)+'" aria-label="'+esc(name)+'を一覧から削除">削除</button>':"")+"</li>"});
+  h+="</ul>"}
+ if(showAdd){var label=kind==="luck"?"運極対象":"適正";
+  h+='<form class="addform" data-add="'+kind+'" data-item="'+it.id+'"><input maxlength="40" placeholder="'+label+'キャラ名を追加" aria-label="'+esc(it.title+"に"+label+"キャラを追加")+'"><button type="submit" class="btn btn-ghost disp" aria-label="'+esc(it.title+"の"+label+"キャラを追加する")+'">追加</button></form>'}
+ return h+"</div>";
+}
+function luckSection(it,showAdd){return checkList("luck",it,it.targets,showAdd,"運極チェック","運極対象キャラはまだ取得できていません。キャラ名を追加してチェックできます。")}
+function itemCard(it,mode){
+ mode=mode||"luck";var st=statusOf(it),s=dk(it.startAt),e=dk(it.endAt),prog=null;
+ if(s&&e&&s<=TODAY&&TODAY<=e&&diffDays(s,e)>0)prog=Math.min(100,Math.max(2,diffDays(s,TODAY)/diffDays(s,e)*100));
+ var h='<article class="card"><div class="cardtop">'+chip(it.category)+(st?'<span class="badge status '+(st.urgent?"badge-rose":"badge-dim")+'">'+st.label+"</span>":"")+"</div>"+
+ '<h3 class="disp">'+esc(it.title)+"</h3>"+(it.summary?'<p class="sum">'+esc(it.summary)+"</p>":"")+targetBlock(it)+
+ (prog!==null?'<div class="progress" aria-hidden="true"><i style="width:'+prog+"%;background:"+META[it.category].color+'"></i></div>':"")+
+ '<div class="period"><b>'+fmtPeriod(it)+'</b><a class="srclink" href="'+esc(it.sourceUrl)+'" target="_blank" rel="noreferrer" aria-label="'+esc(it.title+"の情報源（"+it.sourceName+"）を開く")+'">'+esc(it.sourceName)+" ↗</a></div>";
+ if(mode!=="none"&&["descent","quest","collab","event"].indexOf(it.category)>=0)h+=luckSection(it,mode==="luck-add");
+ return h+"</article>";
+}
+function secTitle(text,count){return '<h2 class="sec disp">'+esc(text)+(count!==undefined?' <span class="count">'+count+"件</span>":"")+"</h2>"}
+function intro(t){return '<p class="intro">'+t+"</p>"}
+function empty(t){return '<p class="empty">'+t+"</p>"}
+function grid(cards){return '<div class="grid grid2">'+cards.join("")+"</div>"}
+function notEnded(it){var e=dk(it.endAt);return !e||e>=TODAY}
+function byEnd(a,b){return(a.endAt||"9999").localeCompare(b.endAt||"9999")}
+
+var state={tab:"today",filter:"all",cursor:null,selected:null,detail:null,termQ:"",termCat:"すべて",quiz:null,importData:null,backupMsg:""};
+(function(){var p=parseKey(TODAY);state.cursor={y:p.y,m:p.m};state.selected=TODAY;
+ if(TODAY<"2026-12-01"||TODAY>"2027-01-31"){state.cursor={y:2026,m:12};state.selected="2026-12-23"}})();
+
+function luckRemaining(){var sum=0;ITEMS.forEach(function(it){mergedNames("luck",it,it.targets).forEach(function(n){if(!isChecked("luck",it,n))sum++})});return sum}
+
+function compactRow(it){var st=statusOf(it),ta=targetAttrsOn(it,TODAY);return '<li class="crow"><div class="cmain"><p class="ct">'+esc(it.title)+(ta?' <span style="font-size:.75rem;color:var(--dim)">今日は</span> '+attrBadges(ta):"")+'</p><p class="cp">'+META[it.category].label+"｜"+fmtPeriod(it)+' <a href="'+esc(it.sourceUrl)+'" target="_blank" rel="noreferrer" aria-label="'+esc(it.title+"の情報源（"+it.sourceName+"）を開く")+'">'+esc(it.sourceName)+" ↗</a></p></div>"+(st?'<span class="badge cstatus '+(st.urgent?"badge-rose":"badge-dim")+'">'+st.label+"</span>":"")+"</li>"}
+function viewToday(){
+ var active=ITEMS.filter(function(i){return i.category!=="news"&&activeOn(i,TODAY)});
+ var starting=ITEMS.filter(function(i){return dk(i.startAt)===TODAY});
+ var ending=ITEMS.filter(function(i){var e=dk(i.endAt);return i.category!=="news"&&e&&e>=TODAY&&diffDays(TODAY,e)<=1}).sort(function(a,b){return(a.endAt||"").localeCompare(b.endAt||"")});
+ var h=intro("今日開催中のイベント・降臨・ガチャの件数と、終了が近いものをまとめています。今週のラッキーモンスター（対象8種と来週分）も表示しています。上のタブでカレンダーや降臨一覧などに切り替えられます。");
+ h+='<div class="stats">'+[["開催中",active.length],["今日開始",starting.length],["明日までに終了",ending.length]].map(function(s){return '<div class="stat"><b class="disp">'+s[1]+"</b><span>"+s[0]+"</span></div>"}).join("")+"</div>";
+ if(isMonstDay(TODAY))h+='<p class="monst-banner disp">今日はモンストの日！ ラック引き換え・ボーナスを忘れずに</p>';
+ else{for(var i=1;i<=31;i++){var d=addDays(TODAY,i);if(isMonstDay(d)){var p=parseKey(d);h+='<p class="next-monst">次のモンストの日は '+p.m+"/"+p.d+"("+wdOf(d)+")（あと"+diffDays(TODAY,d)+"日）</p>";break}}}
+ var lr=luckRemaining();if(lr>0)h+='<p class="luck-left">運極未達成: あと'+lr+"体</p>";
+ var bonusToday=ITEMS.filter(function(i){return isBonus(i)&&activeOn(i,TODAY)}).sort(function(a,b){var ka=targetOf(a)&&targetOf(a).kind==="attr"?0:1,kb=targetOf(b)&&targetOf(b).kind==="attr"?0:1;return ka-kb});
+ if(bonusToday.length)h+='<section class="todaytargets" aria-label="今日のキャンペーン対象属性"><p class="tbhead disp">今日のキャンペーン対象属性</p>'+bonusToday.map(function(i){return targetRow(i,TODAY)}).join("")+'<p class="attrnote">書庫など日替わりの対象は毎日0:00に切り替わります。日ごとの一覧は「キャンペーン」タブと、カレンダーの日付詳細で確認できます。</p></section>';
+ h+=luckyTodayBox();
+ if(ending.length){var todayEnd=ending.filter(function(i){return dk(i.endAt)===TODAY}).length;
+  h+='<details class="compactbox"><summary class="disp"><span>終了間近・取り逃し注意</span><span class="badge badge-rose">'+ending.length+'件</span><span class="chev" aria-hidden="true"></span><span class="csub">'+(todayEnd?"本日終了 "+todayEnd+"件":"")+(todayEnd&&ending.length>todayEnd?"／":"")+(ending.length>todayEnd?"明日までに終了 "+(ending.length-todayEnd)+"件":"")+"："+esc(ending.slice(0,3).map(function(i){return shortTitle(i.title)}).join("、"))+(ending.length>3?" ほか":"")+'</span></summary><ul class="clist">'+ending.map(compactRow).join("")+"</ul></details>"}
+ else if(starting.length)h+=secTitle("今日スタート")+grid(starting.slice(0,4).map(function(i){return itemCard(i)}));
+ else if(active.length)h+=secTitle("開催中")+grid(active.slice(0,4).map(function(i){return itemCard(i)}));
+ else h+=secTitle("今日の予定")+empty("今日開催中の予定は登録されていません。イベント情報の最終更新は2026年12月24日 1:26です。最新情報は各情報源・公式サイトでご確認ください。");
+ return h;
+}
+
+function filteredItems(){return state.filter==="all"?ITEMS:ITEMS.filter(function(i){return i.category===state.filter})}
+function viewCalendar(){
+ var cur=state.cursor,items=filteredItems(),sel=state.selected;
+ var h='<div class="monthnav"><button type="button" class="disp" data-month="-1" aria-label="前の月">← 前の月</button><h2 class="disp">'+cur.y+"年"+cur.m+'月</h2><button type="button" class="disp" data-month="1" aria-label="次の月">次の月 →</button></div>';
+ h+='<div class="filters" aria-label="カテゴリ絞り込み"><span class="flabel">カテゴリで絞り込む：</span><button type="button" data-filter="all" aria-pressed="'+(state.filter==="all")+'">すべて</button>';
+ Object.keys(META).forEach(function(cat){var on=state.filter===cat;h+='<button type="button" data-filter="'+cat+'" aria-pressed="'+on+'" style="color:'+(on?"#241547":META[cat].color)+";background:"+(on?META[cat].color:META[cat].bg)+";border-color:"+META[cat].color+'">'+META[cat].label+"</button>"});
+ h+='</div><p class="calnote">日付をタップすると、その日の予定の詳細（倍率ボーナス・開始・終了・開催中）がポップアップで開きます。倍率ボーナスがある日は「ボーナス」と表示され、書庫など日替わりで対象属性が変わる場合は「ボーナス光」のように、その日の対象属性の漢字が付きます（色も属性色です）。詳細を開くと、どのキャンペーンが何属性かを確認できます。ノーマルクエスト経験値2倍のように公式に属性指定がないものは、属性の漢字なしで「ボーナス」とだけ表示されます。ピンクの「ラキモン」はラッキーモンスター対象期間、「ラキモン切替」は月曜4:00に顔ぶれが変わる日で、詳細を開くと対象8種を確認できます。マス内の名前は一部だけの表示です。</p>';
+ var firstKey=keyOf(cur.y,cur.m,1),offset=new Date(Date.UTC(cur.y,cur.m-1,1)).getUTCDay();
+ h+='<div class="cal"><div class="wdrow">'+WD.map(function(w){return "<p>"+w+"</p>"}).join("")+'</div><div class="cells">';
+ for(var i=0;i<42;i++){var day=addDays(firstKey,i-offset),p=parseKey(day),dayItems=items.filter(function(it){return activeOn(it,day)});
+  var chips=dayItems.slice().sort(function(a,b){function sc(x){return dk(x.startAt)===day?0:dk(x.endAt)===day?1:2}return sc(a)-sc(b)||PRIO[a.category]-PRIO[b.category]});
+  var monst=isMonstDay(day),hasNote=!!store.notes[day];
+  var lucky=luckyOn(day),luckySwitch=!!lucky&&lucky.start===day;
+  var luckyTag=lucky?'<span class="luckytag'+(luckySwitch?" switch":"")+'">'+(luckySwitch?"ラキモン切替":"ラキモン")+"</span>":"";
+  var bonusItems=ITEMS.filter(function(it){return isBonus(it)&&activeOn(it,day)}),bonusAttrs=[];
+  bonusItems.forEach(function(it){var ta=targetAttrsOn(it,day);if(ta)ta.forEach(function(a){if(bonusAttrs.indexOf(a)<0)bonusAttrs.push(a)})});
+  var hasBonus=bonusItems.length>0;
+  var bonusTag=!hasBonus?"":bonusAttrs.length?'<span class="bonustag attr"'+(bonusAttrs.length===1?' style="color:'+ATTRS[bonusAttrs[0]].color+";background:"+ATTRS[bonusAttrs[0]].bg+'"':"")+">ボーナス"+bonusAttrs.join("")+"</span>":'<span class="bonustag">ボーナス</span>';
+  h+='<button type="button" class="cell'+(p.m!==cur.m?" out":"")+(day===sel?" sel":monst?" monst":"")+'" data-day="'+day+'" aria-pressed="'+(day===sel)+'" aria-label="'+p.m+"月"+p.d+"日（"+wdOf(day)+"）"+(monst?"モンストの日 ":"")+(lucky?(luckySwitch?"ラッキーモンスター切替日、":"ラッキーモンスター対象期間、"):"")+(hasBonus?"倍率ボーナスあり"+(bonusAttrs.length?"、その日の対象属性は"+bonusAttrs.join("・")+"属性":"")+" ":"")+(hasNote?"メモあり ":"")+dayItems.length+'件の詳細を開く">'+
+  '<span class="dnum disp'+(day===TODAY?" today":"")+'">'+p.d+"</span>"+
+  (monst?'<span class="mtag">モンストの日</span>':"")+bonusTag+luckyTag+(hasNote?'<span class="notetag">メモ</span>':"");
+  if(dayItems.length){h+='<span class="chips" aria-hidden="true">';
+   chips.slice(0,3).forEach(function(it,idx){h+='<span class="ev'+(idx===2?" third":"")+'" style="color:'+META[it.category].color+";background:"+META[it.category].bg+'">'+esc(shortTitle(it.title))+"</span>"});
+   h+='<span class="total">全'+dayItems.length+"件</span></span>"}
+  h+="</button>"}
+ h+="</div></div>";
+ h+='<div class="legend"><span>チップの色:</span>'+Object.keys(META).filter(function(c){return c!=="news"}).map(function(c){return '<span><i style="background:'+META[c].color+'"></i>'+META[c].label+"</span>"}).join("")+'<span><span class="badge badge-monst">モンストの日</span>毎月10・20・30日</span><span><span class="badge" style="background:rgba(244,114,182,.3);color:#fbcfe8">ラキモン</span>対象期間（切替は月曜4:00）</span></div>'+attrLegend();
+ var lb=luckyBanner(sel);if(lb)h+='<div style="margin-top:1rem">'+lb+"</div>";
+ var selItems=items.filter(function(i){return activeOn(i,sel)}).sort(byEnd),sp=parseKey(sel);
+ var cats=Object.keys(META).map(function(c){return{cat:c,count:selItems.filter(function(i){return i.category===c}).length}}).filter(function(x){return x.count>0});
+ if(selItems.length||isMonstDay(sel)){
+  h+='<div class="card overlap"><p class="disp" style="margin:0;font-weight:800">'+sp.m+"/"+sp.d+"("+wdOf(sel)+")の重なり"+(cats.length>=3?' <span class="badge badge-amber">重なり多め・周回日和</span>':"")+'</p><div class="tags">'+
+  (isMonstDay(sel)?'<span class="badge badge-monst">モンストの日</span>':"")+
+  cats.map(function(x){return '<span class="badge" style="color:'+META[x.cat].color+";background:"+META[x.cat].bg+'">'+META[x.cat].label+" "+x.count+"件</span>"}).join("")+
+  '</div><div class="bar" aria-hidden="true">'+cats.map(function(x){return '<span style="width:'+(x.count/Math.max(1,selItems.length)*100)+"%;background:"+META[x.cat].color+'"></span>'}).join("")+"</div></div>";
+ }
+ var note=store.notes[sel]||"";
+ h+='<div class="card memo"><p class="disp" style="margin:0;font-size:1.125rem;font-weight:800">'+sp.m+"/"+sp.d+"("+wdOf(sel)+')のメモ</p><p style="margin:.25rem 0 0;font-size:.75rem;line-height:1.7;color:var(--dim)">この日にやることを書いて「メモを保存」を押すと、このブラウザに保存されます。空欄にして保存すると削除されます。</p>'+
+ '<label class="sr-only" for="memoInput">'+sp.m+"月"+sp.d+'日のメモ</label><textarea id="memoInput" maxlength="500" rows="3" placeholder="例: 降臨を運極まで周回、オーブはガチャ最終日まで温存…">'+esc(note)+"</textarea>"+
+ '<div class="row"><button type="button" class="btn disp" id="memoSave" aria-label="'+sp.m+"月"+sp.d+'日のメモを保存">メモを保存</button>'+(note?'<span class="saved" id="memoState">保存済み</span>':'<span class="saved" id="memoState"></span>')+'<span class="cnt" id="memoCnt">'+note.length+"/500</span></div></div>";
+ h+=secTitle(sp.m+"/"+sp.d+"("+wdOf(sel)+")"+(sel===TODAY?" 今日":"")+"の予定",selItems.length);
+ h+=selItems.length?grid(selItems.map(function(i){return itemCard(i)})):empty("この日の予定は登録されていません。");
+ return h;
+}
+
+function viewDescent(){
+ var today=ITEMS.filter(function(i){return i.category==="descent"&&activeOn(i,TODAY)});
+ var up=ITEMS.filter(function(i){return i.category==="descent"&&(dk(i.startAt)||"")>TODAY}).sort(function(a,b){return(a.startAt||"").localeCompare(b.startAt||"")});
+ var nodate=ITEMS.filter(function(i){return i.category==="descent"&&!i.startAt&&!i.endAt});
+ var quests=ITEMS.filter(function(i){return i.category==="quest"&&notEnded(i)}).sort(byEnd);
+ var h=intro("今日出ている降臨と、明日以降の降臨スケジュール、期間クエストの一覧です。各カードの「運極チェック」で、運極にしたキャラにチェックを付けられます（このブラウザに保存されます）。");
+ h+=secTitle("今日の降臨",today.length)+(today.length?grid(today.map(function(i){return itemCard(i,"luck-add")})):empty("今日出現中の降臨クエストは登録されていません。"));
+ h+=secTitle("明日以降の降臨スケジュール",up.length)+(up.length?grid(up.map(function(i){return itemCard(i,"luck-add")})):empty("開催予定の降臨はまだ発表されていません。"));
+ if(nodate.length)h+=secTitle("コラボ降臨など（期間は公式で確認）",nodate.length)+grid(nodate.map(function(i){return itemCard(i,"luck-add")}));
+ h+=secTitle("期間クエスト（禁忌・覇者・未開など）",quests.length)+(quests.length?grid(quests.map(function(i){return itemCard(i,"luck-add")})):empty("開催中・開催予定の期間クエストはありません。"));
+ return h;
+}
+function viewCampaign(){
+ var camps=ITEMS.filter(function(i){return(i.category==="campaign"||i.category==="event")&&notEnded(i)}).sort(byEnd);
+ var cg=ITEMS.filter(function(i){return(i.category==="collab"||i.category==="gacha")&&notEnded(i)}).sort(byEnd);
+ var h=intro("ログインスタンプやくじなどのキャンペーンと、コラボ／ガチャの開催期間を、終了が近い順に表示しています。追憶の書庫など日替わりで対象属性が変わるキャンペーンは、カード内に「今日／明日／次回は何属性か」と日ごとの属性バッジを表示しています。本日12/23は追憶の書庫ポイント消費0（火属性）が23:59で終了し、神獣の聖域 金卵排出率2倍の対象は★5セイミー・ゲルナンド・ガラゴーラ・ブルリオ・ミューランです。12/24からは書庫金卵排出率2倍が始まります。英雄の神殿（12/21〜12/22・終了済み）とマルチ スタミナバック（〜12/22・終了済み）は公式お知らせに属性指定がないため「属性指定なし（公式）」と表示し、ノーマルクエスト経験値2倍（12/2〜12/8・終了）は公式お知らせを確認したところ、書庫のような日替わり属性表や属性指定はなく「対象のクエストは、ゲーム内のクエスト選択画面よりご確認ください」という案内だったため、属性バッジなしで「属性指定なし（公式）」と表示しています（<a href='https://www.monster-strike.com/news/20261126_2.html' target='_blank' rel='noreferrer'>モンスト公式お知らせ ↗</a>）。守護獣の森など属性指定がないものも同様に明記しています（過去分はカレンダーの日付詳細でも確認できます）。取り逃し防止にどうぞ。");
+ h+=attrLegend();
+ h+=secTitle("開催中・開催予定のキャンペーン",camps.length)+(camps.length?grid(camps.map(function(i){return itemCard(i)})):empty("キャンペーン情報は登録されていません。"));
+ h+=secTitle("コラボ・ガチャ期間",cg.length)+(cg.length?grid(cg.map(function(i){return itemCard(i)})):empty("コラボ・ガチャ情報は登録されていません。"));
+ return h;
+}
+function viewChecker(){
+ var items=ITEMS.filter(function(i){return(i.category==="descent"||i.category==="quest")&&notEnded(i)}).sort(byEnd);
+ var formable=items.filter(function(it){return mergedNames("owned",it,it.recommended).filter(function(n){return isChecked("owned",it,n)}).length>=3}).length;
+ var h=intro("降臨・期間クエストごとに、適正キャラを持っているかチェックできます。持っているキャラ名の左の四角をタップしてください。3体以上そろうと「編成可能」と表示されます。");
+ h+=secTitle("適正キャラ所持チェッカー",items.length);
+ h+='<p class="card" style="margin:0 0 1rem;font-size:.875rem">自前3体以上を所持しているクエスト: <span class="disp" style="font-size:1.125rem;font-weight:800;color:#6ee7b7">'+formable+"</span> / "+items.length+'クエスト<span style="display:block;margin-top:.25rem;font-size:.75rem;color:var(--dim)">所持している適正キャラにチェックを付けると、所持率と編成可否が分かります。チェックはこのブラウザに保存されます。</span></p>';
+ if(!items.length)return h+empty("対象の降臨・期間クエストはありません。");
+ return h+grid(items.map(function(it){
+   var base=itemCard(it,"none");
+   var inner=checkList("owned",it,it.recommended,true,"適正キャラ","適正キャラ情報はまだ取得できていません。攻略サイトで確認して、キャラ名を追加してチェックできます。")+luckSection(it,false);
+   return base.replace(/<\/article>$/,inner+"</article>");
+ }));
+}
+var EXTRA_TOPICS=[
+ {title:"号外：津田さんのグッジョブ配布（12/24 4:00開始）",badge:"号外",announced:"2026-12-23",points:[
+  "<strong>2026年12月24日（木）4:00</strong>から配布開始。「津田さんのグッジョブ」をもらえる。",
+  "配布期間は<strong>2027年1月24日まで</strong>（終了時刻は未確認）。受け取り忘れに注意。"],
+  sources:[]},
+ {title:"【号外】モンストニュース 真獣神化解禁：妲己",badge:"号外",announced:"2026-12-23",points:[
+  "<strong>2026年12月24日0:00</strong>から、★5妲己が★6「<strong>九尾の妖狐姫 妲己</strong>」に真獣神化可能になる。必要素材は<strong>真獣神玉500個</strong>。",
+  "クリスマス仕様の★6「<strong>聖夜を惑わす傾国のサンタ姫 妲己</strong>」も真獣神化対象で、「<strong>九尾のサンタ姫 妲己</strong>」になる。"],
+  perf:[
+  "<strong>九尾の妖狐姫 妲己（真獣神化）</strong>：闇属性★6・貫通・魔人・超バランス型。ステータス（Lv120・タス強化後）はHP<strong>28,021</strong>／攻撃<strong>27,532</strong>（ゲージ成功時<strong>33,038</strong>）／スピード<strong>400.45km/h</strong>。",
+  "アビリティは<strong>超アンチ重力バリア／超マインスイーパーM／アンチ転送壁／毒キラーM／光属性耐性／ソウルスティールEL</strong>、ゲージは<strong>超アンチワープ</strong>。",
+  "ショットスキルは<strong>稀にクリティカルで攻撃</strong>。アシストスキルは<strong>ゲーム開始時にSSターンを3ターン短縮</strong>（1ステ目でのみ味方全体が対象）。",
+  "SS「<strong>傾国終戯 魂魄解放之刑</strong>」（16+8ターン）：スピードとパワーがアップし、ふれた敵を一定期間毒状態にし、弱点ヒット時に大ダメージを与える。",
+  "友情コンボは<strong>超強ランページ反射レーザーEL1</strong>＆<strong>反射ウォールボム</strong>。",
+  "クリスマス仕様「<strong>九尾のサンタ姫 妲己</strong>」も<strong>通常版と同じ性能</strong>で、SS名は「聖夜終戯 甘味褒美之刑」。"],
+  sources:[["GameWith（妲己）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/17382"],["GameWith（クリスマス妲己）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/133411"]]}
+];
+var NEWS_TOPICS=[
+ {title:"ガチャ「STARLIGHT MIRAGE」開催中（光属性のみ・12/24 11:59まで）",announced:"2026-12-21",points:[
+  "<strong>12月22日12:00〜12月24日11:59</strong>開催。<strong>光属性キャラクターのみ</strong>排出される。",
+  "真獣神化が可能になる<strong>ジュリエット</strong>と、獣神化・改が可能になった<strong>宮本武蔵</strong>の排出確率が超UPする。"],
+  sources:[["モンスト公式","https://www.monster-strike.com/news/20261221_1.html"]]},
+ {title:"新黎絶「アンビリデ」（木属性・★6）が降臨",announced:"2026-12-17",points:[
+  "<strong>木属性★6</strong>の新黎絶。性能は<strong>反射・幻妖・超バランス型</strong>、アビリティAGB／超マインスイーパーM／超反減速壁／ソウルスティールL、ゲージAB／フェイタルキラー、SS12+8（スピードとパワーアップ＆ふれた敵の弱点倍率を一定期間アップ）。",
+  "<strong>12月26日（土）19:00</strong>に黎絶クエスト「溶ナル混濁」が初登場（〜12月27日11:59）。轟絶を1種以上クリアしていれば挑戦できる。",
+  "初クリアで<strong>オーブ2個</strong>とアンビリデ10体を獲得。ラック10以上で真獣神化が可能になる。",
+  "真獣神化は「傾ク曖昧ノ幻像 アンビリデ」で、必要素材は<strong>真獣神玉50個</strong>。期間中の初勝利ミッション（〜2027年1月26日）で<strong>真碧神玉10個</strong>。12月26日18:50からは「M4 FIGHT CLUB vs 黎絶アンビリデ」のライブ配信もある。"],
+  perf:[
+  "<strong>傾ク曖昧ノ幻像 アンビリデ（真獣神化）</strong>：木属性★6・反射・幻妖・超バランス型。アビリティはAGB／超MSM／超反減速壁／ソウルスティールL、ゲージはAB／フェイタルキラー。",
+  "ショットスキルは、<strong>2つ目の壁面にふれると防御力1.5倍</strong>。アシストスキルは、<strong>ボス戦で残りHP80%以上のとき攻撃力1.15倍</strong>。",
+  "SS「<strong>生命ハ溶ケ合イ、世界ト共ニ混ザリ合イ</strong>」（12+8ターン）：スピードとパワーがアップし、ふれた敵の弱点倍率を一定期間アップする。"],
+  sources:[["モンスト公式","https://www.monster-strike.com/news/20261217_6.html"]]},
+ {title:"「もうすぐ年末年始キャンペーン」開催",announced:"2026-12-17",points:[
+  "<strong>かならず当たる！超・獣神くじ</strong>（12月19日12:00〜12月28日3:59）：オーブ5個で1日1回・最大7回応募でき、1等〜8等のいずれかが必ず当たる。応募のたびにトク玉1個ももらえる。",
+  "第4回抽選は<strong>本日12月23日4:00〜11:59</strong>、受取は<strong>本日12:00〜12月28日3:59</strong>。応募は<strong>12月26日3:59まで</strong>。1等はマイベストワンガチャ、2等はマイベストテンガチャ、3等は限定も排出される初獲得★6確定ガチャ。",
+  "招待感謝バッジの報酬は<strong>真獣神玉100個</strong>。神獣の聖域の金卵排出率2倍は<strong>12月22日0:00開始</strong>（〜12月31日23:59）で、本日12月23日の対象は<strong>★5セイミー・ゲルナンド・ガラゴーラ・ブルリオ・ミューラン</strong>。本日12月23日0:00〜29日23:59は1日1回の「デイリー真獣神玉を求めて」で真獣神玉30個が手に入る。"],
+  sources:[["モンスト公式","https://www.monster-strike.com/news/20261217_5.html"]]},
+ {title:"ジュリエット真獣神化＆復刻モンストクリスマス",announced:"2026-12-17",points:[
+  "「ジュリエット」の真獣神化が<strong>12月22日12:00</strong>に解禁済み。光属性★6「ネクロマンス・ジュリエット」になり、クリスマス仕様「ネクロプレゼント・ジュリエット」も真獣神化できる（必要素材は真獣神玉×500）。",
+  "歴代クリスマス仕様キャラが再登場する<strong>復刻モンストクリスマス6種</strong>が12月22日12:00〜12月25日23:59に開催中。",
+  "過去のクリスマス期間限定クエスト（★4めりぃらいす・★5ジングルベルン1225・★5茂見ノ木かざり・★5ホイップ）も、12月24日0:00〜12月25日23:59に追憶の書庫へ再登場し、初クリアで各オーブ1個を獲得できる。"],
+  perf:[
+  "<strong>ネクロマンス・ジュリエット（真獣神化）</strong>：光属性★6・貫通・魔王族・超バランス型。超アンチ重力バリア／超反ダメージウォール／マインスイーパーM／超反風／SSターン短縮／超SSターン加速に対応する。",
+  "弱点に特化した性能で、ショットスキルはふれた敵の弱点倍率アップ、アシストスキルは画面上の弱点の数に応じて攻撃力アップ。SS（12+8ターン）は速度とパワーがアップし、ふれた敵の弱点が一定期間すべて出現する。",
+  "友情コンボは爆絶ソリッドバレット＆反射ウォールボム。重力バリア・ダメージウォール・地雷が出る黄泉の星墓向けの性能になっている。クリスマス仕様のネクロプレゼント・ジュリエットも同じステータス。"],
+  sources:[["モンスト公式（真獣神化）","https://www.monster-strike.com/news/20261217_7.html"],["AppMedia「12/17情報まとめ」","https://appmedia.jp/monst/80661943"],["モンスト公式（復刻）","https://www.monster-strike.com/news/20261218_3.html"]]},
+ {title:"『五等分の花嫁』クリスマスコラボ開催",announced:"2026-12-17",points:[
+  "12月18日12:00〜2027年1月2日11:59。サンタ衣装の<strong>中野一花α〜中野五月α</strong>の5体がガチャに登場し、10連ではEXおまけグッジョブが付く。",
+  "おひとり様1回限り、α5体のうち<strong>1体が無料で確定</strong>するガチャも開催。2024年登場の五つ子5体も別ガチャで再登場する。",
+  "コラボ降臨は3種（いずれも究極・進化前★5→進化後★6）：<strong>火属性「中野一花＆四葉」</strong>、<strong>闇属性「中野二乃＆三玖」</strong>、<strong>水属性「中野五月＆上杉らいは」</strong>。",
+  "「五等分のクリスマスBOX」と、ログインで1日11体もらえる木属性★6「仲良し兄妹のクリスマス 上杉風太郎＆らいは」（〜12月29日3:59）も用意されている。SNSキャンペーンは12月27日11:59までで、三玖編ミニゲームは12月22日12:00に開始済み。四葉編は12月24日12:00、五月編は12月25日12:00に開始し、いずれも12月27日11:59まで。",
+  "<strong>コラボスターターパック（販売パック）</strong>：<strong>1,000円</strong>・おひとり様1回限り（モンストWebショップ／アプリ内のどちらか）、販売期間は12月18日12:00〜2027年1月2日11:59。内容は火属性★6「笑顔届けるちびっこサンタ 中野家の五つ子（獣神化）」×1、エラベルベル×1、スタミナミン×1、獣神玉×3、獣竜玉×1、獣神竜 各属性×5ずつ、オクケンチー 各属性×10ずつ、タスX 各属性×10ずつ。同梱キャラはコラボ期間中、運極状態でラックボーナスを獲得できる。"],
+  perf:[
+  "<strong>中野一花α（火属性・★6・反射）</strong>：ダメージウォール／地雷／ブロック／減速床に対応。弱点キラーLで殴りと友情（タッチ貫通弾＆超強貫通弱点ロックオン衝撃波5）の火力が高く、SSは自強化＆壁で加速＆味方にふれるとHP回復。ドーヴァーオーズの星墓で活躍できる。",
+  "<strong>中野二乃α（水属性・★6・反射）</strong>：ダメージウォール／減速床／魔法陣／転送壁に対応するサポート役。友情はバウンドチャージ＆友スピアップ、SSはふれた味方の攻防アップ＆バブリー付与＆敵の弱点強化。黎絶アブピッシャー向け。",
+  "<strong>中野三玖α（木属性・★6・反射）</strong>：地雷／ワープ／減速壁／魔法陣に対応。魔封じELの殴りが強く、SSは継続自強化＆カウンター／水属性キラー＆アクセラレータ化＆稀に敵を遅延。桃源郷の星墓で活躍できる。",
+  "<strong>中野四葉α（光属性・★6・反射）</strong>：ダメージウォール／地雷／転送壁／ワープに対応。ロングパワーモードと魔封じで殴り火力を出し、SSは自強化＆敵の遅延＆ふれた味方のSS短縮。黎絶エンベズラー向け。",
+  "<strong>中野五月α（闇属性・★6・貫通）</strong>：地雷／ウィンド／減速壁／ワープに対応。壁ブーストMの殴りと超強全敵貫通ロックオン衝撃波3＆友情フィールドが強みで、SSは自強化＆ヒーリングウォール展開＆停止後に再走。滅絶フィロソフィアや黎絶フォーサーで活躍できる。",
+  "<strong>【降臨】ゲレンデを駆ける五つ子 中野一花＆四葉（火属性・★5→進化★6・貫通・スピード型）</strong>：ダメージウォール／地雷／転送壁／ブロックに対応。友情は超強反射衝撃波12、SS（14ターン）は自強化＆ふれた味方のHP回復＆SS短縮で、地雷を持てば直殴り火力も出しやすい。",
+  "<strong>【降臨】氷上で煌めく五つ子 中野二乃＆三玖（闇属性・★5→進化★6・反射・バランス型）</strong>：重力バリア／ワープ／地雷／ブロックに対応。友情は超強ラウンドスパーク、SS（20ターン）は自強化＆ふれた敵の弱点倍率アップ＆稀に遅延。",
+  "<strong>【降臨】二人で作る冬の思い出 中野五月＆上杉らいは（水属性・★5→進化★6・反射・バランス型）</strong>：重力バリア／地雷／ウィンド／減速壁に対応。友情は回復拡大爆破弾（回復役で火力は出ない）、SS（18ターン）は自強化＆ふれた壁にヒーリングウォール展開＆ふれた味方にガイド付与。",
+  "<strong>【パック】笑顔届けるちびっこサンタ 中野家の五つ子（火属性・★6・獣神化・貫通・バランス型）</strong>：重力バリア／ダメージウォール／減速壁／ワープに対応し、バリアとSSチャージLも持つサポート役。友情は超強全敵貫通ロックオン衝撃波3＆防御ダウンボムスロー、SS（16+8ターン）は自強化＆ふれた味方のパワーアップ＆アクセラレータ化。シャンバラの星墓に連れて行ける性能で、コラボ期間中は運枠としても使える。"],
+  sources:[["モンスト公式","https://www.monster-strike.com/news/20261217_2.html"],["GameWith（一花α）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596020"],["GameWith（二乃α）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596021"],["GameWith（三玖α）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596022"],["GameWith（四葉α）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596024"],["GameWith（五月α）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596023"],["GameWith（降臨・一花＆四葉）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596029"],["GameWith（降臨・二乃＆三玖）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596030"],["GameWith（降臨・五月＆らいは）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596031"],["GameWith（パック・中野家の五つ子）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596019"],["GameWith（パックは買うべき？）","https://xn--eckwa2aa3a9c8j8bve9d.gamewith.jp/article/show/596109"]]}
+];
+/* ニュース保持ルール: 金曜〜木曜の1週間分を表示し、木曜0:00に切り替える。
+   2026年12月31日(木)0:00から適用する(それまでは今週分として先週木曜分も表示)。
+   適用後は、直近の木曜から数えて前週金曜以降に発表された情報だけを残すため、
+   先週木曜分は消え、金曜〜今週木曜に発表された情報はその週の間残る。 */
+var NEWS_RULE_START="2026-12-31";
+function newsCutoff(){
+ if(TODAY<NEWS_RULE_START)return null;
+ var p=parseKey(TODAY),dow=new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay();
+ var thu=addDays(TODAY,-((dow-4+7)%7));
+ return addDays(thu,-6);
+}
+function keepNews(announced){var c=newsCutoff();return !c||!announced||announced>=c}
+function perfBlock(t){
+ return t.perf&&t.perf.length?'<p class="perfhead disp">性能の要点</p><ul class="perflist">'+t.perf.map(function(p){return "<li>"+p+"</li>"}).join("")+"</ul>":"";
+}
+function newsTopicCard(t,badge,badgeClass){
+ return '<article class="card"><div class="cardtop">'+chip("news")+'<span class="badge '+badgeClass+' status">'+esc(badge)+"</span></div>"+
+ '<h3 class="disp">'+esc(t.title)+'</h3><ul class="newslist">'+t.points.map(function(p){return "<li>"+p+"</li>"}).join("")+"</ul>"+
+ perfBlock(t)+
+ (t.sources&&t.sources.length?'<div class="newslinks">'+t.sources.map(function(src){return '<a class="srclink" href="'+esc(src[1])+'" target="_blank" rel="noreferrer" aria-label="'+esc(t.title+"の情報源（"+src[0]+"）を開く")+'">'+esc(src[0])+" ↗</a>"}).join("")+"</div>":"")+"</article>";
+}
+function viewNews(){
+ var extra=EXTRA_TOPICS.filter(function(t){return keepNews(t.announced)});
+ var topics=NEWS_TOPICS.filter(function(t){return keepNews(t.announced)});
+ var news=ITEMS.filter(function(i){return i.category==="news"&&keepNews(i.announcedAt||dk(i.startAt))}).sort(function(a,b){return(b.startAt||"").localeCompare(a.startAt||"")});
+ var h=intro("モンストニュースの発表内容や次回配信日などのまとめです。ニュースは金曜から木曜までの1週間分を表示し、毎週木曜0:00に切り替わります（2026年12月31日（木）0:00から適用）。先週木曜に発表された分は切り替えで表示されなくなりますが、金曜から木曜にかけて発表された情報はその週の間残ります。詳しくは各カードの情報源リンクから確認できます。");
+ if(extra.length){
+  h+=secTitle("号外情報",extra.length);
+  h+='<div class="grid grid2">'+extra.map(function(t){return newsTopicCard(t,t.badge,"badge-rose")}).join("")+"</div>";
+ }
+ if(topics.some(function(t){return t.announced==="2026-12-17"})){
+  h+='<section class="newslead" aria-label="2026年12月17日配信のモンストニュースまとめ"><span class="badge" style="background:rgba(96,165,250,.25);color:#bfdbfe">2026年12月17日（木）16:00配信</span>'+
+  '<h2 class="disp">先週のモンストニュース：五等分の花嫁クリスマスコラボと新黎絶アンビリデを発表</h2>'+
+  '<p>目玉は、サンタ衣装の五つ子が登場する『五等分の花嫁』クリスマスコラボと、新黎絶アンビリデ（木属性・★6）の降臨発表。あわせて年末年始キャンペーン、ジュリエットの真獣神化、復刻モンストクリスマス、来週のモンストカレンダーとラッキーモンスターが案内されました。</p>'+
+  '<div class="newslinks"><a class="srclink" href="https://appmedia.jp/monst/80661943" target="_blank" rel="noreferrer" aria-label="AppMediaの12月17日モンストニュースまとめを開く">AppMedia「12/17情報まとめ」 ↗</a></div></section>';
+ }
+ if(topics.length){
+  h+=secTitle(topics.some(function(t){return t.announced==="2026-12-17"})?"12月17日配信の発表内容":"発表内容",topics.length);
+  h+='<div class="grid grid2">'+topics.map(function(t,i){return newsTopicCard(t,"発表 "+(i+1),"badge-dim")}).join("")+"</div>";
+ }
+ h+=secTitle("次回配信・最新情報",news.length);
+ return h+(news.length?'<div class="grid">'+news.map(function(i){return itemCard(i)}).join("")+"</div>":empty("ニュースはまだ登録されていません。"));
+}
+/* 周回カウンター・経験値計算: 記録はこのブラウザ(localStorage)だけに保存する */
+var COUNTER_KEY="monst-calendar-counter-v1";
+function clampInt(v,min,max){var n=Math.floor(Number(v));if(!isFinite(n))n=min;return Math.max(min,Math.min(max,n))}
+function normCounterData(s){
+ if(!s||typeof s!=="object")return{items:[],exp:{}};
+ var items=Array.isArray(s.items)?s.items.filter(function(it){return it&&typeof it.name==="string"&&it.name.trim()}).map(function(it){
+  return{id:String(it.id||Date.now()+Math.random()),name:it.name.slice(0,40),runs:clampInt(it.runs,0,999999),drops:clampInt(it.drops,0,999999),luck:clampInt(it.luck,0,99)};
+ }):[];
+ return{items:items,exp:(s.exp&&typeof s.exp==="object")?s.exp:{}};
+}
+function loadCounter(){try{return normCounterData(JSON.parse(localStorage.getItem(COUNTER_KEY)||"{}"))}catch(e){return{items:[],exp:{}}}}
+var counterStore=loadCounter();
+var counterPendingDelete=null;
+function saveCounter(){try{localStorage.setItem(COUNTER_KEY,JSON.stringify(counterStore))}catch(e){}}
+function numVal(v){var n=Number(String(v==null?"":v).replace(/,/g,""));return isFinite(n)&&n>0?n:0}
+function fmtNum(n){return Math.round(n).toLocaleString("ja-JP")}
+function expResultHtml(){
+ var e=counterStore.exp,per=numVal(e.per),runs=numVal(e.runs),cur=numVal(e.current),target=numVal(e.target);
+ if(!per)return "1周あたりの経験値を入れると、獲得経験値と目標までの必要周回数を計算します。";
+ var gain=per*runs,reach=cur+gain,remain=Math.max(0,target-cur),need=remain>0?Math.ceil(remain/per):0,after=Math.max(0,target-reach);
+ var h="1周 <b>"+fmtNum(per)+"</b> 経験値 × <b>"+fmtNum(runs)+"</b> 周 ＝ <b>"+fmtNum(gain)+"</b> 経験値";
+ if(target>0){
+  h+="<br>現在の経験値 "+fmtNum(cur)+" → 到達見込み <b>"+fmtNum(reach)+"</b>（目標 "+fmtNum(target)+"）";
+  h+=remain<=0?"<br>目標経験値にすでに到達しています。":"<br>目標まであと <b>"+fmtNum(remain)+"</b> 経験値、必要周回数は <b>"+fmtNum(need)+" 周</b>です。";
+  if(runs>0&&remain>0)h+=after>0?"<br>予定の周回数では、目標まであと <b>"+fmtNum(after)+"</b> 経験値不足します。":"<br>予定の周回数で目標に到達できます。";
+ }
+ return h;
+}
+function counterCard(it){
+ var rate=it.runs>0?(it.drops/it.runs*100):null;
+ var remainLuck=Math.max(0,99-it.luck);
+ var est=(remainLuck>0&&it.runs>0&&it.drops>0)?Math.ceil(remainLuck/(it.drops/it.runs)):null;
+ var h='<article class="card"><div class="cardtop"><span class="chip" style="color:#5eead4;background:rgba(45,212,191,.15);border-color:rgba(45,212,191,.5)"><i style="background:#5eead4"></i>周回</span>'+
+ (it.luck>=99?'<span class="badge badge-green status">運極達成</span>':'<span class="badge badge-dim status">運極まであと '+remainLuck+'</span>')+"</div>"+
+ '<h3 class="disp">'+esc(it.name)+'</h3>'+
+ '<div class="stats cstats"><div class="stat"><b>'+fmtNum(it.runs)+'</b><span>周回数</span></div>'+
+ '<div class="stat"><b>'+fmtNum(it.drops)+'</b><span>ドロップ数</span></div>'+
+ '<div class="stat"><b>'+it.luck+'<span style="display:inline;font-size:.85rem"> / 99</span></b><span>現在ラック</span></div></div>'+
+ '<div class="progress" role="progressbar" aria-label="'+esc(it.name)+'の運極までの進捗" aria-valuemin="0" aria-valuemax="99" aria-valuenow="'+it.luck+'"><i style="width:'+Math.round(it.luck/99*100)+'%;background:#2dd4bf"></i></div>'+
+ '<p class="sum">ドロップ率：'+(rate===null?"まだ周回がありません":rate.toFixed(1)+"%")+
+ (it.luck>=99?"／運極（ラック99）達成です。":est!==null?"／今のドロップ率だと、運極まであと約 <strong>"+fmtNum(est)+" 周</strong>（1ドロップ＝ラック+1換算）":"／ドロップを記録すると、運極までの推定周回数が出ます。")+"</p>"+
+ '<div class="countbtns"><button type="button" class="btn disp" data-counter-act="run" data-id="'+esc(it.id)+'">1周した</button>'+
+ '<button type="button" class="btn disp" data-counter-act="drop" data-id="'+esc(it.id)+'">ドロップした</button>'+
+ '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-run" data-id="'+esc(it.id)+'">1周戻す</button>'+
+ '<button type="button" class="btn btn-ghost disp" data-counter-act="undo-drop" data-id="'+esc(it.id)+'">ドロップ戻す</button></div>'+
+ '<div class="luckedit"><label for="luck-'+esc(it.id)+'">現在ラックを直接直す</label>'+
+ '<input id="luck-'+esc(it.id)+'" type="number" inputmode="numeric" min="0" max="99" value="'+it.luck+'" data-luck-id="'+esc(it.id)+'" aria-label="'+esc(it.name)+'の現在ラック">'+
+ '<span>/ 99</span>'+
+ '<button type="button" class="del" data-counter-act="reset" data-id="'+esc(it.id)+'">周回・ドロップをリセット</button>'+
+ '<button type="button" class="del" data-counter-act="delete" data-id="'+esc(it.id)+'">'+(counterPendingDelete===it.id?"本当に削除する":"削除")+"</button></div></article>";
+ return h;
+}
+function viewCounter(){
+ var e=counterStore.exp;
+ var h=intro("クエストの周回数・ドロップ数と、運極（ラック99）までの進捗を記録できます。「ドロップした」を押すと周回数・ドロップ数・ラックが1ずつ増えます。記録と経験値計算の入力はこのブラウザに保存され、外部には送信されません。");
+ h+=secTitle("周回カウンター",counterStore.items.length);
+ h+='<section class="card" aria-label="カウンターを追加"><h3 class="disp" style="margin-top:0">カウンターを追加</h3>'+
+ '<form class="counterform" data-counter-add><div class="field"><label for="counterName">クエスト名・キャラ名</label>'+
+ '<input id="counterName" name="name" maxlength="40" placeholder="例：アンビリデ" autocomplete="off"></div>'+
+ '<div class="field"><label for="counterLuck">現在のラック（0〜99）</label>'+
+ '<input id="counterLuck" name="luck" type="number" inputmode="numeric" min="0" max="99" value="0"></div>'+
+ '<button type="submit" class="btn disp" style="min-height:2.75rem">追加</button></form></section>';
+ h+=counterStore.items.length?'<div class="grid grid2" style="margin-top:.75rem">'+counterStore.items.map(counterCard).join("")+"</div>"
+   :'<div style="margin-top:.75rem">'+empty("カウンターはまだありません。上の欄にクエスト名・キャラ名を入れて追加してください。")+"</div>";
+ h+=secTitle("経験値計算");
+ h+='<section class="card" aria-label="経験値計算"><p class="sum" style="margin-top:0">ノーマルクエストなどの経験値を計算します。入力するとその場で結果が変わります。</p>'+
+ '<div class="expgrid">'+
+ '<div class="field"><label for="expPer">1周あたりの経験値</label><input id="expPer" class="expinput" data-exp="per" type="number" inputmode="numeric" min="0" placeholder="例：10000" value="'+esc(e.per||"")+'"></div>'+
+ '<div class="field"><label for="expRuns">周回数</label><input id="expRuns" class="expinput" data-exp="runs" type="number" inputmode="numeric" min="0" placeholder="例：20" value="'+esc(e.runs||"")+'"></div>'+
+ '<div class="field"><label for="expCurrent">現在の経験値（任意）</label><input id="expCurrent" class="expinput" data-exp="current" type="number" inputmode="numeric" min="0" placeholder="例：50000" value="'+esc(e.current||"")+'"></div>'+
+ '<div class="field"><label for="expTarget">目標経験値（任意）</label><input id="expTarget" class="expinput" data-exp="target" type="number" inputmode="numeric" min="0" placeholder="例：300000" value="'+esc(e.target||"")+'"></div>'+
+ '</div><div class="resultbox" id="expResult" role="status">'+expResultHtml()+"</div>"+
+ '<p class="sum">必要周回数は「（目標経験値 − 現在の経験値）÷ 1周あたりの経験値」を切り上げて計算します。経験値アップのキャンペーン中は、増えたあとの1周あたり経験値を入れてください。</p></section>';
+ return h;
+}
+function viewGlossary(){
+ var cats=["すべて","基本","クエスト","キャラ","アイテム"],q=state.termQ.trim();
+ var list=TERMS.filter(function(t){return(state.termCat==="すべて"||t.category===state.termCat)&&(!q||t.term.indexOf(q)>=0||t.reading.indexOf(q)>=0||t.body.indexOf(q)>=0)});
+ var h=intro("モンスト用語の意味を調べられます。検索欄に用語を入れると絞り込めます。");
+ h+='<h2 class="sec disp">モンスト用語集 <span class="count">'+list.length+'語</span></h2><input class="search" id="termSearch" value="'+esc(state.termQ)+'" placeholder="用語を検索（例: 運極、ギミック）" aria-label="用語を検索">';
+ h+='<div class="filters" aria-label="用語カテゴリ絞り込み">'+cats.map(function(c){return '<button type="button" data-termcat="'+c+'" aria-pressed="'+(state.termCat===c)+'">'+c+"</button>"}).join("")+"</div>";
+ h+=list.length?'<dl class="terms">'+list.map(function(t){return '<div class="term"><dt><b class="disp">'+esc(t.term)+'</b><span class="r">'+esc(t.reading)+'</span><span class="badge badge-dim c">'+esc(t.category)+"</span></dt><dd>"+esc(t.body)+"</dd></div>"}).join("")+"</dl>":'<div style="margin-top:1rem">'+empty("該当する用語がありません。")+"</div>";
+ return h;
+}
+function viewQuiz(){
+ var h=intro("モンストの用語や仕様についての4択クイズです。答えを選ぶと正解と解説が表示されます。");
+ h+=secTitle("モンストクイズ");
+ var qz=state.quiz;
+ if(!qz)return h+'<div class="quizbox center"><p style="font-size:.875rem;line-height:1.7;color:var(--dim)">用語・ギミック・キャラの基礎知識から10問出題。四択で答えてスコアを目指そう。</p><button type="button" class="btn disp" id="quizStart" style="padding:.65rem 2rem">クイズを始める</button></div>';
+ if(qz.finished)return h+'<div class="quizbox center"><p style="font-size:.875rem;font-weight:700;color:var(--dim);margin:0">結果</p><p class="disp" style="margin:.25rem 0 0;font-size:3rem;font-weight:800">'+qz.score+'<span style="font-size:1.5rem;color:var(--dim)"> / '+qz.questions.length+'問正解</span></p><p style="font-size:.875rem;font-weight:700">'+(qz.score===qz.questions.length?"全問正解！モンスト博士級":qz.score>=8?"高得点！かなり詳しい":qz.score>=5?"いい感じ。用語集で復習しよう":"用語集タブで復習して再挑戦")+'</p><button type="button" class="btn disp" id="quizStart" style="padding:.65rem 2rem">もう一度挑戦</button></div>';
+ var cur=qz.questions[qz.index];
+ h+='<div class="quizbox"><div style="display:flex;justify-content:space-between;font-size:.875rem;font-weight:700;color:var(--dim)"><span>第'+(qz.index+1)+"問 / "+qz.questions.length+"問</span><span>スコア: "+qz.score+'</span></div><div class="progress"><i style="width:'+((qz.index+(qz.picked!==null?1:0))/qz.questions.length*100)+'%;background:#a78bfa"></i></div><p class="disp" style="margin:1rem 0 0;font-size:1.125rem;font-weight:800;line-height:1.5">'+esc(cur.q)+'</p><div class="choices">';
+ cur.choices.forEach(function(c,i){var cls=qz.picked!==null?(i===cur.answer?"right":i===qz.picked?"wrong":""):"";
+  h+='<button type="button" class="'+cls+'" data-choice="'+i+'"'+(qz.picked!==null?" disabled":"")+' aria-label="選択肢'+(i+1)+": "+esc(c)+'">'+esc(c)+(qz.picked!==null&&i===cur.answer?" ○":"")+(qz.picked===i&&i!==cur.answer?" ×":"")+"</button>"});
+ h+="</div>";
+ if(qz.picked!==null)h+='<p style="margin:1rem 0 0;font-size:.875rem;line-height:1.7"><b class="disp">'+(qz.picked===cur.answer?"正解！":"残念…")+"</b> "+esc(cur.explain)+'</p><button type="button" class="btn disp" id="quizNext" style="margin-top:.75rem;padding:.5rem 1.5rem">'+(qz.index+1>=qz.questions.length?"結果を見る":"次の問題へ")+"</button>";
+ return h+"</div>";
+}
+var HELP=[["今日","#a78bfa","今日開催中の件数、モンストの日、終了が近いイベントに加え、書庫など今日のキャンペーン対象属性と、今週・来週のラッキーモンスター（対象8種・期間・ボーナス）をまとめています。最初に開く画面です。"],["カレンダー","#c4b5fd","日付をタップすると、その日の予定の詳細がポップアップで開きます（倍率ボーナス／この日に開始／終了／開催中の順）。詳細の上部に、その日のキャンペーン対象属性（書庫は日替わり属性、公式に属性指定がないものはその旨など）が属性色のバッジで出ます。マスの「ボーナス光」のような表示は、その日の対象属性です。ピンクの「ラキモン」はラッキーモンスター対象期間で、詳細の上部に対象8種が出ます。マス内のチップの色がカテゴリ、「全○件」がその日の件数です。"],["降臨","#fda4af","今日出ている降臨、明日以降の降臨スケジュール、禁忌の獄・覇者の塔などの期間クエストをまとめています。"],["キャンペーン","#5eead4","開催中・開催予定のキャンペーンと、コラボ／ガチャの期間を、終了が近い順に表示します。書庫など日替わりのキャンペーンは、カード内に今日／次回の対象属性と日ごとの属性バッジが出ます。"],["適正","#67e8f9","降臨・クエストごとの適正キャラの所持チェックです。持っているキャラにチェックすると所持率が出て、3体以上で「編成可能」になります。"],["ニュース","#93c5fd","モンストニュースや新情報のまとめです。金曜から木曜までの1週間分を表示し、毎週木曜0:00に切り替わります（2026年12月31日（木）0:00から適用）。各カードのリンクから公式などの情報源を開けます。"],["カウンター","#5eead4","クエストの周回数・ドロップ数と運極（ラック99）までの進捗を記録したり、1周あたり経験値×周回数や目標経験値までの必要周回数を計算したりできます。記録はこのブラウザに保存されます。"],["用語集","#fcd34d","モンスト用語を検索して意味を確認できます。"],["クイズ","#f9a8d4","モンストの用語や仕様についての4択クイズです。"]];
+function viewHelp(){
+ var h='<section class="help" aria-label="使い方"><h2 class="disp"><span class="q" aria-hidden="true">?</span>使い方</h2><p style="margin:.5rem 0 0;font-size:.875rem;line-height:1.7;color:var(--dim)">上のタブで表示を切り替えます。各タブでできることは次のとおりです。</p><dl>'+
+ HELP.map(function(e){return '<div><dt class="disp" style="color:'+e[1]+'">'+e[0]+"</dt><dd>"+e[2]+"</dd></div>"}).join("")+"</dl>"+
+ '<h3 class="disp">チェックとメモの付け方</h3><ul>'+
+ "<li><strong>運極チェック：</strong>降臨・コラボなどのカードにある「運極チェック」で、運極にしたキャラ名の左の四角をタップします。「運極済み」になり、残りの未達成数が表示されます。キャラ名が表示されていないときは、入力欄に名前を入れて「追加」を押すと自分で足せます。</li>"+
+ "<li><strong>適正チェック：</strong>「適正」タブで、持っている適正キャラにチェックを付けます。</li>"+
+ "<li><strong>日付メモ：</strong>「カレンダー」タブで日付を選び、下のメモ欄に書いて「メモを保存」を押します。メモのある日はカレンダーのマスに「メモ」と表示されます。空欄にして保存すると削除されます。</li>"+
+ "<li><strong>周回カウンター・経験値計算：</strong>「カウンター」タブで、クエストごとの周回数・ドロップ数・現在ラックを記録し、運極までの進捗と推定周回数を確認できます。経験値計算では、1周あたり経験値と周回数、目標経験値から必要周回数を計算できます。</li>"+
+ "<li><strong>保存先：</strong>チェック、メモ、周回カウンターは、このブラウザの中だけに保存されます（外部には送信されません）。別の端末・ブラウザでは引き継がれないので、機種変更などの前には下のバックアップを書き出してください。</li>"+
+ "<li><strong>イベント情報：</strong>2026年12月24日 1:26時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
+ var marks=store.marks.length,notes=Object.keys(store.notes).length,counters=counterStore.items.length;
+ h+='<section class="backup" aria-label="バックアップ"><h2 class="sec disp" style="margin-top:0">記録のバックアップ</h2><p>現在の記録：チェック '+marks+"件／メモ "+notes+"件／カウンター "+counters+'件。書き出したJSONファイルを読み込むと、記録を復元・移行できます。読み込むと現在の記録は置き換わります。</p><div class="row"><button type="button" class="btn disp" id="exportBtn">バックアップを書き出す</button><button type="button" class="btn btn-ghost disp" id="importBtn">バックアップを読み込む</button><input type="file" id="importFile" accept="application/json,.json" class="sr-only" aria-label="バックアップファイルを選ぶ"></div>';
+ if(state.importData)h+='<p class="msg">読み込む内容：チェック '+state.importData.marks.length+"件／メモ "+Object.keys(state.importData.notes).length+"件／カウンター "+(state.importData.counters?state.importData.counters.items.length:0)+'件</p><div class="row"><button type="button" class="btn disp" id="importApply">この内容で置き換える</button><button type="button" class="btn btn-ghost disp" id="importCancel">キャンセル</button></div>';
+ if(state.backupMsg)h+='<p class="msg" role="status">'+esc(state.backupMsg)+"</p>";
+ h+='</section><section class="backup" aria-label="ご利用にあたって"><h2 class="sec disp" style="margin-top:0">ご利用にあたって</h2><p>モンカレは非公式のファンツールです。情報は目安として見ていただき、大事な確認は公式サイトでお願いします。リンクの共有・紹介は歓迎です。くわしいお願い（利用規約・免責）はページ下部にまとめています。</p><div class="row"><button type="button" class="btn btn-ghost disp" data-open-terms>利用規約・免責を見る</button></div>';
+ return h+"</section>";
+}
+var TABS=[["today","今日"],["calendar","カレンダー"],["descent","降臨"],["campaign","キャンペーン"],["checker","適正"],["news","ニュース"],["counter","カウンター"],["glossary","用語集"],["quiz","クイズ"],["help","使い方"]];
+var VIEWS={today:viewToday,calendar:viewCalendar,descent:viewDescent,campaign:viewCampaign,checker:viewChecker,news:viewNews,counter:viewCounter,glossary:viewGlossary,quiz:viewQuiz,help:viewHelp};
+function renderTabs(){
+ document.getElementById("tabbar").innerHTML=TABS.map(function(t){return '<button type="button" role="tab" data-tab="'+t[0]+'" aria-selected="'+(state.tab===t[0])+'">'+t[1]+"</button>"}).join("");
+ var sel=document.querySelector('#tabbar [aria-selected="true"]');if(sel)sel.scrollIntoView({inline:"center",block:"nearest"});
+}
+function render(){renderTabs();var v=document.getElementById("view");v.innerHTML=VIEWS[state.tab]();v.removeAttribute("aria-busy");bindView()}
+function bindView(){
+ var ms=document.getElementById("memoSave");
+ if(ms){var ta=document.getElementById("memoInput");
+  ta.addEventListener("input",function(){document.getElementById("memoCnt").textContent=ta.value.length+"/500";document.getElementById("memoState").textContent=""});
+  ms.addEventListener("click",function(){var v=ta.value.trim();if(v)store.notes[state.selected]=v;else delete store.notes[state.selected];saveStore();render()});}
+ var ts=document.getElementById("termSearch");
+ if(ts)ts.addEventListener("input",function(){state.termQ=ts.value;var pos=ts.selectionStart;render();var n=document.getElementById("termSearch");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+ document.querySelectorAll(".expinput").forEach(function(inp){
+  inp.addEventListener("input",function(){
+   counterStore.exp[inp.getAttribute("data-exp")]=inp.value;saveCounter();
+   var r=document.getElementById("expResult");if(r)r.innerHTML=expResultHtml();
+  });
+ });
+ var qs=document.getElementById("quizStart");
+ if(qs)qs.addEventListener("click",function(){var pool=QUESTIONS.slice();for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=pool[i];pool[i]=pool[j];pool[j]=tmp}state.quiz={questions:pool.slice(0,10),index:0,picked:null,score:0,finished:false};render()});
+ var qn=document.getElementById("quizNext");
+ if(qn)qn.addEventListener("click",function(){var qz=state.quiz;if(qz.index+1>=qz.questions.length)qz.finished=true;else{qz.index++;qz.picked=null}render()});
+ var ex=document.getElementById("exportBtn");
+ if(ex)ex.addEventListener("click",function(){
+   var data=JSON.stringify({app:"monst-calendar-shared",version:1,exportedAt:new Date().toISOString(),marks:store.marks,notes:store.notes,counters:counterStore},null,2);
+   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download="monst-calendar-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+   state.backupMsg="バックアップを書き出しました。";render();});
+ var ib=document.getElementById("importBtn"),fi=document.getElementById("importFile");
+ if(ib&&fi){ib.addEventListener("click",function(){fi.click()});
+  fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];if(!f)return;var r=new FileReader();
+   r.onload=function(){try{var d=JSON.parse(String(r.result));
+     if(!Array.isArray(d.marks)||!d.notes||typeof d.notes!=="object")throw new Error("bad");
+     state.importData={marks:d.marks.filter(function(m){return m&&(m.kind==="luck"||m.kind==="owned")&&typeof m.itemKey==="string"&&typeof m.charName==="string"}).map(function(m){return{kind:m.kind,itemKey:m.itemKey,charName:m.charName,checked:!!m.checked,isCustom:!!m.isCustom}}),
+       notes:Object.fromEntries(Object.entries(d.notes).filter(function(e){return/^\d{4}-\d{2}-\d{2}$/.test(e[0])&&typeof e[1]==="string"})),counters:d.counters?normCounterData(d.counters):null};
+     state.backupMsg="";}catch(e){state.importData=null;state.backupMsg="読み込めませんでした。このカレンダーのバックアップJSONを選んでください。"}render()};
+   r.readAsText(f)});}
+ var ia=document.getElementById("importApply");
+ if(ia)ia.addEventListener("click",function(){if(state.importData.counters){counterStore=state.importData.counters;saveCounter()}store={marks:state.importData.marks,notes:state.importData.notes};state.importData=null;saveStore();state.backupMsg="バックアップを読み込みました。";render()});
+ var ic=document.getElementById("importCancel");
+ if(ic)ic.addEventListener("click",function(){state.importData=null;render()});
+}
+function renderSheet(){
+ var el=document.getElementById("sheet"),day=state.detail;
+ if(!day){el.innerHTML="";document.body.style.overflow="";return}
+ var p=parseKey(day),bonuses=ITEMS.filter(function(i){return isBonus(i)&&activeOn(i,day)}).sort(function(a,b){return(a.endAt||"9999").localeCompare(b.endAt||"9999")});
+ var items=filteredItems().filter(function(i){return activeOn(i,day)&&!isBonus(i)}).sort(function(a,b){return PRIO[a.category]-PRIO[b.category]||(a.endAt||"9999").localeCompare(b.endAt||"9999")});
+ var total=items.length+bonuses.length;
+ var groups=[["倍率ボーナス",bonuses],
+ ["この日に開始",items.filter(function(i){return i.category!=="news"&&dk(i.startAt)===day})],
+ ["この日に終了",items.filter(function(i){return i.category!=="news"&&dk(i.endAt)===day&&dk(i.startAt)!==day})],
+ ["開催中",items.filter(function(i){return i.category!=="news"&&dk(i.startAt)!==day&&dk(i.endAt)!==day})],
+ ["ニュース",items.filter(function(i){return i.category==="news"})]].filter(function(g){return g[1].length});
+ var cats=Object.keys(META).map(function(c){return{cat:c,count:items.concat(bonuses).filter(function(i){return i.category===c}).length}}).filter(function(x){return x.count>0});
+ var note=store.notes[day]||"";
+ var h='<div class="sheetwrap"><button type="button" class="sheetbg" data-sheet-close aria-label="詳細を閉じる"></button><div class="sheet" role="dialog" aria-modal="true" aria-label="'+p.y+"年"+p.m+"月"+p.d+'日の詳細"><div class="sheethead"><div style="min-width:0;flex:1"><p class="big disp">'+p.m+"/"+p.d+' <span class="sub">('+wdOf(day)+")・"+p.y+"年</span>"+
+ (day===TODAY?'<span class="badge badge-accent">今日</span>':"")+(isMonstDay(day)?'<span class="badge badge-monst">モンストの日</span>':"")+'<span class="badge badge-dim">全'+total+'件</span>'+(bonuses.length?'<span class="badge" style="background:rgba(45,212,191,.28);color:#99f6e4">倍率ボーナス '+bonuses.length+'件</span>':"")+(luckyOn(day)?'<span class="badge" style="background:rgba(244,114,182,.3);color:#fbcfe8">ラキモン対象</span>':"")+'</p>'+
+ (cats.length?'<div class="tags">'+cats.map(function(x){return '<span class="badge" style="color:'+META[x.cat].color+";background:"+META[x.cat].bg+'">'+META[x.cat].label+" "+x.count+"件</span>"}).join("")+"</div>":"")+
+ '</div><button type="button" class="xbtn" data-sheet-close aria-label="詳細を閉じる" autofocus>×</button></div><div class="sheetbody">';
+ if(note)h+='<div class="notebanner"><p class="h disp">この日のメモ</p><p>'+esc(note)+"</p></div>";
+ if(bonuses.length)h+='<div class="targetbanner"><p class="tbhead disp">この日のキャンペーン対象属性</p>'+bonuses.map(function(it){return targetRow(it,day)}).join("")+'<p class="attrnote">書庫など日替わりの対象は毎日0:00に切り替わります。英雄の神殿は曜日で挑める神殿の推定です。</p></div>';
+ h+=luckyBanner(day);
+ if(!total)h+='<p style="padding:1.5rem 0;text-align:center;font-size:.875rem;line-height:1.7;color:var(--dim)">この日の予定は登録されていません。'+(isMonstDay(day)?"<br>ただし"+(day===TODAY?"今日":"この日")+"はモンストの日です。ラック引き換え・ボーナスを忘れずに。":"")+"</p>";
+ groups.forEach(function(g){h+='<div class="group"><h3 class="disp">'+g[0]+' <span class="badge badge-dim">'+g[1].length+'件</span></h3><ul class="sheetitem">';
+  g[1].forEach(function(it){h+="<li>"+chip(it.category)+(isBonus(it)?' <span class="badge" style="background:rgba(45,212,191,.28);color:#99f6e4">倍率ボーナス</span>':"")+(dk(it.startAt)===day&&dk(it.endAt)===day&&it.category!=="news"?' <span class="badge badge-rose">この日だけ</span>':"")+
+   '<p class="t disp">'+esc(it.title)+"</p>"+targetLine(it,day)+(it.summary?'<p class="s">'+esc(it.summary)+"</p>":"")+'<p class="p">'+fmtPeriod(it)+"</p>"+
+   (it.targets.length?'<p class="meta"><b style="color:#fecdd3">運極対象：</b>'+esc(it.targets.join("、"))+"</p>":"")+
+   (it.recommended.length?'<p class="meta"><b style="color:#a5f3fc">適正：</b>'+esc(it.recommended.join("、"))+"</p>":"")+
+   '<a class="srclink" style="font-size:.875rem" href="'+esc(it.sourceUrl)+'" target="_blank" rel="noreferrer" aria-label="'+esc(it.title+"の情報源（"+it.sourceName+"）を開く")+'">'+esc(it.sourceName)+" ↗</a></li>"});
+  h+="</ul></div>"});
+ h+='</div><div class="sheetfoot"><button type="button" class="nav disp" data-sheet-nav="-1" aria-label="前の日の詳細">← 前の日</button><button type="button" class="btn disp" data-sheet-close>閉じる</button><button type="button" class="nav disp" data-sheet-nav="1" aria-label="次の日の詳細">次の日 →</button></div></div></div>';
+ el.innerHTML=h;document.body.style.overflow="hidden";
+}
+document.addEventListener("click",function(ev){
+ var t=ev.target.closest("[data-open-terms],[data-tab],[data-month],[data-filter],[data-day],[data-remove],[data-termcat],[data-choice],[data-sheet-close],[data-sheet-nav],[data-counter-act]");
+ if(!t)return;
+ if(t.hasAttribute("data-open-terms")){var tb=document.getElementById("termsBox");if(tb){tb.open=true;tb.scrollIntoView({behavior:"smooth",block:"start"});var sm=tb.querySelector("summary");if(sm)try{sm.focus({preventScroll:true})}catch(e){}}}
+ else if(t.hasAttribute("data-tab")){var next=t.getAttribute("data-tab");if(next===state.tab)return;
+   var bar=document.getElementById("tabbar"),top=bar.getBoundingClientRect().top+window.scrollY-8;
+   if(window.scrollY>top)window.scrollTo({top:top});state.tab=next;render()}
+ else if(t.hasAttribute("data-month")){var dt=new Date(Date.UTC(state.cursor.y,state.cursor.m-1+Number(t.getAttribute("data-month")),1));state.cursor={y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1};render()}
+ else if(t.hasAttribute("data-filter")){var f=t.getAttribute("data-filter");state.filter=state.filter===f?"all":f;render()}
+ else if(t.hasAttribute("data-day")){state.selected=t.getAttribute("data-day");state.detail=state.selected;render();renderSheet()}
+ else if(t.hasAttribute("data-remove")){var it=byId(Number(t.getAttribute("data-item"))),kind=t.getAttribute("data-remove"),name=t.getAttribute("data-name"),k=itemKeyOf(it);
+   store.marks=store.marks.filter(function(m){return!(m.kind===kind&&m.itemKey===k&&m.charName===name)});saveStore();render()}
+ else if(t.hasAttribute("data-termcat")){state.termCat=t.getAttribute("data-termcat");render()}
+ else if(t.hasAttribute("data-choice")){var qz=state.quiz;if(!qz||qz.picked!==null)return;qz.picked=Number(t.getAttribute("data-choice"));if(qz.picked===qz.questions[qz.index].answer)qz.score++;render()}
+ else if(t.hasAttribute("data-sheet-close")){state.detail=null;renderSheet()}
+ else if(t.hasAttribute("data-counter-act")){
+   var act=t.getAttribute("data-counter-act"),cid=t.getAttribute("data-id");
+   var cit=counterStore.items.filter(function(x){return x.id===cid})[0];
+   if(cit){
+    if(act==="run")cit.runs=clampInt(cit.runs+1,0,999999);
+    else if(act==="drop"){cit.runs=clampInt(cit.runs+1,0,999999);cit.drops=clampInt(cit.drops+1,0,999999);cit.luck=clampInt(cit.luck+1,0,99)}
+    else if(act==="undo-run")cit.runs=clampInt(cit.runs-1,0,999999);
+    else if(act==="undo-drop"){cit.drops=clampInt(cit.drops-1,0,999999);cit.luck=clampInt(cit.luck-1,0,99)}
+    else if(act==="reset"){cit.runs=0;cit.drops=0}
+    else if(act==="delete"){
+     if(counterPendingDelete===cid){counterStore.items=counterStore.items.filter(function(x){return x.id!==cid});counterPendingDelete=null}
+     else counterPendingDelete=cid;
+    }
+    if(act!=="delete")counterPendingDelete=null;
+    saveCounter();render();
+   }
+  }
+ else if(t.hasAttribute("data-sheet-nav")){var day=addDays(state.detail,Number(t.getAttribute("data-sheet-nav")));state.detail=day;state.selected=day;var p=parseKey(day);state.cursor={y:p.y,m:p.m};render();renderSheet()}
+});
+document.addEventListener("change",function(ev){
+ var t=ev.target;if(!t.hasAttribute)return;
+ if(t.hasAttribute("data-luck-id")){
+  var lit=counterStore.items.filter(function(x){return x.id===t.getAttribute("data-luck-id")})[0];
+  if(lit){lit.luck=clampInt(t.value,0,99);saveCounter();render()}
+  return;
+ }
+ if(!t.hasAttribute("data-toggle"))return;
+ var it=byId(Number(t.getAttribute("data-item"))),kind=t.getAttribute("data-toggle"),name=t.getAttribute("data-name"),k=itemKeyOf(it);
+ var mk=store.marks.filter(function(m){return m.kind===kind&&m.itemKey===k&&m.charName===name})[0];
+ if(mk)mk.checked=t.checked;else store.marks.push({kind:kind,itemKey:k,charName:name,checked:t.checked,isCustom:false});
+ saveStore();render();
+});
+document.addEventListener("submit",function(ev){
+ var f=ev.target;if(!f.hasAttribute)return;
+ if(f.hasAttribute("data-counter-add")){
+  ev.preventDefault();
+  var nameInput=f.querySelector('[name="name"]'),luckInput=f.querySelector('[name="luck"]');
+  var cname=nameInput.value.trim();if(!cname){nameInput.focus();return}
+  counterStore.items.unshift({id:String(Date.now())+"-"+Math.random().toString(36).slice(2,7),name:cname.slice(0,40),runs:0,drops:0,luck:clampInt(luckInput.value,0,99)});
+  saveCounter();render();return;
+ }
+ if(!f.hasAttribute("data-add"))return;ev.preventDefault();
+ var input=f.querySelector("input"),name=input.value.trim();if(!name){input.focus();return}
+ var it=byId(Number(f.getAttribute("data-item"))),kind=f.getAttribute("data-add"),k=itemKeyOf(it);
+ if(!store.marks.some(function(m){return m.kind===kind&&m.itemKey===k&&m.charName===name}))
+   store.marks.push({kind:kind,itemKey:k,charName:name.slice(0,40),checked:false,isCustom:true});
+ saveStore();render();
+});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&state.detail){state.detail=null;renderSheet()}});
+(function(){var p=parseKey(TODAY);
+ document.getElementById("headDate").innerHTML=p.m+"/"+p.d+' <span class="wd">('+wdOf(TODAY)+")</span>"+(isMonstDay(TODAY)?'<span class="badge badge-monst">モンストの日</span>':"");
+ render();
+ var nowMs=Date.now(),jst=new Date(nowMs+9*3600000);
+ var nextMidnight=Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate()+1)-9*3600000;
+ setTimeout(function(){location.reload()},Math.max(1000,Math.min(nextMidnight-nowMs+1000,2147483647)));
+})();
+</script>
+<script>
+(function(){
+ var wrap=document.getElementById("noticeWrap");
+ if(!wrap)return;
+ var KEY="monst-calendar-terms-seen-v1",seen=false;
+ try{seen=localStorage.getItem(KEY)==="1"}catch(e){}
+ if(seen)return;
+ wrap.hidden=false;
+ function close(){wrap.hidden=true;try{localStorage.setItem(KEY,"1")}catch(e){}}
+ wrap.addEventListener("click",function(ev){
+  var t=ev.target;
+  if(t.hasAttribute&&t.hasAttribute("data-notice-close"))close();
+ });
+ document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&!wrap.hidden)close();
+ });
+ var ok=document.getElementById("noticeOk");
+ if(ok)try{ok.focus({preventScroll:true})}catch(e){ok.focus()}
+})();
+</script>
+</body>
+</html>
