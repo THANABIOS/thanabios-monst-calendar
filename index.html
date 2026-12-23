@@ -319,7 +319,7 @@ footer .toollink .arr{color:#c4b5fd;font-size:.85rem}
 <header>
 <div style="min-width:0;flex:1">
 <p class="date disp" id="headDate"></p>
-<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 1:26（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
+<p class="updated">モンカレ｜イベント情報 最終更新: 2026年12月24日 1:47（モンスト公式・GameWith・AppMedia等）<br>運極・適正チェック、日付メモ、周回カウンターは、このブラウザに保存されます。</p>
 </div>
 </header>
 <nav class="tabs disp" role="tablist" aria-label="表示切り替え" id="tabbar"></nav>
@@ -565,7 +565,7 @@ function viewToday(){
   h+='<details class="compactbox"><summary class="disp"><span>終了間近・取り逃し注意</span><span class="badge badge-rose">'+ending.length+'件</span><span class="chev" aria-hidden="true"></span><span class="csub">'+(todayEnd?"本日終了 "+todayEnd+"件":"")+(todayEnd&&ending.length>todayEnd?"／":"")+(ending.length>todayEnd?"明日までに終了 "+(ending.length-todayEnd)+"件":"")+"："+esc(ending.slice(0,3).map(function(i){return shortTitle(i.title)}).join("、"))+(ending.length>3?" ほか":"")+'</span></summary><ul class="clist">'+ending.map(compactRow).join("")+"</ul></details>"}
  else if(starting.length)h+=secTitle("今日スタート")+grid(starting.slice(0,4).map(function(i){return itemCard(i)}));
  else if(active.length)h+=secTitle("開催中")+grid(active.slice(0,4).map(function(i){return itemCard(i)}));
- else h+=secTitle("今日の予定")+empty("今日開催中の予定は登録されていません。イベント情報の最終更新は2026年12月24日 1:26です。最新情報は各情報源・公式サイトでご確認ください。");
+ else h+=secTitle("今日の予定")+empty("今日開催中の予定は登録されていません。イベント情報の最終更新は2026年12月24日 1:47です。最新情報は各情報源・公式サイトでご確認ください。");
  return h;
 }
 
@@ -863,7 +863,7 @@ function viewHelp(){
  "<li><strong>日付メモ：</strong>「カレンダー」タブで日付を選び、下のメモ欄に書いて「メモを保存」を押します。メモのある日はカレンダーのマスに「メモ」と表示されます。空欄にして保存すると削除されます。</li>"+
  "<li><strong>周回カウンター・経験値計算：</strong>「カウンター」タブで、クエストごとの周回数・ドロップ数・現在ラックを記録し、運極までの進捗と推定周回数を確認できます。経験値計算では、1周あたり経験値と周回数、目標経験値から必要周回数を計算できます。</li>"+
  "<li><strong>保存先：</strong>チェック、メモ、周回カウンターは、このブラウザの中だけに保存されます（外部には送信されません）。別の端末・ブラウザでは引き継がれないので、機種変更などの前には下のバックアップを書き出してください。</li>"+
- "<li><strong>イベント情報：</strong>2026年12月24日 1:26時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
+ "<li><strong>イベント情報：</strong>2026年12月24日 1:47時点の公式・攻略サイト情報を埋め込んでいます。自動更新はされないので、最新情報は各カードの情報源リンクや公式サイトで確認してください。</li></ul></section>";
  var marks=store.marks.length,notes=Object.keys(store.notes).length,counters=counterStore.items.length;
  h+='<section class="backup" aria-label="バックアップ"><h2 class="sec disp" style="margin-top:0">記録のバックアップ</h2><p>現在の記録：チェック '+marks+"件／メモ "+notes+"件／カウンター "+counters+'件。書き出したJSONファイルを読み込むと、記録を復元・移行できます。読み込むと現在の記録は置き換わります。</p><div class="row"><button type="button" class="btn disp" id="exportBtn">バックアップを書き出す</button><button type="button" class="btn btn-ghost disp" id="importBtn">バックアップを読み込む</button><input type="file" id="importFile" accept="application/json,.json" class="sr-only" aria-label="バックアップファイルを選ぶ"></div>';
  if(state.importData)h+='<p class="msg">読み込む内容：チェック '+state.importData.marks.length+"件／メモ "+Object.keys(state.importData.notes).length+"件／カウンター "+(state.importData.counters?state.importData.counters.items.length:0)+'件</p><div class="row"><button type="button" class="btn disp" id="importApply">この内容で置き換える</button><button type="button" class="btn btn-ghost disp" id="importCancel">キャンセル</button></div>';
